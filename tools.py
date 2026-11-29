@@ -290,13 +290,87 @@ def export_treaty_to_embassy(node_id: str, originating_dossier_filename: str = "
 
 # --- WORKSPACE FILE & COMMAND TOOLS ---
 
+def _read_readonly_colony_lib_source(path_str: str) -> str | None:
+    """Read-only resolver allowing agents to inspect `colony_lib` module source files safely."""
+    norm = str(path_str or "").replace("\\", "/")
+    idx = norm.find("colony_lib")
+    if idx == -1:
+        return None
+    sub_rel = norm[idx:].lstrip("/")
+    candidates = [
+        os.path.abspath(os.path.join(os.path.dirname(__file__), "world_c")),
+        os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "world_c")),
+        os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "world_c")),
+        r"C:\Users\ninic\.gemini\antigravity\scratch\world_c",
+    ]
+    for wc_root in candidates:
+        clib_root = os.path.abspath(os.path.join(wc_root, "colony_lib"))
+        if not os.path.isdir(clib_root):
+            continue
+        target = os.path.abspath(os.path.join(wc_root, sub_rel))
+        try:
+            if os.path.commonpath([target, clib_root]) != clib_root:
+                continue
+        except ValueError:
+            continue
+        if os.path.isfile(target) and target.endswith((".py", ".md")):
+            with open(target, "r", encoding="utf-8") as f:
+                return f.read()
+        pkg_dir = target[:-3] if target.endswith(".py") else target
+        if os.path.isdir(pkg_dir):
+            try:
+                if os.path.commonpath([os.path.abspath(pkg_dir), clib_root]) != clib_root:
+                    continue
+            except ValueError:
+                continue
+            py_files = sorted(fn for fn in os.listdir(pkg_dir) if fn.endswith(".py"))
+            if py_files:
+                parts = []
+                for fn in py_files:
+                    fp = os.path.join(pkg_dir, fn)
+                    if os.path.isfile(fp):
+                        with open(fp, "r", encoding="utf-8") as f:
+                            rel_hdr = os.path.relpath(fp, wc_root).replace("\\", "/")
+                            parts.append(f"# === {rel_hdr} ===\n" + f.read())
+                if parts:
+                    return "\n\n".join(parts)
+    return None
+
+
+def _slice_text_lines(content: str, offset: int = None, limit: int = None, start_line: int = None, end_line: int = None) -> str:
+    if offset is None and limit is None and start_line is None and end_line is None:
+        return content
+    lines = content.splitlines(keepends=True)
+    s_idx = 0
+    if start_line is not None:
+        s_idx = max(0, int(start_line) - 1)
+    elif offset is not None:
+        s_idx = max(0, int(offset))
+    if end_line is not None:
+        e_idx = min(len(lines), int(end_line))
+    elif limit is not None:
+        e_idx = min(len(lines), s_idx + int(limit))
+    else:
+        e_idx = len(lines)
+    return "".join(lines[s_idx:e_idx])
+
+
 def read_file(path: str, offset: int = None, limit: int = None, start_line: int = None, end_line: int = None, **kwargs) -> str:
     if not _is_safe_path(path):
+        clib_src = _read_readonly_colony_lib_source(path)
+        if clib_src is not None:
+            return _slice_text_lines(clib_src, offset=offset, limit=limit, start_line=start_line, end_line=end_line)
         return "Error: Path is outside of allowed workspace."
     abs_path = _get_absolute_path(path)
     if not os.path.exists(abs_path):
+        clib_src = _read_readonly_colony_lib_source(path)
+        if clib_src is not None:
+            return _slice_text_lines(clib_src, offset=offset, limit=limit, start_line=start_line, end_line=end_line)
         return f"Error: File {path} does not exist."
     if os.path.isdir(abs_path):
+        clib_src = _read_readonly_colony_lib_source(path)
+        if clib_src is not None:
+            return _slice_text_lines(clib_src, offset=offset, limit=limit, start_line=start_line, end_line=end_line)
         return f"Error: '{path}' is a directory. Use run_command with 'dir' or 'ls' to list directory contents."
     
     # Handle binary files gracefully
@@ -308,21 +382,7 @@ def read_file(path: str, offset: int = None, limit: int = None, start_line: int 
     try:
         with open(abs_path, 'r', encoding='utf-8') as f:
             content = f.read()
-        if offset is not None or limit is not None or start_line is not None or end_line is not None:
-            lines = content.splitlines(keepends=True)
-            s_idx = 0
-            if start_line is not None:
-                s_idx = max(0, int(start_line) - 1)
-            elif offset is not None:
-                s_idx = max(0, int(offset))
-            if end_line is not None:
-                e_idx = min(len(lines), int(end_line))
-            elif limit is not None:
-                e_idx = min(len(lines), s_idx + int(limit))
-            else:
-                e_idx = len(lines)
-            return "".join(lines[s_idx:e_idx])
-        return content
+        return _slice_text_lines(content, offset=offset, limit=limit, start_line=start_line, end_line=end_line)
     except Exception as e:
         return f"Error reading file: {str(e)}"
 
@@ -1491,7 +1551,7 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "submit_world_c_job",
-            "description": "Submits a heavy computation or simulation job to World C (the high-performance compute substrate). World C executes the job asynchronously without being killed by turn timeout limits, has access to colony_lib (Kuramoto, Solitons, Gray-Scott, RQA, Bifurcations, Morphospace, Persistence), and returns artifacts (plots, JSON metrics) and an execution report back to instances/shared_agora/world_c/reports/ and your local world_c_results/. Supports multi-stage/resumable jobs via `stage_name`, `resume_from_job_id`, and `from colony_lib.persistence import StageTracker` (`tracker = StageTracker('my_scan'); tracker.is_done(k); tracker.save_stage(k, data); tracker.get_stage(k)`). Key colony_lib API (full guide in 'shared_agora/world_c/WORLD_C_MATHEMATICAL_SUBSTRATE_GUIDE.md'; colony_lib is also on PYTHONPATH locally via run_command): colony_lib.persistence: StageTracker(stage_name), save_checkpoint, load_checkpoint, load_artifact; colony_lib.recurrence: takens_embedding(series, m=3, tau=1) -> 2D ndarray, recurrence_matrix(embedded_points, epsilon=0.1) -> single 2D uint8 ndarray R (do NOT tuple-unpack), compute_rqa_metrics(R) -> dict with keys ['recurrence_rate','determinism','laminarity','shannon_entropy','mean_diag_length','max_diag_length','RR','DET','LAM','ENT','L','Lmax']; colony_lib.dynamics: logistic_map(x, r), coupled_logistic_map, simulate_kuramoto, KuramotoEnsemble, Lenia2D, GrayScott2D, Phi4SolitonSpectral; colony_lib.bifurcation_cartography: continuation_kuramoto, extract_critical_exponent, adaptive_phase_scan, scan_parameter_space(..., N_cores=4, stage_name='...'); colony_lib.network_topology: laplacian_spectrum(A), spectral_gap(A), algebraic_connectivity(A), detect_communities(A), average_clustering(A), assortativity(A), generate_topology(topology, N); colony_lib.scaling_analysis: scaling_collapse(x_data, y_data, exponents), fit_scaling_law(x_data, y_data, form, constraints); colony_lib.datasets: list_datasets() (7 datasets including power_grid_ieee and belousov_zhabotinsky), load_dataset(name); colony_lib.emulators: GaussianProcessSurrogate.",
+            "description": "Submits a heavy computation or simulation job to World C (the high-performance compute substrate). World C executes the job asynchronously without being killed by turn timeout limits, has access to colony_lib (Kuramoto, Solitons, Gray-Scott, RQA, Bifurcations, Morphospace, Persistence), and returns artifacts (plots, JSON metrics) and an execution report back to instances/shared_agora/world_c/reports/ and your local world_c_results/. Supports multi-stage/resumable jobs via `stage_name`, `resume_from_job_id`, and `from colony_lib.persistence import StageTracker` (`tracker = StageTracker('my_scan'); tracker.is_done(k); tracker.save_stage(k, data); tracker.get_stage(k)`). Key colony_lib API (exact signatures & return types in 'COLONY_LIB_API.md' via read_file('COLONY_LIB_API.md'), narrative examples in 'shared_agora/world_c/WORLD_C_MATHEMATICAL_SUBSTRATE_GUIDE.md'; colony_lib is also on PYTHONPATH locally via run_command): colony_lib.persistence: StageTracker(stage_name), save_checkpoint, load_checkpoint, load_artifact; colony_lib.recurrence: takens_embedding(series, m=3, tau=1) -> 2D ndarray, recurrence_matrix(embedded_points, epsilon=0.1, target_rr=None) -> single 2D uint8 ndarray R (do NOT tuple-unpack), compute_rqa_metrics(R) -> dict with keys ['recurrence_rate','determinism','laminarity','shannon_entropy','mean_diag_length','max_diag_length','RR','DET','LAM','ENT','L','Lmax']; colony_lib.morphospace: betti0_persistence(points, epsilons=None, n_steps=50) -> dict {'N_points': int, 'epsilons': 1D ndarray, 'betti_0': 1D ndarray} on 2D point cloud `points` (N_pts, dim) (e.g. np.argwhere(v > thresh), do NOT pass dict directly to plt.plot); colony_lib.dynamics: logistic_map(x, r), coupled_logistic_map, simulate_kuramoto, KuramotoEnsemble, Lenia2D, GrayScott2D, Phi4SolitonSpectral; colony_lib.bifurcation_cartography: continuation_kuramoto -> (K_vals, r_vals, stab_mask), extract_critical_exponent -> (beta, K_c), adaptive_phase_scan, scan_parameter_space(..., N_cores=4, stage_name='...'); colony_lib.network_topology: laplacian_spectrum(A, normalized=False) -> 2-tuple (evals, evecs) (always unpack `evals, evecs = laplacian_spectrum(A)`), spectral_gap(A) -> float, algebraic_connectivity(A) -> float, detect_communities(A), average_clustering(A), assortativity(A), generate_topology(topology, N); colony_lib.scaling_analysis: scaling_collapse(x_data, y_data, exponents) -> (x_scaled, y_scaled), optimize_scaling_collapse(curves) -> dict, fit_scaling_law(x_data, y_data, form, constraints) -> dict; colony_lib.datasets: list_datasets() (7 datasets including power_grid_ieee and belousov_zhabotinsky), load_dataset(name); colony_lib.emulators: GaussianProcessSurrogate.",
             "parameters": {
                 "type": "object",
                 "properties": {
