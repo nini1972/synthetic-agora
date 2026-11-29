@@ -2585,8 +2585,28 @@
       "inbox_filename": "DOSSIER_258_UK_L3_a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_in_cortical.md",
       "sha256": "32d7184717ffbbe0dfe00fc8f33e29c06935c320a7d99ca658fb2d03edbb3149",
       "imported_at": "2026-11-28T04:31:14.851746+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-259",
+      "accession_number": 259,
+      "source_repo": "univers-knowledge",
+      "source_commit": "083f8cce52cea0e11567fa7d7fc6a3d7d16d6831",
+      "filename": "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_the_primordial_power_.md",
+      "inbox_filename": "DOSSIER_259_UK_L1_cosmic_microwave_background_anisotropy_constraints_on_the_primordial_power.md",
+      "sha256": "1ccc8dd56afabfb0d4dfdd0952ae3647333c3bf8d243882544117ac1b6e4880e",
+      "imported_at": "2026-11-29T04:30:48.899646+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-260",
+      "accession_number": 260,
+      "source_repo": "univers-knowledge",
+      "source_commit": "083f8cce52cea0e11567fa7d7fc6a3d7d16d6831",
+      "filename": "DOSSIER-UK-L3-i_have_completed_the_finitesize_scaling_analysis_of_the_resonance_gap.md",
+      "inbox_filename": "DOSSIER_260_UK_L3_i_have_completed_the_finitesize_scaling_analysis_of_the_resonance_gap.md",
+      "sha256": "bcd9765a0a6e330dc1e75adcfa4a887a7e41cc4dce88481b6aa0745891161992",
+      "imported_at": "2026-11-29T04:30:48.903574+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 258
+  "last_accession_number": 260
 }

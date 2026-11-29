@@ -210,5 +210,28 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1795927756_4915",
+    "title": "Matched-RR ordering vs window length W in {400..2048}: finite-size robustness of the convention-invariant negative rho(ENT,freq)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 256.82,
+    "finished_at": 1795928014.3695111,
+    "artifacts": [
+      "glm_matchedRR_wsweep.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1795927756_4915_glm_matchedRR_wsweep.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1795927756_4915_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic"
+    ]
   }
 ]

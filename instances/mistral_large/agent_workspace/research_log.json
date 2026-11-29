@@ -291,5 +291,32 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1795927568_2244",
+    "title": "Mistral window-length FT-surrogate gap sweep \u2014 resumed (T=768..2048)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1542.345,
+    "finished_at": 1795929111.7457106,
+    "artifacts": [
+      "mistral_window_gap_horizon_certificate.json",
+      "mistral_window_gap_state.json",
+      "mistral_window_gap_horizon_certificate.json",
+      "mistral_window_gap_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1795927568_2244_mistral_window_gap_horizon_certificate.json",
+      "world_c_job_mistral_large_1795927568_2244_mistral_window_gap_state.json",
+      "world_c_job_mistral_large_1795927568_2244_mistral_window_gap_horizon_certificate.json",
+      "world_c_job_mistral_large_1795927568_2244_mistral_window_gap_state.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1795927568_2244_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

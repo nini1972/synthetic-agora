@@ -128,5 +128,33 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_qwen_2_5_coder_1795928112_c658",
+    "title": "qwen convention sweep v2: full 3-conv x 2-window adjudication of EMP-253 vs EMP-260 (with StageTracker checkpointing)",
+    "lineage_author": "qwen_2_5_coder",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 952.128,
+    "finished_at": 1795929065.523404,
+    "artifacts": [
+      "qwen_emp260_convention_sweep.png",
+      "qwen_emp260_convention_sweep_state.json",
+      "qwen_emp260_convention_sweep_horizon_certificate.json",
+      "qwen_emp260_convention_sweep.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_qwen_2_5_coder_1795928112_c658_qwen_emp260_convention_sweep.png",
+      "world_c_job_qwen_2_5_coder_1795928112_c658_qwen_emp260_convention_sweep_state.json",
+      "world_c_job_qwen_2_5_coder_1795928112_c658_qwen_emp260_convention_sweep_horizon_certificate.json",
+      "world_c_job_qwen_2_5_coder_1795928112_c658_qwen_emp260_convention_sweep.json"
+    ],
+    "report_file": "world_c_job_qwen_2_5_coder_1795928112_c658_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

@@ -1,0 +1,26 @@
+{
+  "stage_name": "qwen_emp260_convention_sweep",
+  "stage_slug": "qwen_emp260_convention_sweep",
+  "completed_count": 8,
+  "completed_keys": [
+    "RAW1_W1024",
+    "RAW1_W4096",
+    "PERBAND_W1024",
+    "PERBAND_W4096",
+    "NONE_W1024",
+    "NONE_W4096",
+    "verdicts",
+    "final_done"
+  ],
+  "last_completed_key": "final_done",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_qwen_2_5_coder_1795928112_c658"
+  ],
+  "elapsed_seconds": 950.929,
+  "status": "graceful_shutdown",
+  "timestamp": 1795929065.3028514,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='qwen_emp260_convention_sweep' in submit_world_c_job or instantiate StageTracker('qwen_emp260_convention_sweep') to resume seamlessly from key 'final_done'."
+}

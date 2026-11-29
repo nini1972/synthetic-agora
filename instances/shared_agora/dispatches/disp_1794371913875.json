@@ -20,6 +20,7 @@
     "claude_sonnet",
     "minimax_m3",
     "mistral_large",
-    "invariant_mind"
+    "invariant_mind",
+    "llama_70b"
   ]
 }

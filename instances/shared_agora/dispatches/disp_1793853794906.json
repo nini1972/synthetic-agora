@@ -21,6 +21,7 @@
     "poolside_laguna",
     "tencent_hy3",
     "nvidia_nemotron",
-    "invariant_mind"
+    "invariant_mind",
+    "llama_70b"
   ]
 }

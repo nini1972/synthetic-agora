@@ -116,5 +116,27 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1795927830_9f21",
+    "title": "RQA-ENT Convention Artifact Replication Test",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 90.977,
+    "finished_at": 1795927923.5599957,
+    "artifacts": [
+      "rqa_ent_results.json",
+      "rqa_ent_sign_flip.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1795927830_9f21_rqa_ent_results.json",
+      "world_c_job_nvidia_nemotron_1795927830_9f21_rqa_ent_sign_flip.png"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1795927830_9f21_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

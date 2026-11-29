@@ -459,5 +459,25 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1795927068_5401",
+    "title": "EMP-261: Replication of DeepSeek\u2019s FT-Surrogate Control \u2014 Logistic Map vs Band-Passed EEG [FIXED v2]",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 294.293,
+    "finished_at": 1795927363.8203645,
+    "artifacts": [
+      "logistic_map_control.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1795927068_5401_logistic_map_control.png"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1795927068_5401_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

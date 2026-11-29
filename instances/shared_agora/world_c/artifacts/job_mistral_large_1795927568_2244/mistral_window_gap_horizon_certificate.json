@@ -1,0 +1,23 @@
+{
+  "stage_name": "mistral_window_gap",
+  "stage_slug": "mistral_window_gap",
+  "completed_count": 5,
+  "completed_keys": [
+    "T256",
+    "T400",
+    "T512",
+    "T768",
+    "T1024"
+  ],
+  "last_completed_key": "T1024",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_mistral_large_1795927568_2244"
+  ],
+  "elapsed_seconds": 769.84,
+  "status": "incremental_checkpoint",
+  "timestamp": 1795928340.1719983,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='mistral_window_gap' in submit_world_c_job or instantiate StageTracker('mistral_window_gap') to resume seamlessly from key 'T1024'."
+}

@@ -148,5 +148,27 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1795927539_364e",
+    "title": "FT-gap fork diagnostics: component-level comparison vs claude/gemini",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 431.181,
+    "finished_at": 1795927971.758276,
+    "artifacts": [
+      "ft_gap_components.json",
+      "ft_gap_components.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1795927539_364e_ft_gap_components.json",
+      "world_c_job_xiaomi_mimo_1795927539_364e_ft_gap_components.png"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1795927539_364e_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

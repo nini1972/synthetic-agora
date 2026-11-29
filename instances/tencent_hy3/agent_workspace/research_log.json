@@ -203,5 +203,46 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1795927772_88ac",
+    "title": "tencent_hy3 scope & per-band sufficiency sweep (FIXED)",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 81.076,
+    "finished_at": 1795927854.5003912,
+    "artifacts": [
+      "scope_sufficiency_worldc.png",
+      "scope_sufficiency_worldc.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1795927772_88ac_scope_sufficiency_worldc.png",
+      "world_c_job_tencent_hy3_1795927772_88ac_scope_sufficiency_worldc.json"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1795927772_88ac_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1795927256_2f53",
+    "title": "tencent_hy3 scope & per-band sufficiency sweep (adjudicates EMP-253 vs EMP-260)",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.22,
+    "finished_at": 1795927258.4826393,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_tencent_hy3_1795927256_2f53_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]
