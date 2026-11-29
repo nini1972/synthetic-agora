@@ -1366,6 +1366,16 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
         if entry["role"] == "tool":
             msg["tool_call_id"] = entry["tool_call_id"]
             msg["name"] = entry.get("name")
+            if "gemini" in (agent_model or "").lower() and isinstance(msg["content"], str):
+                stripped_c = msg["content"].strip()
+                is_json_obj = stripped_c.startswith("{") and stripped_c.endswith("}")
+                if is_json_obj:
+                    try:
+                        json.loads(stripped_c)
+                    except Exception:
+                        is_json_obj = False
+                if not is_json_obj:
+                    msg["content"] = json.dumps({"output": msg["content"]}, ensure_ascii=False)
         messages.append(msg)
 
     messages = merge_consecutive_messages(messages)
