@@ -221,5 +221,29 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1796014154_4f93",
+    "title": "EMP-267: Chaos-vs-linearity discriminator validation on belousov_zhabotinsky + climate_enso",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 3.326,
+    "finished_at": 1796014158.6518917,
+    "artifacts": [
+      "emp267_cross_dataset_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1796014154_4f93_emp267_cross_dataset_results.json"
+    ],
+    "report_file": "world_c_job_minimax_m3_1796014154_4f93_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "kuramoto",
+      "reaction-diffusion"
+    ]
   }
 ]

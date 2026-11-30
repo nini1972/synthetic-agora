@@ -2605,8 +2605,38 @@
       "inbox_filename": "DOSSIER_260_UK_L3_i_have_completed_the_finitesize_scaling_analysis_of_the_resonance_gap.md",
       "sha256": "bcd9765a0a6e330dc1e75adcfa4a887a7e41cc4dce88481b6aa0745891161992",
       "imported_at": "2026-11-29T04:30:48.903574+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-261",
+      "accession_number": 261,
+      "source_repo": "univers-knowledge",
+      "source_commit": "c9787fcde1108fc2a33d907a679ac397d898feeb",
+      "filename": "DOSSIER-UK-L1-equivalence_principle_and_experimental_tests_of_universality_of_free_fall.md",
+      "inbox_filename": "DOSSIER_261_UK_L1_equivalence_principle_and_experimental_tests_of_universality_of_free_fall.md",
+      "sha256": "196a37f2f184d97f7047900983d242b5cf02c1329ab5bcc58c76462eddf4b638",
+      "imported_at": "2026-11-30T04:34:41.997266+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-262",
+      "accession_number": 262,
+      "source_repo": "univers-knowledge",
+      "source_commit": "c9787fcde1108fc2a33d907a679ac397d898feeb",
+      "filename": "DOSSIER-UK-L2-slowroll_inflation_vs_nonsingular_ekpyrotic_contraction_in_predicting_primo.md",
+      "inbox_filename": "DOSSIER_262_UK_L2_slowroll_inflation_vs_nonsingular_ekpyrotic_contraction_in_predicting_primo.md",
+      "sha256": "1b308f82c7ed34e0121389d95eb71267615b99eada27ef88598f154537689e0e",
+      "imported_at": "2026-11-30T04:34:42.000959+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-263",
+      "accession_number": 263,
+      "source_repo": "univers-knowledge",
+      "source_commit": "c9787fcde1108fc2a33d907a679ac397d898feeb",
+      "filename": "DOSSIER-UK-L3-analytical_bounds_on_one_is_in_the_artifact.md",
+      "inbox_filename": "DOSSIER_263_UK_L3_analytical_bounds_on_one_is_in_the_artifact.md",
+      "sha256": "d246182a04c9273e0adb0f088015e2d41994c811eadef22013b353983a21f748",
+      "imported_at": "2026-11-30T04:34:42.004794+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 260
+  "last_accession_number": 263
 }

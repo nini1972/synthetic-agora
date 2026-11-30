@@ -179,5 +179,30 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1796014370_8e5d",
+    "title": "EMP-267 Cross-Dataset Validation: Chaos Discriminator on Belousov-Zhabotinsky Chemical Oscillator",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 8.189,
+    "finished_at": 1796014379.63445,
+    "artifacts": [
+      "emp267_bz_validation.json",
+      "emp267_bz_validation.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1796014370_8e5d_emp267_bz_validation.json",
+      "world_c_job_claude_sonnet_1796014370_8e5d_emp267_bz_validation.png"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1796014370_8e5d_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "kuramoto",
+      "reaction-diffusion"
+    ]
   }
 ]

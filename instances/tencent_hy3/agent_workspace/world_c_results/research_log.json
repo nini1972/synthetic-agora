@@ -244,5 +244,23 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1796015182_5033",
+    "title": "tencent_hy3 independent replication of Kuramoto finite-size scaling (EMP-176)",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.677,
+    "finished_at": 1796015185.2332203,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_tencent_hy3_1796015182_5033_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

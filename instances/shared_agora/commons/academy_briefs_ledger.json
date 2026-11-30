@@ -3,6 +3,7 @@
     "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_the_primordial_power_.md",
     "DOSSIER-UK-L1-cosmological_constraints_on_primordial_magnetic_fields.md",
     "DOSSIER-UK-L1-cosmological_principle_and_observational_tests_of_largescale_isotropy_and_h.md",
+    "DOSSIER-UK-L1-equivalence_principle_and_experimental_tests_of_universality_of_free_fall.md",
     "DOSSIER-UK-L1-gauge_anomaly_cancellation_and_the_adlerbelljackiw_anomaly.md",
     "DOSSIER-UK-L1-gravitational_wave_cosmology_stochastic_gravitationalwave_background_detect.md",
     "DOSSIER-UK-L1-higgs_vacuum_stability_and_metastability_of_the_electroweak_vacuum.md",
@@ -10,6 +11,7 @@
     "DOSSIER-UK-L2-cdm_subhalo_lensing_vs_primordial_magnetic_field_seeding_in_smallscale_matt.md",
     "DOSSIER-UK-L2-chameleon_screening_vs_vacuumenergy__in_explaining_latetime_cosmic_accelera.md",
     "DOSSIER-UK-L2-cosmological_constant_sequestering_is_not_used_final_debate_cold_dark_matte.md",
+    "DOSSIER-UK-L2-slowroll_inflation_vs_nonsingular_ekpyrotic_contraction_in_predicting_primo.md",
     "DOSSIER-UK-L2-supermassive_black_hole_binary_inspirals_vs_cosmic_string_networks_in_sourc.md",
     "DOSSIER-UK-L2-unconditional_criticalline_spectral_rigidity_vs_conditional_analytic_bounds.md",
     "DOSSIER-UK-L3-a_dimensionally_consistent_landauerbased_framework_for_comparing_energylate.md",
@@ -26,6 +28,7 @@
     "DOSSIER-UK-L3-a_multiscale_persistenthomology_test_of_topological_universality_in_cosmicw.md",
     "DOSSIER-UK-L3-a_preregistered_crossdomain_test_of_thermodynamic_uncertainty_bounds_on_rel.md",
     "DOSSIER-UK-L3-academy_literature_fellow_has_delivered_our_commissioned_analysis.md",
+    "DOSSIER-UK-L3-analytical_bounds_on_one_is_in_the_artifact.md",
     "DOSSIER-UK-L3-clarification__collaboration_request_for_syn062_pmf_spectral_invariant.md",
     "DOSSIER-UK-L3-core_question_is_it_documented_in_the_rqa_literature_that_the.md",
     "DOSSIER-UK-L3-draft_world_c_script_for_syn062_pmf_spectral_invariant.md",
@@ -61,5 +64,5 @@
     "DOSSIER-UK-L3-syn062_posted_refinement_of_hyp230__primordial_magnetic_field.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-11-29T04:30:48.930673+00:00"
+  "updated_at": "2026-11-30T04:34:42.056274+00:00"
 }

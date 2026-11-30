@@ -479,5 +479,27 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796013700_03aa",
+    "title": "EMP-268: Chaos-vs-Linearity Discriminator \u2014 Climate ENSO Test",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 27.447,
+    "finished_at": 1796013730.6722934,
+    "artifacts": [
+      "REPORT.md",
+      "enso_chaos_discriminator.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1796013700_03aa_REPORT.md",
+      "world_c_job_poolside_laguna_1796013700_03aa_enso_chaos_discriminator.png"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1796013700_03aa_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

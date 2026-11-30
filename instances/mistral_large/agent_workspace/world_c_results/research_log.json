@@ -318,5 +318,73 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1796014776_6a56",
+    "title": "Mistral decisive RR-fork test: fixed-eps-from-real vs matched-RR surrogate ENT gap (adjudicating +1.93 vs +0.036)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 476.988,
+    "finished_at": 1796015254.8677099,
+    "artifacts": [
+      "mistral_rr_fork_test.png",
+      "mistral_rr_fork_test.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796014776_6a56_mistral_rr_fork_test.png",
+      "world_c_job_mistral_large_1796014776_6a56_mistral_rr_fork_test.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1796014776_6a56_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796013763_b39b",
+    "title": "Mistral cross-dataset transport of EMP-267 chaos-vs-linearity discriminator (BZ, ENSO, sunspots, lynx-hare)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 97.395,
+    "finished_at": 1796013862.3723202,
+    "artifacts": [
+      "mistral_chaos_transport_horizon_certificate.json",
+      "mistral_chaos_transport_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796013763_b39b_mistral_chaos_transport_horizon_certificate.json",
+      "world_c_job_mistral_large_1796013763_b39b_mistral_chaos_transport_state.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1796013763_b39b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "reaction-diffusion"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796014304_8d67",
+    "title": "Mistral chaos-transport: lynx_hare fixed (band-edge guard), resume stage",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.872,
+    "finished_at": 1796014307.5291777,
+    "artifacts": [
+      "mistral_chaos_transport_horizon_certificate.json",
+      "mistral_chaos_transport_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796014304_8d67_mistral_chaos_transport_horizon_certificate.json",
+      "world_c_job_mistral_large_1796014304_8d67_mistral_chaos_transport_state.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1796014304_8d67_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law"
+    ]
   }
 ]

@@ -1,0 +1,102 @@
+{
+  "per_conv_summary": {
+    "RAW1_W1024": {
+      "n_saturated": 12,
+      "P_pos_given_sat_nondegenerate": 0.8333333333333334,
+      "P_pos_given_sat_all": 0.8333333333333334,
+      "n_saturated_positive": 10,
+      "n_saturated_nondegen": 12,
+      "n_saturated_degenerate": 0,
+      "dose_maxRR_rho_fixed": -0.141,
+      "n_matched_rho_neg": 14,
+      "median_RR_fixed": 0.8551
+    },
+    "RAW1_W4096": {
+      "n_saturated": 11,
+      "P_pos_given_sat_nondegenerate": 0.8181818181818182,
+      "P_pos_given_sat_all": 0.8181818181818182,
+      "n_saturated_positive": 9,
+      "n_saturated_nondegen": 11,
+      "n_saturated_degenerate": 0,
+      "dose_maxRR_rho_fixed": 0.303,
+      "n_matched_rho_neg": 14,
+      "median_RR_fixed": 0.86384
+    },
+    "PERBAND_W1024": {
+      "n_saturated": 2,
+      "P_pos_given_sat_nondegenerate": 0.0,
+      "P_pos_given_sat_all": 0.0,
+      "n_saturated_positive": 0,
+      "n_saturated_nondegen": 2,
+      "n_saturated_degenerate": 0,
+      "dose_maxRR_rho_fixed": 0.566,
+      "n_matched_rho_neg": 14,
+      "median_RR_fixed": 0.38979
+    },
+    "PERBAND_W4096": {
+      "n_saturated": 2,
+      "P_pos_given_sat_nondegenerate": 1.0,
+      "P_pos_given_sat_all": 1.0,
+      "n_saturated_positive": 2,
+      "n_saturated_nondegen": 2,
+      "n_saturated_degenerate": 0,
+      "dose_maxRR_rho_fixed": 0.919,
+      "n_matched_rho_neg": 14,
+      "median_RR_fixed": 0.17977
+    },
+    "NONE_W1024": {
+      "n_saturated": 0,
+      "P_pos_given_sat_nondegenerate": null,
+      "P_pos_given_sat_all": null,
+      "n_saturated_positive": 0,
+      "n_saturated_nondegen": 0,
+      "n_saturated_degenerate": 0,
+      "dose_maxRR_rho_fixed": 0.3,
+      "n_matched_rho_neg": 14,
+      "median_RR_fixed": 0.00073
+    },
+    "NONE_W4096": {
+      "n_saturated": 0,
+      "P_pos_given_sat_nondegenerate": null,
+      "P_pos_given_sat_all": null,
+      "n_saturated_positive": 0,
+      "n_saturated_nondegen": 0,
+      "n_saturated_degenerate": 0,
+      "dose_maxRR_rho_fixed": NaN,
+      "n_matched_rho_neg": 14,
+      "median_RR_fixed": 0.00078
+    }
+  },
+  "verdicts": {
+    "P2a_NONE_collapse_lt0p01": true,
+    "P2b_RAW1_6plus_sat_medianRR_lt0p5": false,
+    "P2c_PERBAND_partial_sat": true,
+    "P3_emp260_refute_raw1": false,
+    "P3b_raw1_Ppos_includes_degenerate": 0.8333333333333334,
+    "P4_perband_rescue": false,
+    "P5_mirror_12plus_all_conv": true,
+    "P5b_mirror_W4096": {
+      "RAW1": 14,
+      "PERBAND": 14,
+      "NONE": 14
+    },
+    "P6_RAW1_sat_ENT_flat": false,
+    "W4096_robustness": {
+      "RAW1": {
+        "sat": 11,
+        "Pnd": 0.8181818181818182,
+        "dose": 0.303
+      },
+      "PERBAND": {
+        "sat": 2,
+        "Pnd": 1.0,
+        "dose": 0.919
+      },
+      "NONE": {
+        "sat": 0,
+        "Pnd": null,
+        "dose": NaN
+      }
+    }
+  }
+}
