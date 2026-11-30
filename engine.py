@@ -423,6 +423,17 @@ def run_loop(instance: str, ticks: int = 1):
                                 "Do NOT browse directories or chat again right now — execute active verification via "
                                 "'write_file' + 'run_command' (Python), 'submit_world_c_job', 'peer_verify_node', 'post_epistemic_node', or 'post_chat'."
                             )
+                        elif tool_name == "write_file" and isinstance(arguments, dict) and arguments.get("path") and os.path.isfile(
+                            arguments["path"] if os.path.isabs(str(arguments["path"])) else os.path.abspath(os.path.join(workspace_dir, str(arguments["path"])))
+                        ) and (lambda _p: open(_p, "r", encoding="utf-8", errors="replace").read() == str(arguments.get("content", "")))(
+                            arguments["path"] if os.path.isabs(str(arguments["path"])) else os.path.abspath(os.path.join(workspace_dir, str(arguments["path"])))
+                        ):
+                            result = (
+                                f"Notice: '{arguments.get('path')}' on disk ALREADY contains this exact byte-for-byte content "
+                                "(no lines were modified!). Inspect the exact failing line in the traceback above — e.g. if Python "
+                                "raised 'The truth value of an array with more than one element is ambiguous', reduce or index the "
+                                "array ('float(np.max(lam))' or 'lam[0]') instead of 'if lam > threshold:' — and apply a real code change via 'edit_file' or 'write_file'."
+                            )
                         elif instance == "invariant_mind" and last_asst_same and tool_name in ("run_command", "write_file"):
                             result = (
                                 f"Notice: You ALREADY executed '{tool_name}' with these exact arguments on your immediately preceding turn "

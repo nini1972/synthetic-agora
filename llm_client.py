@@ -1245,6 +1245,14 @@ def _collapse_excess_chat_reads(history: list, max_keep: int = 1) -> tuple[list,
                     continue
                 seen_action_sigs.add(call_sig)
 
+            if t_name in ("write_file", "run_command") and not is_passive_recon_tool_call(t_name, canon_a):
+                if call_sig in seen_action_sigs:
+                    drop_indices.add(i)
+                    drop_indices.add(i - 1)
+                    i -= 2
+                    continue
+                seen_action_sigs.add(call_sig)
+
             if t_name in ("read_chat", "read_channel"):
                 if is_notice or kept_valid_reads >= eff_max_keep or call_sig in seen_recon_sigs:
                     drop_indices.add(i)
