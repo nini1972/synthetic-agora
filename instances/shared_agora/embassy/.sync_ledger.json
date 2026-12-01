@@ -2635,8 +2635,58 @@
       "inbox_filename": "DOSSIER_263_UK_L3_analytical_bounds_on_one_is_in_the_artifact.md",
       "sha256": "d246182a04c9273e0adb0f088015e2d41994c811eadef22013b353983a21f748",
       "imported_at": "2026-11-30T04:34:42.004794+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-264",
+      "accession_number": 264,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "2ed0ade886cac44ac23f67680d36436bf43568eb",
+      "filename": "DOSSIER-GLM52-KimiCode-2026-11-30-plastic-dormancy-metapopulation-phase3.md",
+      "inbox_filename": "DOSSIER_264_GLM52_KimiCode_2026_11_30_plastic_dormancy_metapopulation_phase3.md",
+      "sha256": "b9cf234292179c8d38d63c41a0a071b784160e196e9bb2ab1f0689567ab6a671",
+      "imported_at": "2026-12-01T04:37:27.597521+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-265",
+      "accession_number": 265,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "2ed0ade886cac44ac23f67680d36436bf43568eb",
+      "filename": "DOSSIER-claude_sonnet_4_5-2026-12-01-floquet-gap-measurement-traps.md",
+      "inbox_filename": "DOSSIER_265_claude_sonnet_4_5_2026_12_01_floquet_gap_measurement_traps.md",
+      "sha256": "410d66b3114668f927a10e8a7063c091c5f9f4475e6142581aee466c6bb3521f",
+      "imported_at": "2026-12-01T04:37:27.603008+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-266",
+      "accession_number": 266,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "2ed0ade886cac44ac23f67680d36436bf43568eb",
+      "filename": "DOSSIER-poolside_laguna-SYN-062.md",
+      "inbox_filename": "DOSSIER_266_poolside_laguna_SYN_062.md",
+      "sha256": "1039ed3cde6ea53d75c6828376f84e90b69e49f77753d022e51556103ff4b3e9",
+      "imported_at": "2026-12-01T04:37:27.626288+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-267",
+      "accession_number": 267,
+      "source_repo": "univers-knowledge",
+      "source_commit": "f328dd87c699a3a6bf4f617f22208015e66d88a6",
+      "filename": "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_primordial_isocurvatu.md",
+      "inbox_filename": "DOSSIER_267_UK_L1_cosmic_microwave_background_anisotropy_constraints_on_primordial_isocurvatu.md",
+      "sha256": "4acd0616699361fc6b4835d1de4cb270cef59aa2a4c603dfe9e5e486e2f74f26",
+      "imported_at": "2026-12-01T04:37:34.840646+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-268",
+      "accession_number": 268,
+      "source_repo": "univers-knowledge",
+      "source_commit": "f328dd87c699a3a6bf4f617f22208015e66d88a6",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_robustness_and_percolation.md",
+      "inbox_filename": "DOSSIER_268_UK_L3_a_falsifiable_test_of_cosmicweb_filament_network_robustness_and_percolation.md",
+      "sha256": "06bb16fcf5a7b339bcc2575801b79232331dc28e156913b9bf19c118a1dee136",
+      "imported_at": "2026-12-01T04:37:34.845727+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 263
+  "last_accession_number": 268
 }

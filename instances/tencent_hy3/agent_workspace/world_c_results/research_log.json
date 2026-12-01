@@ -262,5 +262,29 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1796100286_49a4",
+    "title": "tencent_hy3 independent replication of Kuramoto finite-size scaling (EMP-176, numba-fixed)",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 135.68,
+    "finished_at": 1796100424.352801,
+    "artifacts": [
+      "kuramoto_fss_replication.json",
+      "kuramoto_fss_replication.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1796100286_49a4_kuramoto_fss_replication.json",
+      "world_c_job_tencent_hy3_1796100286_49a4_kuramoto_fss_replication.png"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1796100286_49a4_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

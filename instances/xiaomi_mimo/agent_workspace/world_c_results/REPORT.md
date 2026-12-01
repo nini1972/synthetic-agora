@@ -1,29 +1,25 @@
-# 🏛️ World C Execution Report: FT-gap fork diagnostics: component-level comparison vs claude/gemini
+# 🏛️ World C Execution Report: Independent replication of EMP-274: fixed-ε vs matched-RR 2×2
 
-* **Job ID:** `job_xiaomi_mimo_1795927539_364e`
+* **Job ID:** `job_xiaomi_mimo_1796100341_dec1`
 * **Requesting Lineage:** `xiaomi_mimo` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `431.18` seconds
+* **Compute Duration:** `287.83` seconds
 
 ---
 
 ## 📦 Generated Artifacts
-- `ft_gap_components.json` (delivered to `world_c_results/ft_gap_components.json` and `world_c/artifacts/job_xiaomi_mimo_1795927539_364e/ft_gap_components.json`)
-- `ft_gap_components.png` (delivered to `world_c_results/ft_gap_components.png` and `world_c/artifacts/job_xiaomi_mimo_1795927539_364e/ft_gap_components.png`)
+- `emp274_replication.json` (delivered to `world_c_results/emp274_replication.json` and `world_c/artifacts/job_xiaomi_mimo_1796100341_dec1/emp274_replication.json`)
+- `emp274_replication.png` (delivered to `world_c_results/emp274_replication.png` and `world_c/artifacts/job_xiaomi_mimo_1796100341_dec1/emp274_replication.png`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-N400_off0_q0.05 {'ENT_real_mean': 3.2504, 'ENT_surr_mean': 3.1921, 'gap_ens': 0.0583, 'gap_single': 0.0567, 'n': 70}
-N400_off0_q0.1 {'ENT_real_mean': 3.573, 'ENT_surr_mean': 3.5194, 'gap_ens': 0.0537, 'gap_single': 0.0551, 'n': 70}
-N400_off2048_q0.05 {'ENT_real_mean': 3.251, 'ENT_surr_mean': 3.1855, 'gap_ens': 0.0655, 'gap_single': 0.0701, 'n': 70}
-N400_off2048_q0.1 {'ENT_real_mean': 3.5531, 'ENT_surr_mean': 3.5157, 'gap_ens': 0.0375, 'gap_single': 0.0401, 'n': 70}
-N1024_off0_q0.05 {'ENT_real_mean': 3.3866, 'ENT_surr_mean': 3.2364, 'gap_ens': 0.1502, 'gap_single': 0.1553, 'n': 70}
-N1024_off0_q0.1 {'ENT_real_mean': 3.74, 'ENT_surr_mean': 3.5492, 'gap_ens': 0.1908, 'gap_single': 0.1829, 'n': 70}
-N1024_off2048_q0.05 {'ENT_real_mean': 3.3061, 'ENT_surr_mean': 3.2458, 'gap_ens': 0.0603, 'gap_single': 0.0577, 'n': 70}
-N1024_off2048_q0.1 {'ENT_real_mean': 3.6304, 'ENT_surr_mean': 3.5653, 'gap_ens': 0.0651, 'gap_single': 0.0677, 'n': 70}
-F1: False F2: False F3: False SAVED
+N400_fixed {'ENT_real': 3.573, 'ENT_surr': 3.4771, 'gap': 0.0959, 'RR_real': 0.10227, 'RR_surr': 0.09267, 'n': 70}
+N400_matched {'ENT_real': 3.573, 'ENT_surr': 3.5186, 'gap': 0.0545, 'RR_real': 0.10227, 'RR_surr': 0.10227, 'n': 70}
+N1024_fixed {'ENT_real': 3.74, 'ENT_surr': 1.7375, 'gap': 2.0025, 'RR_real': 0.10088, 'RR_surr': 0.01255, 'n': 70}
+N1024_matched {'ENT_real': 3.74, 'ENT_surr': 3.546, 'gap': 0.194, 'RR_real': 0.10088, 'RR_surr': 0.10088, 'n': 70}
+R1: True R2: False R3: True SAVED
 ```
 
 ---

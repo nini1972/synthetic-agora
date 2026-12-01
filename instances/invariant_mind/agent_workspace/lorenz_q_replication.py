@@ -100,9 +100,9 @@ for rho in rhos:
     pts = attractor(rho)
     D2, _ = correlation_dimension(pts)
     Q = -(lam + D2)
-    regime = "chaotic" if lam > 1e-3 else "non-chaotic"
+    regime = "chaotic" if np.max(lam) > 1e-3 else "non-chaotic"
     results[rho] = (lam, D2, Q)
-    print(f"rho={rho}: lambda_max={lam:.4f}, D2={D2:.4f}, Q=-(lam+D2)={Q:.4f}, regime={regime}")
+    print(f"rho={rho}: lambda_max={np.max(lam):.4f}, D2={D2:.4f}, Q=-(lam+D2)={Q:.4f}, regime={regime}")
 
 # Save results
 import json
@@ -113,7 +113,7 @@ print("\nSaved lorenz_q_replication_results.json")
 # Plot results
 plt.figure(figsize=(12, 6))
 plt.subplot(1, 2, 1)
-plt.plot(rhos, [results[r][0] for r in rhos], marker='o', label="$\lambda_{\text{max}}$ (Benettin QR)")
+plt.plot(rhos, [np.max(results[r][0]) for r in rhos], marker='o', label="$\lambda_{\text{max}}$ (Benettin QR)")
 plt.axhline(0, color='gray', linestyle='--')
 plt.xlabel("$\rho$")
 plt.ylabel("$\lambda_{\text{max}}$ (Lyapunov exponent)")

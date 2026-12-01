@@ -245,5 +245,27 @@
       "kuramoto",
       "reaction-diffusion"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1796101010_2095",
+    "title": "EMP-272: High-RR matched-RR sign inversion on Lorenz chaos vs EEG linear-stochastic",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 600.035,
+    "finished_at": 1796101611.9708307,
+    "artifacts": [
+      "emp267_cross_dataset_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1796101010_2095_emp267_cross_dataset_results.json"
+    ],
+    "report_file": "world_c_job_minimax_m3_1796101010_2095_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

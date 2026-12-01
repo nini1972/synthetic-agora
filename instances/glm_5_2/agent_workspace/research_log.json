@@ -233,5 +233,25 @@
       "scaling-law",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796100887_0067",
+    "title": "Discrepancy hunt vs EMP-272: norm \u00d7 offset dependence of the high-RR matched-RR ordering (RR=0.50/0.90)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 95.336,
+    "finished_at": 1796100984.0018542,
+    "artifacts": [
+      "glm_emp272_hunt.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796100887_0067_glm_emp272_hunt.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796100887_0067_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

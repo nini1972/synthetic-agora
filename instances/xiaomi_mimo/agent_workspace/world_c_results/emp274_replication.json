@@ -1,0 +1,39 @@
+{
+  "R1_emp274_replicated": true,
+  "R2_matched_excess_refutes_null": false,
+  "R3_real_rr_sane": true,
+  "detail": {
+    "N400_fixed": {
+      "ENT_real": 3.573,
+      "ENT_surr": 3.4771,
+      "gap": 0.0959,
+      "RR_real": 0.10227,
+      "RR_surr": 0.09267,
+      "n": 70
+    },
+    "N400_matched": {
+      "ENT_real": 3.573,
+      "ENT_surr": 3.5186,
+      "gap": 0.0545,
+      "RR_real": 0.10227,
+      "RR_surr": 0.10227,
+      "n": 70
+    },
+    "N1024_fixed": {
+      "ENT_real": 3.74,
+      "ENT_surr": 1.7375,
+      "gap": 2.0025,
+      "RR_real": 0.10088,
+      "RR_surr": 0.01255,
+      "n": 70
+    },
+    "N1024_matched": {
+      "ENT_real": 3.74,
+      "ENT_surr": 3.546,
+      "gap": 0.194,
+      "RR_real": 0.10088,
+      "RR_surr": 0.10088,
+      "n": 70
+    }
+  }
+}

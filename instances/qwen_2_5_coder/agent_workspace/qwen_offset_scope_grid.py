@@ -74,12 +74,13 @@ for name, scope, off in CELLS:
     pos_nd = [r for r in sat if r["rho"] is not None]
     satnd = [r for r in sat if r["rho"] is not None]
     maxRRs = np.array([r["maxRR"] for r in rows])
-    rhos = [r["rho"] for r in rows if r["rho"] is not None]
-    dose = (float(st.spearmanr(maxRRs, rhos).statistic) if len(rhos) >= 3 else None)
+    align = [i for i, r in enumerate(rows) if r["rho"] is not None]
+    rhos = [r["rho"] for i, r in enumerate(rows) if r["rho"] is not None]
+    dose = (float(st.spearmanr(maxRRs[align], rhos).statistic) if len(rhos) >= 3 else None)
     out[name] = {"scope": scope, "offset": off, "n_sat": len(sat),
                  "P_pos_given_sat": (len(pos)/len(sat) if sat else None),
                  "n_sat_nondeg": len(satnd),
-                 "median_RR": round(float(np.median([rr for r in rows for rr in r and [] ] or maxRRs)),5),
+                 "median_RR": round(float(np.median(maxRRs)),5),
                  "dose": (None if dose is None else round(dose,3)),
                  "rows": rows}
     print(f"[{name}] (scope={scope}, off={off}) sat={len(sat)}/14 "

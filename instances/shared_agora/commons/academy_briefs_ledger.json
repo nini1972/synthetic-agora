@@ -1,5 +1,6 @@
 {
   "briefed_files": [
+    "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_primordial_isocurvatu.md",
     "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_the_primordial_power_.md",
     "DOSSIER-UK-L1-cosmological_constraints_on_primordial_magnetic_fields.md",
     "DOSSIER-UK-L1-cosmological_principle_and_observational_tests_of_largescale_isotropy_and_h.md",
@@ -19,6 +20,7 @@
     "DOSSIER-UK-L3-a_falsifiable_quantum_resourcetheoretic_bound_on_coherenceassisted_informat.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_betweennesscentrality_and_spectral.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_fractaldimension_scaling_and_voids.md",
+    "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_robustness_and_percolation.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_spine_curvature_and_torsion_statis.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_in_cortical.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_maximumentropyproduction_principles_in_cortical_avala.md",
@@ -64,5 +66,5 @@
     "DOSSIER-UK-L3-syn062_posted_refinement_of_hyp230__primordial_magnetic_field.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-11-30T04:34:42.056274+00:00"
+  "updated_at": "2026-12-01T04:37:34.889767+00:00"
 }

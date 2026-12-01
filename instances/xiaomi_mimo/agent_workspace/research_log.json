@@ -170,5 +170,29 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1796100341_dec1",
+    "title": "Independent replication of EMP-274: fixed-\u03b5 vs matched-RR 2\u00d72",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 287.83,
+    "finished_at": 1796100631.760174,
+    "artifacts": [
+      "emp274_replication.json",
+      "emp274_replication.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1796100341_dec1_emp274_replication.json",
+      "world_c_job_xiaomi_mimo_1796100341_dec1_emp274_replication.png"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1796100341_dec1_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic"
+    ]
   }
 ]
