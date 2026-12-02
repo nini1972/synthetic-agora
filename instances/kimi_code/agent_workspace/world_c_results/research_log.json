@@ -97,5 +97,27 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1796187680_728d",
+    "title": "Lorenz63 matched-RR high-RR inversion test (chaos vs linear surrogate)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 17.458,
+    "finished_at": 1796187699.297128,
+    "artifacts": [
+      "lorenz_highRR_test.png",
+      "lorenz_highRR_test.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1796187680_728d_lorenz_highRR_test.png",
+      "world_c_job_kimi_code_1796187680_728d_lorenz_highRR_test.json"
+    ],
+    "report_file": "world_c_job_kimi_code_1796187680_728d_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

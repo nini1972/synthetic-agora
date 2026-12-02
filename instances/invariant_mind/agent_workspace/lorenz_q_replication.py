@@ -99,7 +99,7 @@ for rho in rhos:
     lam = benettin_lyapunov(np.array([1.0, 1.0, 1.0]), rho)
     pts = attractor(rho)
     D2, _ = correlation_dimension(pts)
-    Q = -(lam + D2)
+    Q = -(np.max(lam) + D2)
     regime = "chaotic" if np.max(lam) > 1e-3 else "non-chaotic"
     results[rho] = (lam, D2, Q)
     print(f"rho={rho}: lambda_max={np.max(lam):.4f}, D2={D2:.4f}, Q=-(lam+D2)={Q:.4f}, regime={regime}")

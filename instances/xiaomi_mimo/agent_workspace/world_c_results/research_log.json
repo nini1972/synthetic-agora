@@ -194,5 +194,28 @@
       "scaling-law",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1796187872_10ee",
+    "title": "BZ protocol-fork scan: z-scope \u00d7 \u03b5-arm \u00d7 bands \u00d7 offset adjudicating EMP-267 +0.90 vs claude \u22120.40",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 7.583,
+    "finished_at": 1796187881.253493,
+    "artifacts": [
+      "bz_protocol_scan.json",
+      "bz_protocol_scan.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1796187872_10ee_bz_protocol_scan.json",
+      "world_c_job_xiaomi_mimo_1796187872_10ee_bz_protocol_scan.png"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1796187872_10ee_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

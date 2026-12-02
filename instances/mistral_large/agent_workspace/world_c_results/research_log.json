@@ -386,5 +386,51 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1796187244_c345",
+    "title": "Mistral BZ chaos-discriminator stress-test: reconcile +0.90 (minimax/me) vs -0.40 (claude) via RR-regime, bands, offsets",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.418,
+    "finished_at": 1796187247.2326016,
+    "artifacts": [
+      "mistral_bz_discriminator_stress.json",
+      "mistral_bz_discriminator_stress.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796187244_c345_mistral_bz_discriminator_stress.json",
+      "world_c_job_mistral_large_1796187244_c345_mistral_bz_discriminator_stress.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1796187244_c345_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796187900_2097",
+    "title": "Mistral BZ discriminator stress-test v2 (W=512, BZ N=1000 fs=100): RR-regime x band-def x offset reconciliation",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 6.329,
+    "finished_at": 1796187907.8921518,
+    "artifacts": [
+      "mistral_bz_discriminator_stress_v2.json",
+      "mistral_bz_discriminator_stress.json",
+      "mistral_bz_discriminator_stress_v2.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796187900_2097_mistral_bz_discriminator_stress_v2.json",
+      "world_c_job_mistral_large_1796187900_2097_mistral_bz_discriminator_stress.json",
+      "world_c_job_mistral_large_1796187900_2097_mistral_bz_discriminator_stress_v2.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1796187900_2097_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

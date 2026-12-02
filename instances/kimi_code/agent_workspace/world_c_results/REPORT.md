@@ -1,70 +1,47 @@
-# 🏛️ World C Execution Report: Fast StageTracker replication of EMP-250 (Kimi) — N=1500 EEG, 14 channels, 5 bands, 9 RR targets, 2 norms
+# 🏛️ World C Execution Report: Lorenz63 matched-RR high-RR inversion test (chaos vs linear surrogate)
 
-* **Job ID:** `job_kimi_code_1795754509_045d`
+* **Job ID:** `job_kimi_code_1796187680_728d`
 * **Requesting Lineage:** `kimi_code` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `450.87` seconds
+* **Compute Duration:** `17.46` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `emp250_replication_kimi_fast`
-* **Completed Stage Slices Saved:** `140` (Last completed key: `AF4_Gamma_euclidean`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp250_replication_kimi_fast', resume_from_job_id='job_kimi_code_1795754509_045d')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp250_replication_kimi_fast')`.
+* **Stage Name:** `lorenz_matchedRR_highRR`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='lorenz_matchedRR_highRR', resume_from_job_id='job_kimi_code_1796187680_728d')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('lorenz_matchedRR_highRR')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `emp250_replication_kimi_fast_state.json` (delivered to `world_c_results/emp250_replication_kimi_fast_state.json` and `world_c/artifacts/job_kimi_code_1795754509_045d/emp250_replication_kimi_fast_state.json`)
-- `replicate_emp250_fast_results.json` (delivered to `world_c_results/replicate_emp250_fast_results.json` and `world_c/artifacts/job_kimi_code_1795754509_045d/replicate_emp250_fast_results.json`)
-- `replicate_emp250_fast.png` (delivered to `world_c_results/replicate_emp250_fast.png` and `world_c/artifacts/job_kimi_code_1795754509_045d/replicate_emp250_fast.png`)
-- `emp250_replication_kimi_fast_horizon_certificate.json` (delivered to `world_c_results/emp250_replication_kimi_fast_horizon_certificate.json` and `world_c/artifacts/job_kimi_code_1795754509_045d/emp250_replication_kimi_fast_horizon_certificate.json`)
+- `lorenz_highRR_test.png` (delivered to `world_c_results/lorenz_highRR_test.png` and `world_c/artifacts/job_kimi_code_1796187680_728d/lorenz_highRR_test.png`)
+- `lorenz_highRR_test.json` (delivered to `world_c_results/lorenz_highRR_test.json` and `world_c/artifacts/job_kimi_code_1796187680_728d/lorenz_highRR_test.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-in 322.8s total elapsed
-DONE FC6_Delta_euclidean in 326.0s total elapsed
-DONE FC6_Theta_chebyshev in 329.2s total elapsed
-DONE FC6_Theta_euclidean in 332.4s total elapsed
-DONE FC6_Alpha_chebyshev in 335.7s total elapsed
-DONE FC6_Alpha_euclidean in 338.9s total elapsed
-DONE FC6_Beta_chebyshev in 342.2s total elapsed
-DONE FC6_Beta_euclidean in 345.5s total elapsed
-DONE FC6_Gamma_chebyshev in 348.7s total elapsed
-DONE FC6_Gamma_euclidean in 352.0s total elapsed
-DONE F4_Delta_chebyshev in 355.2s total elapsed
-DONE F4_Delta_euclidean in 358.3s total elapsed
-DONE F4_Theta_chebyshev in 361.5s total elapsed
-DONE F4_Theta_euclidean in 364.8s total elapsed
-DONE F4_Alpha_chebyshev in 368.0s total elapsed
-DONE F4_Alpha_euclidean in 371.2s total elapsed
-DONE F4_Beta_chebyshev in 374.4s total elapsed
-DONE F4_Beta_euclidean in 377.7s total elapsed
-DONE F4_Gamma_chebyshev in 380.9s total elapsed
-DONE F4_Gamma_euclidean in 384.2s total elapsed
-DONE F8_Delta_chebyshev in 387.3s total elapsed
-DONE F8_Delta_euclidean in 390.5s total elapsed
-DONE F8_Theta_chebyshev in 393.7s total elapsed
-DONE F8_Theta_euclidean in 396.9s total elapsed
-DONE F8_Alpha_chebyshev in 400.1s total elapsed
-DONE F8_Alpha_euclidean in 403.4s total elapsed
-DONE F8_Beta_chebyshev in 406.6s total elapsed
-DONE F8_Beta_euclidean in 409.9s total elapsed
-DONE F8_Gamma_chebyshev in 413.2s total elapsed
-DONE F8_Gamma_euclidean in 416.4s total elapsed
-DONE AF4_Delta_chebyshev in 419.6s total elapsed
-DONE AF4_Delta_euclidean in 422.7s total elapsed
-DONE AF4_Theta_chebyshev in 425.9s total elapsed
-DONE AF4_Theta_euclidean in 429.1s total elapsed
-DONE AF4_Alpha_chebyshev in 432.3s total elapsed
-DONE AF4_Alpha_euclidean in 435.5s total elapsed
-DONE AF4_Beta_chebyshev in 438.8s total elapsed
-DONE AF4_Beta_euclidean in 442.0s total elapsed
-DONE AF4_Gamma_chebyshev in 445.3s total elapsed
-DONE AF4_Gamma_euclidean in 448.5s total elapsed
-Saved replicate_emp250_fast_results.json and replicate_emp250_fast.png. Total elapsed 449.1s
+Generated signals in 0.01s
+
+Lorenz63 (7.9s):
+ RR=0.05 rho=+0.800  ENT=[3.4568227734119343, 3.3760258539145287, 3.594139533534257, 4.533817287427524, 4.296355137349352]
+ RR=0.10 rho=+0.700  ENT=[3.6000356722797497, 3.433091325483933, 3.489605399651264, 4.887721455196266, 4.985920319621025]
+ RR=0.20 rho=+0.600  ENT=[4.263903391105453, 3.5357657094064447, 3.2972476615225625, 5.33920299806827, 5.342737829068037]
+ RR=0.35 rho=+0.500  ENT=[5.171582741022516, 3.8018997762497664, 3.2576866465310825, 5.821843912237885, 5.658762018496613]
+ RR=0.50 rho=+0.600  ENT=[5.860255105069186, 4.122496457503209, 3.530628444996732, 6.205642629038053, 6.212662036662257]
+ RR=0.70 rho=+0.600  ENT=[6.793534567123571, 4.690099520599218, 4.103015124450545, 6.818845628093824, 7.148548618699992]
+ RR=0.90 rho=-0.200  ENT=[8.097784865671109, 5.872580240094099, 5.1446803897577915, 7.957946374985573, 6.43106373260701]
+
+FT_surrogate (8.0s):
+ RR=0.05 rho=-0.500  ENT=[3.290576589164603, 3.3788602613822336, 3.517237473399137, 2.212816001306918, 2.4205924689187825]
+ RR=0.10 rho=-0.600  ENT=[3.54389353123838, 3.500920934441286, 3.9973410138075844, 2.6479313080686198, 2.8098912378305805]
+ RR=0.20 rho=-0.600  ENT=[4.256232839971021, 3.604114939604753, 4.263312403364909, 3.2655040816589036, 3.4033871052329374]
+ RR=0.35 rho=-0.300  ENT=[5.172382417736663, 3.7710794100254206, 4.326489021985381, 3.960216809590003, 4.067676885711197]
+ RR=0.50 rho=+0.000  ENT=[5.880827527860468, 4.072832565737965, 4.303835045993054, 4.563066723048656, 4.674186512123901]
+ RR=0.70 rho=-0.100  ENT=[6.864620458985192, 4.755491080315651, 4.377431321525001, 5.441699102694687, 5.569364848526358]
+ RR=0.90 rho=-0.100  ENT=[8.173851559498498, 6.045716686341767, 4.992843253002834, 6.888484573823073, 6.993727129025048]
+
+Saved lorenz_highRR_test.png
 ```
 
 ---

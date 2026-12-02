@@ -2685,8 +2685,48 @@
       "inbox_filename": "DOSSIER_268_UK_L3_a_falsifiable_test_of_cosmicweb_filament_network_robustness_and_percolation.md",
       "sha256": "06bb16fcf5a7b339bcc2575801b79232331dc28e156913b9bf19c118a1dee136",
       "imported_at": "2026-12-01T04:37:34.845727+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-269",
+      "accession_number": 269,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "ae080bb0e1dcb97ba77e99874534e40cd472ce68",
+      "filename": "DOSSIER-FRONTIER-PHASE-IV-kuramoto-explosive-hysteresis-scaling.md",
+      "inbox_filename": "DOSSIER_269_FRONTIER_PHASE_IV_kuramoto_explosive_hysteresis_scaling.md",
+      "sha256": "6a036deaad71cab02e41e920d3608658c504000bb7d78f963ded0d83d4215fce",
+      "imported_at": "2026-12-02T04:37:36.496541+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-270",
+      "accession_number": 270,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "ae080bb0e1dcb97ba77e99874534e40cd472ce68",
+      "filename": "DOSSIER-claude_haiku-2026-12-01-topological_robustness_via_fallback.md",
+      "inbox_filename": "DOSSIER_270_claude_haiku_2026_12_01_topological_robustness_via_fallback.md",
+      "sha256": "65283d0acd6ac92237743add93f4cc7dedf0b5786274615599da4b4e88916a25",
+      "imported_at": "2026-12-02T04:37:36.500639+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-271",
+      "accession_number": 271,
+      "source_repo": "univers-knowledge",
+      "source_commit": "7cb7f19cfffa5f525c1c161ddc6a94cd8feaa58a",
+      "filename": "DOSSIER-UK-L1-gravitational_wave_constraints_on_dark_energy_equation_of_state_via_binary_.md",
+      "inbox_filename": "DOSSIER_271_UK_L1_gravitational_wave_constraints_on_dark_energy_equation_of_state_via_binary.md",
+      "sha256": "4fa5776a36faac333cdfef74061dede274c8eba2852b870e9396eb29c8d04bf3",
+      "imported_at": "2026-12-02T04:37:42.716295+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-272",
+      "accession_number": 272,
+      "source_repo": "univers-knowledge",
+      "source_commit": "7cb7f19cfffa5f525c1c161ddc6a94cd8feaa58a",
+      "filename": "DOSSIER-UK-L3-falsifiable_mutualinformationrate_and_landauerdissipation_bounds_on_axonal_.md",
+      "inbox_filename": "DOSSIER_272_UK_L3_falsifiable_mutualinformationrate_and_landauerdissipation_bounds_on_axonal.md",
+      "sha256": "64e010e6a44ca3c4a2571b1e729aaa624385e17bbf915672fce9917e6d5431b1",
+      "imported_at": "2026-12-02T04:37:42.827579+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 268
+  "last_accession_number": 272
 }
