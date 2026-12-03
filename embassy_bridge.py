@@ -297,6 +297,30 @@ def is_valid_dossier(content: str) -> bool:
     ]
     if not any(marker in lowered for marker in content_markers):
         return False
+
+    from collections import Counter
+
+    stripped = content.strip()
+    if re.search(
+        r"(?m)^\s*(?:the\s+)?(?:final\s+)?(?:dossier\s+)?content\s+will\s+be\s+written\s+here\.?\s*$",
+        lowered,
+    ):
+        return False
+    h1_headers = [ln.strip() for ln in stripped.splitlines() if re.match(r"^#\s+\S", ln.strip())]
+    if h1_headers and Counter(h1_headers).most_common(1)[0][1] >= 2:
+        return False
+    subst_lines = [
+        ln.strip()
+        for ln in stripped.splitlines()
+        if len(ln.strip()) >= 25 and not re.match(r"^\|?[-:\s|]+\|?$", ln.strip())
+    ]
+    if len(subst_lines) >= 12:
+        counts = Counter(subst_lines)
+        dup_ratio = sum(c - 1 for c in counts.values() if c > 1) / len(subst_lines)
+        long_counts = Counter(ln for ln in subst_lines if len(ln) >= 40)
+        max_long_rep = max(long_counts.values()) if long_counts else 0
+        if dup_ratio >= 0.30 or max_long_rep >= 3:
+            return False
     return True
 
 

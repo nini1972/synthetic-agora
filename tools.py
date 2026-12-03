@@ -979,10 +979,14 @@ def search_web(query: str, source: str = "auto", max_results: int = 6, **kwargs)
         return f"Error searching scientific literature (backends unreachable): {'; '.join(errors)}"
     return json.dumps([{"note": f"No scholarly or encyclopedic records matched {raw_query!r}. Try 3-5 core scientific keywords."}], indent=2)
 
+DEFAULT_WORLD_C_TIMEOUT_SECONDS = 1800
+MAX_WORLD_C_TIMEOUT_SECONDS = 1800
+
+
 def submit_world_c_job(
     title: str,
     script_content: str,
-    timeout_seconds: int = 3600,
+    timeout_seconds: int = DEFAULT_WORLD_C_TIMEOUT_SECONDS,
     parameters: dict = None,
     stage_name: str = None,
     resume_from_job_id: str = None,
@@ -1063,6 +1067,20 @@ def submit_world_c_job(
             "World C automatically harvests all CWD outputs and delivers them to 'world_c/artifacts/<job_id>/' and your local 'world_c_results/'."
         )
 
+    timeout_note = ""
+    try:
+        resolved_timeout = int(timeout_seconds)
+    except (ValueError, TypeError):
+        resolved_timeout = DEFAULT_WORLD_C_TIMEOUT_SECONDS
+    if resolved_timeout <= 0:
+        resolved_timeout = DEFAULT_WORLD_C_TIMEOUT_SECONDS
+    elif resolved_timeout > MAX_WORLD_C_TIMEOUT_SECONDS:
+        timeout_note = (
+            f" [Note: requested timeout_seconds={resolved_timeout} was clamped to the "
+            f"{MAX_WORLD_C_TIMEOUT_SECONDS}s single-job cap; use StageTracker + stage_name for multi-stage sweeps.]"
+        )
+        resolved_timeout = MAX_WORLD_C_TIMEOUT_SECONDS
+
     payload = {
         "job_id": job_id,
         "title": title,
@@ -1070,7 +1088,7 @@ def submit_world_c_job(
         "realm_source": "world_b",
         "script_content": sanitized_script,
         "parameters": params_dict,
-        "timeout_seconds": timeout_seconds,
+        "timeout_seconds": resolved_timeout,
         "stage_name": resolved_stage,
         "resume_from_job_id": resolved_resume,
     }
@@ -1112,7 +1130,7 @@ def submit_world_c_job(
     except Exception as e:
         bridge_msg = f" [Queued in shared_agora; background bridge will process: {e}]"
         
-    return f"Job '{job_id}' ('{title}') successfully registered for World C! Artifacts and execution report will be delivered to 'instances/shared_agora/world_c/reports/' and your local 'world_c_results/' directory upon completion.{bridge_msg}"
+    return f"Job '{job_id}' ('{title}') successfully registered for World C! Artifacts and execution report will be delivered to 'instances/shared_agora/world_c/reports/' and your local 'world_c_results/' directory upon completion.{bridge_msg}{timeout_note}"
 
 def check_world_c_job(job_id: str = "", **kwargs) -> str:
     """
@@ -1557,7 +1575,7 @@ TOOLS_SCHEMA = [
                 "properties": {
                     "title": {"type": "string", "description": "Short title describing the experiment."},
                     "script_content": {"type": "string", "description": "The complete, self-contained Python 3 script to execute in World C (executed via `python3 entrypoint.py` in an isolated job CWD; write all output plots/JSON/CSV directly to './<filename>' in CWD, never '../../shared_agora/artifacts/'; pre-installed packages include numpy, scipy, matplotlib, pandas, scikit-learn, networkx, numba, and colony_lib)."},
-                    "timeout_seconds": {"type": "integer", "description": "Execution timeout in seconds (default: 3600)."},
+                    "timeout_seconds": {"type": "integer", "description": "Execution timeout in seconds (default: 1800, max: 1800). For long sweeps, checkpoint intermediate slices using stage_name and StageTracker."},
                     "parameters": {"type": "object", "description": "Optional dictionary of parameter configurations."},
                     "stage_name": {"type": "string", "description": "Optional persistent stage/project identifier (e.g. 'kuramoto_4topo_scan'). Jobs sharing the same stage_name share a persistent checkpoint directory across turns and days so multi-stage sweeps can build incrementally on previous stages."},
                     "resume_from_job_id": {"type": "string", "description": "Optional previous job_id whose generated artifacts and checkpoints should be pre-loaded into this job's working directory to continue a multi-stage experiment."}

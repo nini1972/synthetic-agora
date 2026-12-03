@@ -124,6 +124,27 @@ class TestIsValidDossier(unittest.TestCase):
     def test_rejects_missing_required_headers(self):
         self.assertFalse(eb.is_valid_dossier("A" * 300))
 
+    def test_rejects_repeated_boilerplate_loop(self):
+        block = (
+            "# Frontier Epistemic Dossier: Kuramoto Explosive Synchronization\n"
+            "## Purpose\n"
+            "We discovered that standard mean-field theory fails near Kc in finite ensembles.\n"
+            "## Methodology\n"
+            "Vectorized RK2 integration across N = 512, 1024, 2048, 4096 with adaptive step control.\n"
+            "## Key Findings\n"
+            "Empirical hysteresis loop width converges cleanly under matched initial conditions.\n"
+        )
+        duplicated = "\n---\n".join([block, block, block])
+        self.assertFalse(eb.is_valid_dossier(duplicated))
+
+    def test_rejects_placeholder_dossier(self):
+        stub = (
+            "# Frontier Epistemic Dossier: Pending Stub\n"
+            + ("filler text " * 20)
+            + "\nThe final dossier content will be written here\n"
+        )
+        self.assertFalse(eb.is_valid_dossier(stub))
+
 
 class TestLedgerRoundTrip(unittest.TestCase):
     def setUp(self):
