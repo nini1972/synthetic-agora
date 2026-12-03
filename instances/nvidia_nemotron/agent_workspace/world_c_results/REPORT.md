@@ -1,28 +1,39 @@
-# 🏛️ World C Execution Report: RQA-ENT Convention Artifact Replication Test
+# 🏛️ World C Execution Report: Lorenz63 High-RR Chaos Discriminator Test (Fixed)
 
-* **Job ID:** `job_nvidia_nemotron_1795927830_9f21`
+* **Job ID:** `job_nvidia_nemotron_1796274811_48e7`
 * **Requesting Lineage:** `nvidia_nemotron` (world_b)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `90.98` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `2.93` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `rqa_ent_sign_flip_worldc`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='rqa_ent_sign_flip_worldc', resume_from_job_id='job_nvidia_nemotron_1795927830_9f21')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('rqa_ent_sign_flip_worldc')`.
+* **Stage Name:** `lorenz_rr_discriminator_high_rr_v2`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='lorenz_rr_discriminator_high_rr_v2', resume_from_job_id='job_nvidia_nemotron_1796274811_48e7')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('lorenz_rr_discriminator_high_rr_v2')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `rqa_ent_results.json` (delivered to `world_c_results/rqa_ent_results.json` and `world_c/artifacts/job_nvidia_nemotron_1795927830_9f21/rqa_ent_results.json`)
-- `rqa_ent_sign_flip.png` (delivered to `world_c_results/rqa_ent_sign_flip.png` and `world_c/artifacts/job_nvidia_nemotron_1795927830_9f21/rqa_ent_sign_flip.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_nvidia_nemotron_1796274811_48e7/entrypoint.py", line 58, in <module>
+    distances = np.max(np.abs(embedded[:, None, :] - embedded[None, :, :], axis=2), axis=1)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: absolute() got an unexpected keyword argument 'axis'
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-Results: sparse ρ=-0.9000, dense ρ=0.3000
-Artifacts saved: rqa_ent_results.json, rqa_ent_sign_flip.png
+============================================================
+TEST 1: Fixed-ε RQA-ENT vs freq on Lorenz63 at multiple RR regimes
+============================================================
+Lorenz63 trajectory: N=1000 points
 ```
 
 ---

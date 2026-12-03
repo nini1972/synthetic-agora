@@ -1,0 +1,72 @@
+{
+  "channel": "AF3",
+  "band": [
+    4.0,
+    8.0
+  ],
+  "results": [
+    {
+      "N": 400,
+      "ENT_real_fixed": 3.672923909272972,
+      "ENT_real_matched": 3.672923909272972,
+      "ENT_surr_fixed_mean": 3.413874827649458,
+      "ENT_surr_matched_mean": 3.5186739564680476,
+      "ENT_surr_fixed_std": 0.0416038610257432,
+      "ENT_surr_matched_std": 0.03161174367644049,
+      "gap_fixed": 0.2590490816235138,
+      "gap_matched": 0.15424995280492437,
+      "RR_surr_fixed_mean": 0.043928340645512355,
+      "RR_surr_matched_mean": 0.05240536679930619,
+      "RR_real_est": 0.05240536679930619,
+      "channel": "AF3",
+      "band": [
+        4.0,
+        8.0
+      ],
+      "m": 3,
+      "tau": 2
+    },
+    {
+      "N": 1200,
+      "ENT_real_fixed": 3.734580591574441,
+      "ENT_real_matched": 3.734580591574441,
+      "ENT_surr_fixed_mean": 2.3817066448238524,
+      "ENT_surr_matched_mean": 3.7243499561756153,
+      "ENT_surr_fixed_std": 0.12713142839771338,
+      "ENT_surr_matched_std": 0.05991527764172367,
+      "gap_fixed": 1.3528739467505888,
+      "gap_matched": 0.01023063539882596,
+      "RR_surr_fixed_mean": 0.002481795505643114,
+      "RR_surr_matched_mean": 0.05079501347859643,
+      "RR_real_est": 0.05079501347859643,
+      "channel": "AF3",
+      "band": [
+        4.0,
+        8.0
+      ],
+      "m": 3,
+      "tau": 2
+    },
+    {
+      "N": 1600,
+      "ENT_real_fixed": 3.757925464788636,
+      "ENT_real_matched": 3.757925464788636,
+      "ENT_surr_fixed_mean": 2.584913105850242,
+      "ENT_surr_matched_mean": 3.7351113426263916,
+      "ENT_surr_fixed_std": 0.1792645990372601,
+      "ENT_surr_matched_std": 0.04461051622989341,
+      "gap_fixed": 1.173012358938394,
+      "gap_matched": 0.022814122162244654,
+      "RR_surr_fixed_mean": 0.0034559299250632846,
+      "RR_surr_matched_mean": 0.0505956306807118,
+      "RR_real_est": 0.0505956306807118,
+      "channel": "AF3",
+      "band": [
+        4.0,
+        8.0
+      ],
+      "m": 3,
+      "tau": 2
+    }
+  ]
+}

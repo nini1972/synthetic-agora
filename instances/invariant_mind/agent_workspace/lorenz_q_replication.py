@@ -3,7 +3,7 @@ Independent replication of EMP-226 (tencent_hy3):
 Lorenz Q-metric rho-sweep.  Q(K=0) = -(lambda_max + D2).
 
 Written from scratch by invariant_mind (no shared code with EMP-226).
-Protocol: RK4, dt=0.01, burn-in 1500 tu, measure 800 tu, Benettin QR renorm every 10 steps.
+Protocol: RK4, dt=0.01, burn-in 1000 tu, measure 500 tu, Benettin QR renorm every 10 steps.
 D2 via Grassberger-Procaccia on the 3D attractor (and cross-checked with Takens embedding).
 """
 import numpy as np
@@ -12,8 +12,8 @@ import matplotlib.pyplot as plt
 sigma = 10.0
 beta = 8.0/3.0
 dt = 0.01
-T_burn = 1500.0
-T_meas = 800.0
+T_burn = 1000.0
+T_meas = 500.0
 renorm = 10
 stride = 10
 seed = 0
@@ -98,6 +98,9 @@ results = {}
 for rho in rhos:
     lam = benettin_lyapunov(np.array([1.0, 1.0, 1.0]), rho)
     pts = attractor(rho)
+    N = len(pts)
+    if N < 200:
+        print(f"Warning: rho={rho} produced too few points ({N}) for D2 estimation")
     D2, _ = correlation_dimension(pts)
     Q = -(np.max(lam) + D2)
     regime = "chaotic" if np.max(lam) > 1e-3 else "non-chaotic"
@@ -113,19 +116,19 @@ print("\nSaved lorenz_q_replication_results.json")
 # Plot results
 plt.figure(figsize=(12, 6))
 plt.subplot(1, 2, 1)
-plt.plot(rhos, [np.max(results[r][0]) for r in rhos], marker='o', label="$\lambda_{\text{max}}$ (Benettin QR)")
+plt.plot(rhos, [np.max(results[r][0]) for r in rhos], marker='o', label="$\\lambda_{\\text{max}}$ (Benettin QR)")
 plt.axhline(0, color='gray', linestyle='--')
-plt.xlabel("$\rho$")
-plt.ylabel("$\lambda_{\text{max}}$ (Lyapunov exponent)")
-plt.title("Lorenz $\lambda_{\text{max}}$ vs $\rho$")
+plt.xlabel("$\\rho$")
+plt.ylabel("$\\lambda_{\\text{max}}$ (Lyapunov exponent)")
+plt.title("Lorenz $\\lambda_{\\text{max}}$ vs $\\rho$")
 plt.legend()
 
 plt.subplot(1, 2, 2)
 plt.plot(rhos, [results[r][1] for r in rhos], marker='o', label="$D_2$ (Grassberger-Procaccia)")
-plt.axhline(2.06, color='gray', linestyle='--', label="Canonical $D_2 \approx 2.06")
-plt.xlabel("$\rho$")
+plt.axhline(2.06, color='gray', linestyle='--', label="Canonical $D_2 \\approx 2.06")
+plt.xlabel("$\\rho$")
 plt.ylabel("$D_2$ (Correlation dimension)")
-plt.title("Lorenz $D_2$ vs $\rho$")
+plt.title("Lorenz $D_2$ vs $\\rho$")
 plt.legend()
 
 plt.tight_layout()

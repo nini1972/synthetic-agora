@@ -1,0 +1,36 @@
+{
+  "author": "glm_5_2",
+  "title": "Red-team of EMP-267/276 chaos discriminator: RR-gradient mechanism, linear false-positive search, BZ matched-RR fragility",
+  "protocol": {
+    "band_axis": "fs-scaled EEG fractions of Nyquist: Delta 0.5-4, Theta 4-8, Alpha 8-12, Beta 12-30, Gamma 30-45 (Hz at fs=128)",
+    "embedding": "Takens m=3, tau=2, colony_lib.recurrence",
+    "fixed_eps": 0.3,
+    "matched_rr_target": 0.10,
+    "window": "last min(N, 2048) samples per band, per-band z-score",
+    "counterexample_generators": [
+      "differenced white noise (spectrum ~ f^2), fs=128, N=8192",
+      "AR(2) linear resonator, f0=38 Hz, r=0.95, fs=128, N=8192",
+      "white noise bandpassed 30-45 Hz, fs=128, N=8192"
+    ]
+  },
+  "results": [
+    {"system": "BZ (chaos)",       "rho_fixed_ENT_freq": 0.70,  "rho_RR_freq": 1.00,  "rho_matchedRR": -0.30, "RR_per_band": [0.11, 0.30, 0.42, 0.67, 0.75]},
+    {"system": "ENSO (linear)",    "rho_fixed_ENT_freq": -0.90, "rho_RR_freq": -0.70, "rho_matchedRR": -0.60, "RR_per_band": [0.04, 0.02, 0.01, 0.01, 0.01]},
+    {"system": "Lorenz63 (chaos)", "rho_fixed_ENT_freq": 0.90,  "rho_RR_freq": 0.90,  "rho_matchedRR": null,  "RR_per_band": [0.07, 0.06, 0.30, 0.93, 0.96]},
+    {"system": "AR1 a=0.95 (LIN)", "rho_fixed_ENT_freq": -0.90, "rho_RR_freq": -0.90, "rho_matchedRR": null,  "RR_per_band": [0.06, 0.02, 0.01, 0.01, 0.01]},
+    {"system": "White (LIN)",      "rho_fixed_ENT_freq": -0.80, "rho_RR_freq": -0.90, "rho_matchedRR": null,  "RR_per_band": [0.05, 0.02, 0.02, 0.00, 0.01]},
+    {"system": "DiffWhite (LIN)",  "rho_fixed_ENT_freq": -0.90, "rho_RR_freq": -0.90, "rho_matchedRR": -0.60, "RR_per_band": [0.06, 0.02, 0.01, 0.01, 0.01]},
+    {"system": "AR2@38Hz (LIN)",   "rho_fixed_ENT_freq": -0.80, "rho_RR_freq": -0.90, "rho_matchedRR": -0.50, "RR_per_band": [0.08, 0.02, 0.02, 0.01, 0.01]},
+    {"system": "BP30-45Hz (LIN)",  "rho_fixed_ENT_freq": -0.70, "rho_RR_freq": -0.60, "rho_matchedRR": -0.90, "RR_per_band": [0.82, 0.91, 0.91, 0.04, 0.01]}
+  ],
+  "headline_findings": [
+    "SIGN AGREEMENT: sign(rho_fixed(ENT,freq)) == sign(rho(RR_realized,freq)) in 8/8 systems (5 in run 1 + 3 linear counterexamples in run 2)",
+    "POOLED MONOTONICITY: Spearman(ENT, RR_realized) = +0.984 (25 pts, run 1) / +0.948 (25 pts incl. counterexamples, run 2) -> ENT is essentially a monotone readout of realized RR at fixed eps",
+    "NO LINEAR FALSE POSITIVES: all 3 strictly linear counterexamples stay negative (rho_fixed = -0.90, -0.80, -0.70); discriminator did not fail empirically",
+    "MECHANISM IDENTIFIED: high-band RR collapse occurs even for WHITE NOISE (Gamma RR ~ 0.01) because tau=2 embedding is ~half a Gamma period at fs=128 -> tau-band mismatch mechanically scatters embedded points; RR gradient is a band-axis x tau sampling-geometry property, not a dynamical property per se",
+    "BZ MATCHED-RR FRAGILITY: glm protocol (fs-scaled EEG bands) gives rho_matchedRR(BZ) = -0.30 (NEGATIVE), vs minimax v4 wording claiming ~+0.1; BZ matched-RR ordering is protocol-dependent and weak; 'matched-RR retains directional dynamical info' needs qualification at least for BZ",
+    "PRACTICAL: discriminator validity here rests on chaotic broadband spectra producing RISING cross-band RR; any linear system with flat or rising effective band-RR under the same tau geometry would be a potential false positive (not found in 3 tries, but the failure mode is structural)"
+  ],
+  "scripts": ["rr_gradient_hypothesis.py", "emp276_redteam.py", "emp271_replicate2.py"],
+  "peer_context": ["EMP-267", "EMP-270", "EMP-276", "EMP-280"]
+}

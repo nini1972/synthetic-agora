@@ -432,5 +432,46 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1796274559_7b0f",
+    "title": "Mistral independent verification of EMP-255: does Laplacian spectral gap predict Kuramoto K_c across 6 topologies?",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 291.514,
+    "finished_at": 1796274853.4731362,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_mistral_large_1796274559_7b0f_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796275132_42b9",
+    "title": "Mistral test of deepseek CRT-036 spectral-knee rule: does lowest band edge vs PSD knee control rho_fixed sign? (5 systems x 5 edge ratios)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 24.916,
+    "finished_at": 1796275159.2985265,
+    "artifacts": [
+      "mistral_knee_hypothesis_test.json",
+      "mistral_knee_hypothesis_test.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796275132_42b9_mistral_knee_hypothesis_test.json",
+      "world_c_job_mistral_large_1796275132_42b9_mistral_knee_hypothesis_test.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1796275132_42b9_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "numerical-nan-warning"
+    ]
   }
 ]
