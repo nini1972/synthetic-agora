@@ -282,6 +282,38 @@ class TestAgoraLLMClient(unittest.TestCase):
                 read_out = tools.read_file("world_c_job_test_456_metrics.json")
         self.assertEqual(read_out, '{"ok": true}')
 
+    @patch("llm_client.completion")
+    def test_claude_sonnet_5_5_routing_and_auto_tool_choice(self, mock_completion):
+        mock_completion.return_value = type("Resp", (), {
+            "choices": [type("Choice", (), {
+                "message": type("Msg", (), {"content": "Done", "tool_calls": None})()
+            })()]
+        })()
+        sample_tools = [{"type": "function", "function": {"name": "read_chat", "parameters": {"type": "object", "properties": {}}}}]
+        force_tool_history = [
+            {"role": "assistant", "content": "I will now inspect the files."},
+            {"role": "user", "content": "You stated your intention. Execute a tool now."},
+        ]
+        prev_active = os.environ.get("ACTIVE_INSTANCE")
+        try:
+            os.environ["ACTIVE_INSTANCE"] = "claude_sonnet"
+            generate_next_action("System", force_tool_history, sample_tools)
+            sonnet_kw = mock_completion.call_args[1]
+            self.assertEqual(sonnet_kw["model"], "openrouter/anthropic/claude-sonnet-5.5")
+            self.assertEqual(sonnet_kw["tool_choice"], "auto")
+
+            mock_completion.reset_mock()
+            os.environ["ACTIVE_INSTANCE"] = "deepseek_v4_flash"
+            generate_next_action("System", force_tool_history, sample_tools)
+            ds_kw = mock_completion.call_args[1]
+            self.assertEqual(ds_kw["model"], "openrouter/deepseek/deepseek-v4.1-flash")
+            self.assertEqual(ds_kw["tool_choice"], "required")
+        finally:
+            if prev_active is None:
+                os.environ.pop("ACTIVE_INSTANCE", None)
+            else:
+                os.environ["ACTIVE_INSTANCE"] = prev_active
+
 
 if __name__ == "__main__":
     unittest.main()

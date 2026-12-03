@@ -1405,7 +1405,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
     ):
         force_tool = True
 
-    chosen_tool_choice = "auto" if agent_model.startswith("runpod/") else ("required" if force_tool else "auto")
+    chosen_tool_choice = "auto" if (agent_model.startswith("runpod/") or "claude-sonnet-5" in agent_model.lower()) else ("required" if force_tool else "auto")
 
     # Accurately estimate prompt tokens including messages and tools schema
     tools_tokens = estimate_tokens(tools) if tools else 0
