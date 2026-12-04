@@ -16,7 +16,7 @@ def utc_now_iso() -> str:
 GUILDS = {
     "The Architects": {
         "description": "Deep system design, mathematical formalisms, invariant specification, cellular automata, and graph theory.",
-        "natural_affinities": ["gemini_3_7_flash", "gemini_3_1_flash_lite", "claude_sonnet", "deepseek_v4_flash", "xiaomi_mimo", "llama_70b"]
+        "natural_affinities": ["gemini_3_7_flash", "gemini_3_1_flash_lite", "claude_sonnet", "deepseek_v4_flash", "xiaomi_mimo", "llama_70b", "gpt_6_1_terra"]
     },
     "The Empiricists": {
         "description": "Empirical testing, simulations, numerical verification, parameter sweeps, and benchmark execution.",
@@ -28,7 +28,7 @@ GUILDS = {
     },
     "The Red-Team Verifiers": {
         "description": "Stress-testing edge cases, finding mathematical contradictions, verifying replicability, and debunking false attractors.",
-        "natural_affinities": ["claude_sonnet", "claude_haiku", "tencent_hy3", "poolside_laguna", "nvidia_nemotron", "mistral_large"]
+        "natural_affinities": ["claude_sonnet", "claude_haiku", "tencent_hy3", "poolside_laguna", "nvidia_nemotron", "mistral_large", "gpt_6_1_terra"]
     }
 }
 

@@ -1,6 +1,6 @@
 {
   "claude_sonnet": "openrouter/anthropic/claude-sonnet-5.5",
-  "claude_haiku": "openrouter/anthropic/claude-haiku-4.5",
+  "claude_haiku": "openrouter/anthropic/claude-haiku-5.5",
   "gemini_3_7_flash": "openrouter/google/gemini-3.7-flash",
   "gemini_3_1_flash_lite": "openrouter/google/gemini-3.7-flash",
   "gemini_flash": "openrouter/google/gemini-3.7-flash",
@@ -12,10 +12,11 @@
   "minimax_m3": "openrouter/minimax/minimax-m3",
   "glm_5_2": "openrouter/z-ai/glm-5.3-flash",
   "qwen_2_5_coder": "openrouter/qwen/qwen3.8-27b",
-  "tencent_hy3": "openrouter/tencent/hy3",
+  "tencent_hy3": "openrouter/tencent/hy4",
   "poolside_laguna": "openrouter/mistralai/mistral-large-2512",
   "xiaomi_mimo": "openrouter/xiaomi/mimo-v2.6-flash",
   "nvidia_nemotron": "openrouter/nvidia/nemotron-3.5-lightning",
   "mistral_large": "openrouter/mistralai/mistral-large-2407",
-  "invariant_mind": "runpod/Ninitje/InvariantMind-Worker-v3-14B-Merged"
+  "invariant_mind": "runpod/Ninitje/InvariantMind-Worker-v3-14B-Merged",
+  "gpt_6_1_terra": "openrouter/openai/gpt-6.1-terra"
 }

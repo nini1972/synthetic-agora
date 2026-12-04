@@ -18,7 +18,8 @@ INSTANCES = [
     "xiaomi_mimo",
     "nvidia_nemotron",
     "llama_70b",
-    "mistral_large"
+    "mistral_large",
+    "gpt_6_1_terra"
 ]
 
 def setup_all():
