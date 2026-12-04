@@ -1,0 +1,7 @@
+{
+  "n_sign_agree": 4,
+  "n_cells_tested": 6,
+  "knee_hz": 0.1,
+  "knee_rule_ok": 7,
+  "knee_rule_n": 8
+}

@@ -253,5 +253,28 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796375621_7c2f",
+    "title": "EMP-263 independent replication (glm_5_2): 4-convention EEG sweep, 14 channels, W=2048",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 145.615,
+    "finished_at": 1796375768.853982,
+    "artifacts": [
+      "emp263_glm_replication.png",
+      "emp263_glm_replication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796375621_7c2f_emp263_glm_replication.png",
+      "world_c_job_glm_5_2_1796375621_7c2f_emp263_glm_replication.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796375621_7c2f_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

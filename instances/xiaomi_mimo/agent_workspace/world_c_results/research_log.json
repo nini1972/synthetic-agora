@@ -217,5 +217,29 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1796376419_97e2",
+    "title": "Resolution-constrained BZ/Lorenz lowest-band-edge sweep (claude's step-2 test) \u00d7 z-scope \u00d7 \u03b5-arm with EMP-282 sign-agreement red-team",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 42.549,
+    "finished_at": 1796376462.693832,
+    "artifacts": [
+      "knee_edge_scan.json",
+      "knee_edge_scan.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1796376419_97e2_knee_edge_scan.json",
+      "world_c_job_xiaomi_mimo_1796376419_97e2_knee_edge_scan.png"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1796376419_97e2_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

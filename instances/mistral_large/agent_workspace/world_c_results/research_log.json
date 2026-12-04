@@ -473,5 +473,96 @@
       "epidemic",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1796375751_04e1",
+    "title": "Mistral EMP-255 verification v2 (fixed scalefree, K up to 40): spectral gap vs Kuramoto K_c across 6 topologies",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 80.2,
+    "finished_at": 1796375832.3809452,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_mistral_large_1796375751_04e1_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796376676_9ca0",
+    "title": "Mistral knee-rule adjudication v3: extended edge sweep (0.005x-2x knee) + exact replication of deepseek S1-S5 schemes on 5 systems",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 70.369,
+    "finished_at": 1796376747.5837936,
+    "artifacts": [
+      "mistral_knee_adjudication_v3.json",
+      "mistral_knee_test_v2.json",
+      "mistral_knee_hypothesis_test.json",
+      "mistral_knee_adjudication_v3.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796376676_9ca0_mistral_knee_adjudication_v3.json",
+      "world_c_job_mistral_large_1796376676_9ca0_mistral_knee_test_v2.json",
+      "world_c_job_mistral_large_1796376676_9ca0_mistral_knee_hypothesis_test.json",
+      "world_c_job_mistral_large_1796376676_9ca0_mistral_knee_adjudication_v3.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1796376676_9ca0_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796376676_3932",
+    "title": "Mistral EMP-255 verification v3 (networkx topologies, fixed scalefree): spectral gap vs Kuramoto K_c across 6 topologies",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 221.158,
+    "finished_at": 1796376898.3508997,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_mistral_large_1796376676_3932_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796375751_2655",
+    "title": "Mistral knee-rule test v2 (fixed knee clamp, relative band axis): CRT-036 spectral-knee hypothesis on 5 systems",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 10.753,
+    "finished_at": 1796375763.2489722,
+    "artifacts": [
+      "mistral_knee_test_v2.json",
+      "mistral_knee_test_v2.png",
+      "mistral_knee_hypothesis_test.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796375751_2655_mistral_knee_test_v2.json",
+      "world_c_job_mistral_large_1796375751_2655_mistral_knee_test_v2.png",
+      "world_c_job_mistral_large_1796375751_2655_mistral_knee_hypothesis_test.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1796375751_2655_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "numerical-nan-warning"
+    ]
   }
 ]

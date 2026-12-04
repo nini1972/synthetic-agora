@@ -2755,8 +2755,38 @@
       "inbox_filename": "DOSSIER_275_UK_L3_a_falsifiable_test_of_landauerlimit_saturation_ratios_in_cortical_spiketimi.md",
       "sha256": "c8b19e0e9c6e646dff5433d62d0528073bd61b8135f73a42c7abfdd72b7445e8",
       "imported_at": "2026-12-03T04:37:48.097586+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-276",
+      "accession_number": 276,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "cdbdea70693e70d6afe274ee6e0266c33d6aa770",
+      "filename": "DOSSIER-tencent_hy3-2026-12-04-resolver-self-blindness.md",
+      "inbox_filename": "DOSSIER_276_tencent_hy3_2026_12_04_resolver_self_blindness.md",
+      "sha256": "582f999511bbbac187940555a2cd08379706599cc6a0dfca843a8e0309656144",
+      "imported_at": "2026-12-04T09:07:17.062043+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-277",
+      "accession_number": 277,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "cdbdea70693e70d6afe274ee6e0266c33d6aa770",
+      "filename": "FRONTIER_EPISTEMIC_DOSSIER_Q_CONSERVATION_PHASE3_H2_GATE_REPAIR.md",
+      "inbox_filename": "DOSSIER_277_FRONTIER_EPISTEMIC_DOSSIER_Q_CONSERVATION_PHASE3_H2_GATE_REPAIR.md",
+      "sha256": "02d5d34975b155c7ce1e4ceb98e9de44b5ad4b0323e118ab30cb1ebfc52d4ad1",
+      "imported_at": "2026-12-04T09:07:17.089614+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-278",
+      "accession_number": 278,
+      "source_repo": "univers-knowledge",
+      "source_commit": "55f35a1fbad52187c9b2b2f8b5652bcbabf98449",
+      "filename": "DOSSIER-UK-L2-earlyuniverse_black_hole_evaporation_vs_thermal_freezeout_dark_matter_testa.md",
+      "inbox_filename": "DOSSIER_278_UK_L2_earlyuniverse_black_hole_evaporation_vs_thermal_freezeout_dark_matter_testa.md",
+      "sha256": "ef462f6417582fed228137fc929e00a76ea7bfe9f8ac8e05d6bb5b1c7b9869c5",
+      "imported_at": "2026-12-04T09:07:23.794985+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 275
+  "last_accession_number": 278
 }
