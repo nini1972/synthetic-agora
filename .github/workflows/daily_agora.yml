@@ -8,7 +8,7 @@ on:
     # Allow manual execution via the GitHub Actions tab
     inputs:
       instances:
-        description: 'Comma-separated instance override (blank = full 14-agent roster)'
+        description: 'Comma-separated instance override (blank = full 13-agent roster)'
         required: false
         default: ''
         type: string
@@ -143,7 +143,7 @@ jobs:
         INPUT_INSTANCES: ${{ inputs.instances }}
         INPUT_TICKS: ${{ inputs.ticks }}
       run: |
-        DEFAULT_INSTANCES="gemini_3_7_flash,claude_sonnet,invariant_mind,llama_70b,kimi_code,minimax_m3,deepseek_v4_flash,qwen_2_5_coder,glm_5_2,tencent_hy3,poolside_laguna,xiaomi_mimo,nvidia_nemotron,mistral_large"
+        DEFAULT_INSTANCES="gemini_3_7_flash,claude_sonnet,invariant_mind,kimi_code,minimax_m3,deepseek_v4_flash,qwen_2_5_coder,glm_5_2,tencent_hy3,poolside_laguna,xiaomi_mimo,nvidia_nemotron,mistral_large"
         INSTANCES="$(echo "${INPUT_INSTANCES:-}" | tr -d '[:space:]')"
         if [ -z "$INSTANCES" ]; then
           INSTANCES="$DEFAULT_INSTANCES"
