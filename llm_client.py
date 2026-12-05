@@ -1310,7 +1310,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
     _native_env = os.getenv("RUNPOD_NATIVE_TOOL_CALLS", "").strip().lower()
     use_native_tools = agent_model.startswith("runpod/") and (
         _native_env in ("1", "true", "yes")
-        or ("-v3-" in agent_model.lower() and _native_env not in ("0", "false", "no"))
+        or (("-v3-" in agent_model.lower() or "-v4-" in agent_model.lower()) and _native_env not in ("0", "false", "no"))
     )
     v3_digest_block = ""
     v3_recent_raw_reads = 0
@@ -1497,7 +1497,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
             target_model = agent_model.split("runpod/", 1)[1]
             if "/" not in target_model and len(target_model) <= 20:
                 endpoint_id = target_model
-                target_model = "Ninitje/InvariantMind-Worker-v3-14B-Merged"
+                target_model = "Ninitje/InvariantMind-Worker-v4-14B-Merged"
             call_kwargs["model"] = f"openai/{target_model}"
             call_kwargs["api_base"] = f"https://api.runpod.ai/v2/{endpoint_id}/openai/v1"
             call_kwargs["api_key"] = runpod_api_key
