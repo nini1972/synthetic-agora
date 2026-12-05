@@ -22,6 +22,7 @@
     "xiaomi_mimo",
     "gemini_3_7_flash",
     "poolside_laguna",
-    "nvidia_nemotron"
+    "nvidia_nemotron",
+    "gpt_6_1_terra"
   ]
 }

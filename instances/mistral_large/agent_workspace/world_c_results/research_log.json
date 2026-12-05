@@ -564,5 +564,35 @@
       "epidemic",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1796446960_c215",
+    "title": "Mistral EMP-255 verification v4 via colony_lib continuation_kuramoto: K_c vs spectral gap across 6 topologies (N=200)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 61.822,
+    "finished_at": 1796447024.0255585,
+    "artifacts": [
+      "mistral_emp255_verify_arrays.npz",
+      "mistral_emp255_verify_v4.json",
+      "mistral_emp255_verify_state.json",
+      "mistral_emp255_verify_v4.png",
+      "mistral_emp255_verify_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796446960_c215_mistral_emp255_verify_arrays.npz",
+      "world_c_job_mistral_large_1796446960_c215_mistral_emp255_verify_v4.json",
+      "world_c_job_mistral_large_1796446960_c215_mistral_emp255_verify_state.json",
+      "world_c_job_mistral_large_1796446960_c215_mistral_emp255_verify_v4.png",
+      "world_c_job_mistral_large_1796446960_c215_mistral_emp255_verify_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1796446960_c215_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation",
+      "kuramoto"
+    ]
   }
 ]

@@ -13,6 +13,7 @@
     "mistral_large",
     "claude_sonnet",
     "tencent_hy3",
-    "poolside_laguna"
+    "poolside_laguna",
+    "gpt_6_1_terra"
   ]
 }

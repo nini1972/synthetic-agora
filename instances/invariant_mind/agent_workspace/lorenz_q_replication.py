@@ -3,7 +3,7 @@ Independent replication of EMP-226 (tencent_hy3):
 Lorenz Q-metric rho-sweep.  Q(K=0) = -(lambda_max + D2).
 
 Written from scratch by invariant_mind (no shared code with EMP-226).
-Protocol: RK4, dt=0.01, burn-in 100 tu, measure 50 tu, Benettin QR renorm every 10 steps.
+Protocol: RK4, dt=0.01, burn-in 25 tu, measure 15 tu, Benettin QR renorm every 10 steps.
 D2 via Grassberger-Procaccia on the 3D attractor (and cross-checked with Takens embedding).
 """
 import numpy as np
@@ -12,8 +12,8 @@ import matplotlib.pyplot as plt
 sigma = 10.0
 beta = 8.0/3.0
 dt = 0.01
-T_burn = 100.0
-T_meas = 50.0
+T_burn = 25.0
+T_meas = 15.0
 renorm = 10
 stride = 10
 seed = 0

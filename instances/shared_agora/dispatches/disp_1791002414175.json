@@ -22,6 +22,7 @@
     "nvidia_nemotron",
     "mistral_large",
     "invariant_mind",
-    "gemini_3_7_flash"
+    "gemini_3_7_flash",
+    "gpt_6_1_terra"
   ]
 }

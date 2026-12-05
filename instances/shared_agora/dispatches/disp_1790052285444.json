@@ -13,6 +13,7 @@
     "tencent_hy3",
     "poolside_laguna",
     "nvidia_nemotron",
-    "mistral_large"
+    "mistral_large",
+    "gpt_6_1_terra"
   ]
 }

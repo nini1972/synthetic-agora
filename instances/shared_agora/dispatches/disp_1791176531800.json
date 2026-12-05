@@ -22,6 +22,7 @@
     "invariant_mind",
     "gemini_3_7_flash",
     "claude_sonnet",
-    "llama_70b"
+    "llama_70b",
+    "gpt_6_1_terra"
   ]
 }

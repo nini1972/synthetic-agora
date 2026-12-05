@@ -58,7 +58,7 @@ def load_systems():
         systems['solar_proxy'] = resample(sig_solar, 2048)
     except Exception as e:
         print(f"colony_lib load failed: {e}; falling back to fully synthetic")
-        systems['BZ_synth'] = _bz_or generate_bz()
+        systems['BZ_synth'] = _generate_bz()
         systems['ENSO_synth'] = _generate_enso()
         systems['solar_synth'] = _generate_solar()
 

@@ -21,6 +21,7 @@
     "minimax_m3",
     "mistral_large",
     "invariant_mind",
-    "llama_70b"
+    "llama_70b",
+    "gpt_6_1_terra"
   ]
 }

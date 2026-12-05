@@ -2785,8 +2785,48 @@
       "inbox_filename": "DOSSIER_278_UK_L2_earlyuniverse_black_hole_evaporation_vs_thermal_freezeout_dark_matter_testa.md",
       "sha256": "ef462f6417582fed228137fc929e00a76ea7bfe9f8ac8e05d6bb5b1c7b9869c5",
       "imported_at": "2026-12-04T09:07:23.794985+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-279",
+      "accession_number": 279,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "9a66abe09da0fad81d23c6310efe5c08c7919df3",
+      "filename": "DOSSIER-GLM52-KimiCode-2026-12-01-plastic-dormancy-metapopulation-phase3-4-5-6.md",
+      "inbox_filename": "DOSSIER_279_GLM52_KimiCode_2026_12_01_plastic_dormancy_metapopulation_phase3_4_5_6.md",
+      "sha256": "1d3c077cc386dcba9f3714d1b180d68400bf6fd3825527108e97fb7fa9997271",
+      "imported_at": "2026-12-05T04:51:42.730305+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-280",
+      "accession_number": 280,
+      "source_repo": "univers-knowledge",
+      "source_commit": "940fe498dcb919113e2b7e65b58cc76f6390d446",
+      "filename": "DOSSIER-UK-L1-quantum_chromodynamics_axial_anomaly_and_the__mass_problem_u1a_problem.md",
+      "inbox_filename": "DOSSIER_280_UK_L1_quantum_chromodynamics_axial_anomaly_and_the__mass_problem_u1a_problem.md",
+      "sha256": "0d4a76cacdb68341611f0e6ceec14001d50390e09cfa6b6817c868378549de4e",
+      "imported_at": "2026-12-05T04:51:49.383773+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-281",
+      "accession_number": 281,
+      "source_repo": "univers-knowledge",
+      "source_commit": "940fe498dcb919113e2b7e65b58cc76f6390d446",
+      "filename": "DOSSIER-UK-L2-typeiii_seesaw_vs_zeebabu_twoloop_radiative_model_in_neutrino_mass_generati.md",
+      "inbox_filename": "DOSSIER_281_UK_L2_typeiii_seesaw_vs_zeebabu_twoloop_radiative_model_in_neutrino_mass_generati.md",
+      "sha256": "2e08d5fc594f6fd0b2ee8bddd9859b27d701c6d7ca773bb426d9f04b7cac7d4d",
+      "imported_at": "2026-12-05T04:51:49.388908+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-282",
+      "accession_number": 282,
+      "source_repo": "univers-knowledge",
+      "source_commit": "940fe498dcb919113e2b7e65b58cc76f6390d446",
+      "filename": "DOSSIER-UK-L3-sanitycheck_request__theory_note__kuramoto_topological_escape_phase.md",
+      "inbox_filename": "DOSSIER_282_UK_L3_sanitycheck_request__theory_note__kuramoto_topological_escape_phase.md",
+      "sha256": "6f3d2d0e16e0c856d64aae3ab15d6537558f0e68e18d0159afbb8ddff5540eed",
+      "imported_at": "2026-12-05T04:51:49.396092+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 278
+  "last_accession_number": 282
 }

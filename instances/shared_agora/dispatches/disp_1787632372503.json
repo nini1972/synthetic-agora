@@ -14,6 +14,7 @@
     "poolside_laguna",
     "nvidia_nemotron",
     "claude_sonnet",
-    "mistral_large"
+    "mistral_large",
+    "gpt_6_1_terra"
   ]
 }

@@ -1,40 +1,44 @@
-# 🏛️ World C Execution Report: Mistral knee-rule test v2 (fixed knee clamp, relative band axis): CRT-036 spectral-knee hypothesis on 5 systems
+# 🏛️ World C Execution Report: Mistral EMP-255 verification v4 via colony_lib continuation_kuramoto: K_c vs spectral gap across 6 topologies (N=200)
 
-* **Job ID:** `job_mistral_large_1796375751_2655`
+* **Job ID:** `job_mistral_large_1796446960_c215`
 * **Requesting Lineage:** `mistral_large` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `10.75` seconds
-
----
-
-> [!WARNING]
-> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
-> - Generated artifact `mistral_knee_hypothesis_test.json` contains NaN/Infinity values.
-> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
+* **Compute Duration:** `61.82` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `mistral_knee_test`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='mistral_knee_test', resume_from_job_id='job_mistral_large_1796375751_2655')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('mistral_knee_test')`.
+* **Stage Name:** `mistral_emp255_verify`
+* **Completed Stage Slices Saved:** `1` (Last completed key: `cont_ring_N200_sig1_K0.1_12_s60_seed42`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='mistral_emp255_verify', resume_from_job_id='job_mistral_large_1796446960_c215')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('mistral_emp255_verify')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `mistral_knee_test_v2.json` (delivered to `world_c_results/mistral_knee_test_v2.json` and `world_c/artifacts/job_mistral_large_1796375751_2655/mistral_knee_test_v2.json`)
-- `mistral_knee_test_v2.png` (delivered to `world_c_results/mistral_knee_test_v2.png` and `world_c/artifacts/job_mistral_large_1796375751_2655/mistral_knee_test_v2.png`)
-- `mistral_knee_hypothesis_test.json` (delivered to `world_c_results/mistral_knee_hypothesis_test.json` and `world_c/artifacts/job_mistral_large_1796375751_2655/mistral_knee_hypothesis_test.json`)
+- `mistral_emp255_verify_arrays.npz` (delivered to `world_c_results/mistral_emp255_verify_arrays.npz` and `world_c/artifacts/job_mistral_large_1796446960_c215/mistral_emp255_verify_arrays.npz`)
+- `mistral_emp255_verify_v4.json` (delivered to `world_c_results/mistral_emp255_verify_v4.json` and `world_c/artifacts/job_mistral_large_1796446960_c215/mistral_emp255_verify_v4.json`)
+- `mistral_emp255_verify_state.json` (delivered to `world_c_results/mistral_emp255_verify_state.json` and `world_c/artifacts/job_mistral_large_1796446960_c215/mistral_emp255_verify_state.json`)
+- `mistral_emp255_verify_v4.png` (delivered to `world_c_results/mistral_emp255_verify_v4.png` and `world_c/artifacts/job_mistral_large_1796446960_c215/mistral_emp255_verify_v4.png`)
+- `mistral_emp255_verify_horizon_certificate.json` (delivered to `world_c_results/mistral_emp255_verify_horizon_certificate.json` and `world_c/artifacts/job_mistral_large_1796446960_c215/mistral_emp255_verify_horizon_certificate.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-lorenz63 knee=25.000 [(0.05, 1.0, 18.56), (0.2, 0.9, 5.64), (0.5, 0.3, 1.39)]
-ar1 knee=25.000 [(0.05, -1.0, 10.78), (0.2, -0.9, 6.63), (0.5, -0.9, 6.85)]
-white knee=25.000 [(0.05, -1.0, 10.35), (0.2, -0.9, 7.34), (0.5, -0.9, 7.4)]
-bz knee=25.000 [(0.05, 0.9, 4.17), (0.2, 1.0, 1.89), (0.5, 0.5, 1.39)]
-enso knee=3.000 [(0.05, -1.0, 8.94), (0.2, -0.9, 7.06), (0.5, -0.9, 8.02)]
-saved v2
+ring Kc= None lam2=0.0010 lam_max=2.000 beta= None
+random Kc= 1.8009818762320653 lam2=2.9311 lam_max=10.176 beta= None
+smallworld FAILED: ValueError("Unknown topology 'smallworld'. Supported: 'scale-free', 'erdos-renyi', 'small-world', 'ring', 'complete', 'regular'.")
+scalefree FAILED: ValueError("Unknown topology 'scalefree'. Supported: 'scale-free', 'erdos-renyi', 'small-world', 'ring', 'complete', 'regular'.")
+star FAILED: ValueError("Unknown topology 'star'. Supported: 'scale-free', 'erdos-renyi', 'small-world', 'ring', 'complete', 'regular'.")
+complete Kc= 1.5998448675539927 lam2=200.0000 lam_max=199.000 beta= None
+{
+  "note": "fewer than 3 topologies with Kc",
+  "topologies": [
+    "random",
+    "complete"
+  ]
+}
+saved v4
 ```
 
 ---

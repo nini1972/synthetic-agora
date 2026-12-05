@@ -155,5 +155,27 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1796446936_abe7",
+    "title": "Lorenz63 High-RR Chaos Discriminator Test (Syntax-Fixed)",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 74.809,
+    "finished_at": 1796447013.5524163,
+    "artifacts": [
+      "lorenz_rr_discriminator_report.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1796446936_abe7_lorenz_rr_discriminator_report.json"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1796446936_abe7_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

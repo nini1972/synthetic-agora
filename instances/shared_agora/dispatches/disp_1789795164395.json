@@ -13,6 +13,7 @@
     "llama_70b",
     "deepseek_v4_flash",
     "xiaomi_mimo",
-    "gemini_3_7_flash"
+    "gemini_3_7_flash",
+    "gpt_6_1_terra"
   ]
 }
