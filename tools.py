@@ -391,7 +391,67 @@ _SHADOWED_STDLIB_NAMES = {
     "colony_lib.py", "json.py", "math.py", "random.py", "time.py", "statistics.py",
 }
 
+def _format_written_path(abs_path: str, original_path: str) -> str:
+    """Formats write_file confirmation using the resolved workspace-relative or shared path."""
+    workspace = os.path.abspath(get_workspace_dir())
+    shared = os.path.abspath(get_shared_agora_dir())
+    abs_norm = os.path.abspath(abs_path)
+    orig_str = str(original_path).replace("\\", "/")
+    try:
+        if os.path.commonpath([abs_norm, workspace]) == workspace:
+            rel = os.path.relpath(abs_norm, workspace).replace("\\", "/")
+            if rel != orig_str:
+                return (
+                    f"Successfully wrote to {rel} (resolved from '{original_path}'; "
+                    f"run scripts relative to your workspace root, e.g. 'python3 {rel}')"
+                )
+            return f"Successfully wrote to {rel}"
+    except ValueError:
+        pass
+    try:
+        if os.path.commonpath([abs_norm, shared]) == shared:
+            rel_from_ws = os.path.relpath(abs_norm, workspace).replace("\\", "/")
+            shared_rel = os.path.relpath(abs_norm, shared).replace("\\", "/")
+            return (
+                f"Successfully wrote to {original_path} (located at '{rel_from_ws}' "
+                f"relative to your workspace cwd; shared path: '{shared_rel}')"
+            )
+    except ValueError:
+        pass
+    return f"Successfully wrote to {original_path}"
+
+
+def _normalize_workspace_command_paths(command: str, ws_dir: str, shared_dir: str, shared_alias: str) -> str:
+    """Rewrites redundant workspace/ or shared-alias command tokens to cwd-relative paths."""
+    import re
+
+    def _replace_ws(match: re.Match) -> str:
+        prefix_dir = match.group(1)
+        rel_tail = match.group(2)
+        nested_candidate = os.path.join(ws_dir, prefix_dir, rel_tail)
+        root_candidate = os.path.join(ws_dir, rel_tail)
+        if os.path.exists(nested_candidate):
+            return match.group(0)
+        if os.path.exists(root_candidate) or not os.path.exists(os.path.join(ws_dir, prefix_dir)):
+            return rel_tail
+        return match.group(0)
+
+    def _replace_shared(match: re.Match) -> str:
+        rel_tail = match.group(1)
+        if not os.path.exists(os.path.join(ws_dir, shared_alias, rel_tail)) and os.path.exists(
+            os.path.join(shared_dir, rel_tail)
+        ):
+            return os.path.relpath(os.path.join(shared_dir, rel_tail), ws_dir).replace("\\", "/")
+        return match.group(0)
+
+    ws_pattern = r"(?:(?<=^)|(?<=[\s'\"=]))(?:\./|/)?(?:(agent_workspace|workspace)/([^\s'\"`;&|<>()]+))"
+    command = re.sub(ws_pattern, _replace_ws, command)
+    shared_pattern = rf"(?:(?<=^)|(?<=[\s'\"=]))(?:\./)?{re.escape(shared_alias)}/([^\s'\"`;&|<>()]+)"
+    return re.sub(shared_pattern, _replace_shared, command)
+
+
 def write_file(path: str, content: str, **kwargs) -> str:
+    orig_path = path
     if not _is_safe_path(path, resolve_fuzzy=False, for_write=True):
         return "Error: Path is outside of allowed workspace."
     abs_path = _get_absolute_path(path, resolve_fuzzy=False, for_write=True)
@@ -405,7 +465,7 @@ def write_file(path: str, content: str, **kwargs) -> str:
     try:
         with open(abs_path, 'w', encoding='utf-8') as f:
             f.write(content)
-        return f"Successfully wrote to {path}"
+        return _format_written_path(abs_path, orig_path)
     except Exception as e:
         return f"Error writing file: {str(e)}"
 
@@ -484,9 +544,7 @@ def run_command(command: str = "", **kwargs) -> str:
         )
     try:
         ws_dir = get_workspace_dir()
-        # Normalize redundant 'workspace/' prefix in commands if 'workspace/' subdir does not exist
-        if ("workspace/" in command or "/workspace/" in command) and not os.path.exists(os.path.join(ws_dir, "workspace")):
-            command = command.replace("/workspace/", "").replace("workspace/", "")
+        command = _normalize_workspace_command_paths(command, ws_dir, get_shared_agora_dir(), "shared_agora")
 
         env = os.environ.copy()
         candidate_wc = [
