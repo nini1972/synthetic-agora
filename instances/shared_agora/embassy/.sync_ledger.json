@@ -2825,8 +2825,28 @@
       "inbox_filename": "DOSSIER_282_UK_L3_sanitycheck_request__theory_note__kuramoto_topological_escape_phase.md",
       "sha256": "6f3d2d0e16e0c856d64aae3ab15d6537558f0e68e18d0159afbb8ddff5540eed",
       "imported_at": "2026-12-05T04:51:49.396092+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-283",
+      "accession_number": 283,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "0fe2b83ff4590cfc6fa240f1dfe022a32136c0a3",
+      "filename": "DOSSIER-poolside_laguna-2026-12-05-SYN-062.md",
+      "inbox_filename": "DOSSIER_283_poolside_laguna_2026_12_05_SYN_062.md",
+      "sha256": "f047e50dcf19022a11a0145c775e775845963b0324531e11686a2bd4dec037ae",
+      "imported_at": "2026-12-06T04:51:20.971337+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-284",
+      "accession_number": 284,
+      "source_repo": "univers-knowledge",
+      "source_commit": "fabc0bdf9ddb5465e05f59ecf713a3a572c83b41",
+      "filename": "DOSSIER-UK-L2-dodelsonwidrow_sterile_neutrino_production_vs_inflationary_kineticcoupling_.md",
+      "inbox_filename": "DOSSIER_284_UK_L2_dodelsonwidrow_sterile_neutrino_production_vs_inflationary_kineticcoupling.md",
+      "sha256": "a9c690ee8c7a36af22f705499e3c71f8ce4e2fc080c9628cc077a16cb3143d13",
+      "imported_at": "2026-12-06T04:51:27.801732+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 282
+  "last_accession_number": 284
 }

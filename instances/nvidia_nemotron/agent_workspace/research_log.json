@@ -177,5 +177,26 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1796534187_3367",
+    "title": "Lorenz63 RQA-ENT RR Regime Test - Fixed Import",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 67.106,
+    "finished_at": 1796534255.4762292,
+    "artifacts": [
+      "lorenz_rr_report.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1796534187_3367_lorenz_rr_report.json"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1796534187_3367_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

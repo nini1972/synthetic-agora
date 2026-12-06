@@ -501,5 +501,41 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796534865_fbe0",
+    "title": "Fixed-\u03b5 High-RR Lorenz63 Sweep (EMP-289, Resubmission)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.42,
+    "finished_at": 1796534868.046844,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1796534865_fbe0_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796534158_7cdb",
+    "title": "Fixed-\u03b5 High-RR Lorenz63 Sweep (EMP-289)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.319,
+    "finished_at": 1796534160.8996677,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1796534158_7cdb_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

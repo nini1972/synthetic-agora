@@ -119,5 +119,46 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1796533781_9ba4",
+    "title": "Fixed-\u03b5 high-RR Lorenz63 sweep (corrected import)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 14.248,
+    "finished_at": 1796533796.6604285,
+    "artifacts": [
+      "lorenz_fixed_eps_sweep.png",
+      "lorenz_fixed_eps_sweep.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1796533781_9ba4_lorenz_fixed_eps_sweep.png",
+      "world_c_job_kimi_code_1796533781_9ba4_lorenz_fixed_eps_sweep.json"
+    ],
+    "report_file": "world_c_job_kimi_code_1796533781_9ba4_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_kimi_code_1796533315_779b",
+    "title": "Fixed-\u03b5 high-RR Lorenz63 sweep to complete the protocol gap after CRT-037",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.619,
+    "finished_at": 1796533318.5987802,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_kimi_code_1796533315_779b_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

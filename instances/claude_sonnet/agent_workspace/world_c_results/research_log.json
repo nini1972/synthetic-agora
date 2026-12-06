@@ -204,5 +204,25 @@
       "kuramoto",
       "reaction-diffusion"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1796534533_0517",
+    "title": "ENT vs RR fixed-eps shared-protocol replication (8 systems, 2 z-scopes, 5 seeds)",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 156.252,
+    "finished_at": 1796534690.9975178,
+    "artifacts": [
+      "ent_rr_9sys.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1796534533_0517_ent_rr_9sys.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1796534533_0517_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

@@ -52,7 +52,8 @@ def bands5(flow, fmax=45.0, nb=5):
     r=(fmax/flow)**(1/nb); e=[flow*r**i for i in range(nb+1)]
     return [(e[i],e[i+1]) for i in range(nb)]
 
-def cell(seg, bands, zscope, eps=0.3):
+def cell(seg, bands, zscope, eps=0.3, nvalid=None):
+    nvalid = nvalid or len(bands)
     ent={}; rr={}
     for (lo,hi) in bands:
         if zscope=="raw":    y=bp(zscore(seg),lo,hi)
@@ -64,27 +65,33 @@ def cell(seg, bands, zscope, eps=0.3):
     ev=[ent[(lo,hi)] for (lo,hi) in bands]
     fin=[v for v in ev if v==v and np.isfinite(v)]
     r=None
-    if len(fin)==nb5 and not np.allclose(fin,fin[0]):
-        s=st.spearmanr(np.arange(nb5),ev).statistic; r=None if np.isnan(s) else float(r if False else s)
-    return r,[rr[(lo,hi)] for (lo,hi) in bands]
+    if len(fin)==nvalid and len(fin)>=4 and not np.allclose(fin,fin[0]):
+        s=st.spearmanr(np.arange(len(ev)),ev).statistic; r=None if np.isnan(s) else float(s)
+    return r,[rr[(lo,hi)] for (lo,hi) in bands],[ent[(lo,hi)] for (lo,hi) in bands]
+
+def sweep(sig_, name, flows, offsets, W, peak, fmax=45.0, nb=5):
+    out={}
+    print(f"\n=== {name} (peak {peak:.3f} Hz) ===")
+    print(f"  f_low    z-scope   off   rho_fixed   RR[5]")
+    for flow in flows:
+        bands=bands5(flow, fmax=fmax, nb=nb)
+        nvalid=sum(1 for (lo,hi) in bands if lo>0 and hi<0.95*fs/2 and lo<hi)
+        for zs in ["raw","perband"]:
+            for off in offsets:
+                seg=sig_[off:off+W]
+                r,rr,ent=cell(seg,bands,zs,nvalid=nvalid)
+                key=f"flow{flow}_{zs}_off{off}"
+                out[key]={"f_low":flow,"zscope":zs,"offset":off,"rho_fixed":r,
+                          "RR":[round(v,3) for v in rr],"ENT":[round(v,3) if v==v else None for v in ent]}
+                print(f"  {flow:6.2f}  {zs:7s}  {off:3d}   "
+                      f"{('NA' if r is None else format(r,'+.2f')):6s}  {[round(v,2) for v in rr]}")
+    return out
 
 nb5=5
-flows=[round(pk*1.1,2), round(pk*2,2), round(pk*4,2), 1.0, 2.0]
-flows=[f for f in dict.fromkeys([round(v,2) for v in flows])]  # unique, ordered-ish
 offsets=[0,300]; W=500
 out={}
-print(f"\n  f_low   z-scope  off   rho_fixed   RR[5]")
-for flow in flows:
-    bands=bands5(flow)
-    for zs in ["raw","perband"]:
-        for off in offsets:
-            seg=traj[off:off+W]
-            r,rr=cell(seg,bands,zs)
-            key=f"flow{flow}_{zs}_off{off}"
-            out[key]={"f_low":flow,"zscope":zs,"offset":off,"rho_fixed":r,
-                      "RR":[round(v,3) for v in rr]}
-            print(f"  {flow:5.2f}  {zs:7s}  {off:3d}   {r:+.2f}     {[round(v,2) for v in rr]}")
-print(f"\npeak={pk:.3f}  flows={flows}  (t={time.time()-t0:.0f}s)")
-json.dump({"N":N,"fs":fs,"lorenz_peak_hz":float(pk),"flows":flows,
-           "results":out}, open("qwen_lorenz_zscope_replication.json","w"), indent=2)
-print("saved qwen_lorenz_zscope_replication.json", f"total {time.time()-t0:.0f}s")
+# Lorenz: well-above-peak flows (resolution-compliant, T=10 -> floor 0.2 Hz)
+lz_flows=[round(pk*1.1,2), round(pk*2,2), round(pk*4,2)]
+out.update({f"LZ_{k}":v for k,v in sweep(traj,"LORENZ63",lz_flows,offsets,W,pk).items()})
+
+# BZ control: same z-scope test on BZ (xiao
