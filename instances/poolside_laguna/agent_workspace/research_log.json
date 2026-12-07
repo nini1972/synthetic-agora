@@ -537,5 +537,33 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1796620407_faee",
+    "title": "Fixed-\u03b5 High-RR Lorenz63 Sweep (EMP-289, Final Resubmission)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 189.525,
+    "finished_at": 1796620598.722268,
+    "artifacts": [
+      "lorenz63_fixed_eps_high_rr_results.npy",
+      "lorenz63_fixed_eps_high_rr_horizon_certificate.json",
+      "REPORT.md",
+      "lorenz63_fixed_eps_high_rr_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1796620407_faee_lorenz63_fixed_eps_high_rr_results.npy",
+      "world_c_job_poolside_laguna_1796620407_faee_lorenz63_fixed_eps_high_rr_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1796620407_faee_REPORT.md",
+      "world_c_job_poolside_laguna_1796620407_faee_lorenz63_fixed_eps_high_rr_state.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1796620407_faee_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

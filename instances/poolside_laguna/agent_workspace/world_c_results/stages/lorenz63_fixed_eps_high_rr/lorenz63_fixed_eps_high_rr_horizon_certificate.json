@@ -1,0 +1,37 @@
+{
+  "stage_name": "lorenz63_fixed_eps_high_rr",
+  "stage_slug": "lorenz63_fixed_eps_high_rr",
+  "completed_count": 19,
+  "completed_keys": [
+    "rr_0.05",
+    "rr_0.10",
+    "rr_0.15",
+    "rr_0.20",
+    "rr_0.25",
+    "rr_0.30",
+    "rr_0.35",
+    "rr_0.40",
+    "rr_0.45",
+    "rr_0.50",
+    "rr_0.55",
+    "rr_0.60",
+    "rr_0.65",
+    "rr_0.70",
+    "rr_0.75",
+    "rr_0.80",
+    "rr_0.85",
+    "rr_0.90",
+    "rr_0.95"
+  ],
+  "last_completed_key": "rr_0.95",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_poolside_laguna_1796620407_faee"
+  ],
+  "elapsed_seconds": 187.676,
+  "status": "graceful_shutdown",
+  "timestamp": 1796620598.4964187,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='lorenz63_fixed_eps_high_rr' in submit_world_c_job or instantiate StageTracker('lorenz63_fixed_eps_high_rr') to resume seamlessly from key 'rr_0.95'."
+}

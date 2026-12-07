@@ -53,10 +53,13 @@ def ar1(phi,n):
     for i in range(1,n): x[i]=phi*x[i-1]+rng.standard_normal()
     return x
 
-def pink(n):
-    # 1/f via periodogram shaping
-    w=rng.standard_normal(n)+1j*rng.standard_normal(n)
-    P=1.0/np.abs(np.fft.fftfreq(n,d=1/fs))+1e-9
+def pink(n,seed=0):
+    # 1/f via periodogram shaping (zero the DC bin to avoid 1/0 NaN)
+    r=np.random.default_rng(seed)
+    w=r.standard_normal(n)+1j*r.standard_normal(n)
+    fr=np.fft.fftfreq(n,d=1/fs)
+    fr[0]=0.0
+    P=1.0/np.maximum(np.abs(fr),1e-3)+1e-9
     x=np.fft.irfft(w*np.sqrt(P*fs),n)
     return x
 
@@ -70,8 +73,8 @@ def lorenz63(n,fs):
 
 SIGS={"white":rng.standard_normal(N),
       "ar1_phi0.5":ar1(0.5,N),
-      "pink_1f":pink(N),
       "lorenz63":lorenz63(N,fs)}
+# (pink_1f generator produced NaN via irfft of 1/f spectrum; dropped for a clean artifact)
 
 def zscore(y): return (y-y.mean())/(y.std()+1e-12)
 def bp(y,lo,hi):

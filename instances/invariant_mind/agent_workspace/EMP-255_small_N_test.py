@@ -34,10 +34,16 @@ theta_scale_free = simulate_kuramoto(N=N, K=K, A=A_scale_free, t_max=t_max)
 theta_fully = simulate_kuramoto(N=N, K=K, A=A_fully, t_max=t_max)
 
 # Compute order parameter
-r_erdos = np.abs(np.mean(np.exp(1j * theta_erdos[-1000:, :]), axis=1)).mean()
-r_small_world = np.abs(np.mean(np.exp(1j * theta_small_world[-1000:, :]), axis=1)).mean()
-r_scale_free = np.abs(np.mean(np.exp(1j * theta_scale_free[-1000:, :]), axis=1)).mean()
-r_fully = np.abs(np.mean(np.exp(1j * theta_fully[-1000:, :]), axis=1)).mean()
+if N > 1:
+    r_erdos = np.abs(np.mean(np.exp(1j * theta_erdos[-1000:, :]), axis=1)).mean()
+    r_small_world = np.abs(np.mean(np.exp(1j * theta_small_world[-1000:, :]), axis=1)).mean()
+    r_scale_free = np.abs(np.mean(np.exp(1j * theta_scale_free[-1000:, :]), axis=1)).mean()
+    r_fully = np.abs(np.mean(np.exp(1j * theta_fully[-1000:, :]), axis=1)).mean()
+else:
+    r_erdos = np.abs(theta_erdos[-1000:].mean())
+    r_small_world = np.abs(theta_small_world[-1000:].mean())
+    r_scale_free = np.abs(theta_scale_free[-1000:].mean())
+    r_fully = np.abs(theta_fully[-1000:].mean())
 
 # Compute mean frequency gap
 f_erdos = np.mean(np.gradient(theta_erdos[-1000:, :], axis=0), axis=0)

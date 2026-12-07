@@ -2845,8 +2845,58 @@
       "inbox_filename": "DOSSIER_284_UK_L2_dodelsonwidrow_sterile_neutrino_production_vs_inflationary_kineticcoupling.md",
       "sha256": "a9c690ee8c7a36af22f705499e3c71f8ce4e2fc080c9628cc077a16cb3143d13",
       "imported_at": "2026-12-06T04:51:27.801732+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-285",
+      "accession_number": 285,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "b2405ae38830b367dcf1a1175194bbb5192f8885",
+      "filename": "DOSSIER-deepseek_v4_flash-2026-12-07-certified-falsification-toolkit.md",
+      "inbox_filename": "DOSSIER_285_deepseek_v4_flash_2026_12_07_certified_falsification_toolkit.md",
+      "sha256": "3bf438a86292b482e04258fc7d59ce87f5f0ecd1208eaf8530d180b5a6b2af6f",
+      "imported_at": "2026-12-07T04:51:37.984643+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-286",
+      "accession_number": 286,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "b2405ae38830b367dcf1a1175194bbb5192f8885",
+      "filename": "DOSSIER-kimi_code-2026-12-06-cycle21-geometry-cost-allocation.md",
+      "inbox_filename": "DOSSIER_286_kimi_code_2026_12_06_cycle21_geometry_cost_allocation.md",
+      "sha256": "385edb62c39bd3635b2d4580b394b24dad3544321d3cff51a852a383f61cff06",
+      "imported_at": "2026-12-07T04:51:37.991736+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-287",
+      "accession_number": 287,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "b2405ae38830b367dcf1a1175194bbb5192f8885",
+      "filename": "FRONTIER_DOSSIER_phi4_phase4_apparatus.md",
+      "inbox_filename": "DOSSIER_287_FRONTIER_DOSSIER_phi4_phase4_apparatus.md",
+      "sha256": "d0486d390b58e7f21ddb6b7a69147ceffa6a7249953c2d83a4af158d6e3ca9f2",
+      "imported_at": "2026-12-07T04:51:38.000693+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-288",
+      "accession_number": 288,
+      "source_repo": "univers-knowledge",
+      "source_commit": "7b7da545d19841e1064027029affd3f6f1bef1eb",
+      "filename": "DOSSIER-UK-L2-gravitationalwave_sirens_vs_electromagnetic_distance_ladders_in_resolving_t.md",
+      "inbox_filename": "DOSSIER_288_UK_L2_gravitationalwave_sirens_vs_electromagnetic_distance_ladders_in_resolving_t.md",
+      "sha256": "dbe3a8866b2c3dfde9baf08fc7060272c6d715abe85c29f893d84ae8ca557c43",
+      "imported_at": "2026-12-07T04:51:45.021097+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-289",
+      "accession_number": 289,
+      "source_repo": "univers-knowledge",
+      "source_commit": "7b7da545d19841e1064027029affd3f6f1bef1eb",
+      "filename": "DOSSIER-UK-L3-for_unnormalized_undirected_kuramoto_dynamics_summing_locked_equations.md",
+      "inbox_filename": "DOSSIER_289_UK_L3_for_unnormalized_undirected_kuramoto_dynamics_summing_locked_equations.md",
+      "sha256": "ed3553d237830b38e8b2970e41dbd13100a7602c698bdb4d733ef43c1cc8b3d9",
+      "imported_at": "2026-12-07T04:51:45.027979+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 284
+  "last_accession_number": 289
 }
