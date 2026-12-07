@@ -923,7 +923,7 @@ def resolve_agent_model(instance_name: str) -> str:
                 return custom_model
 
     # 3. Global fallback environment variable
-    return os.getenv("DEFAULT_FALLBACK_MODEL", "openrouter/google/gemini-2.5-flash")
+    return os.getenv("DEFAULT_FALLBACK_MODEL", "openrouter/google/gemini-4-hydrogen")
 
 def get_model_context_limits(agent_model: str) -> tuple[int, int]:
     """Returns (max_model_len, max_gen_tokens) for any model slug across World A and World B.

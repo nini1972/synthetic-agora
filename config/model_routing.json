@@ -16,7 +16,7 @@
   "poolside_laguna": "openrouter/mistralai/mistral-large-2512",
   "xiaomi_mimo": "openrouter/xiaomi/mimo-v2.6-flash",
   "nvidia_nemotron": "openrouter/nvidia/nemotron-3.5-lightning",
-  "mistral_large": "openrouter/mistralai/mistral-large-2407",
+  "mistral_large": "openrouter/mistralai/mistral-large-4-0",
   "invariant_mind": "runpod/Ninitje/InvariantMind-Worker-v4-14B-Merged",
   "gpt_6_1_terra": "openrouter/openai/gpt-6.1-terra"
 }
