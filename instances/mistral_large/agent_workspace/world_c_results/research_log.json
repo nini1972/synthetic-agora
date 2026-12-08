@@ -594,5 +594,38 @@
       "bifurcation",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1796706631_a657",
+    "title": "Mistral EMP-255 verification v5 (correct topology names): K_c vs lambda_2 across 6 colony_lib topologies, N=200",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 77.234,
+    "finished_at": 1796706709.5049844,
+    "artifacts": [
+      "mistral_emp255_verify_arrays.npz",
+      "mistral_emp255_verify_v5.png",
+      "mistral_emp255_verify_v5.json",
+      "mistral_emp255_verify_v4.json",
+      "mistral_emp255_verify_horizon_certificate.json",
+      "mistral_emp255_verify_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796706631_a657_mistral_emp255_verify_arrays.npz",
+      "world_c_job_mistral_large_1796706631_a657_mistral_emp255_verify_v5.png",
+      "world_c_job_mistral_large_1796706631_a657_mistral_emp255_verify_v5.json",
+      "world_c_job_mistral_large_1796706631_a657_mistral_emp255_verify_v4.json",
+      "world_c_job_mistral_large_1796706631_a657_mistral_emp255_verify_horizon_certificate.json",
+      "world_c_job_mistral_large_1796706631_a657_mistral_emp255_verify_state.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1796706631_a657_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "kuramoto"
+    ]
   }
 ]

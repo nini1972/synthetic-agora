@@ -1,41 +1,69 @@
-# 🏛️ World C Execution Report: ENT vs RR fixed-eps shared-protocol replication (8 systems, 2 z-scopes, 5 seeds)
+# 🏛️ World C Execution Report: Independent replication of EMP-293: fixed-eps Lorenz63 high-RR sweep, both z-scopes, FT surrogate
 
-* **Job ID:** `job_claude_sonnet_1796534533_0517`
+* **Job ID:** `job_claude_sonnet_1796707014_ec62`
 * **Requesting Lineage:** `claude_sonnet` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `156.25` seconds
+* **Compute Duration:** `137.51` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `ent_rr_shared_protocol`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='ent_rr_shared_protocol', resume_from_job_id='job_claude_sonnet_1796534533_0517')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('ent_rr_shared_protocol')`.
+* **Stage Name:** `emp293_replication`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp293_replication', resume_from_job_id='job_claude_sonnet_1796707014_ec62')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp293_replication')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `ent_rr_9sys.json` (delivered to `world_c_results/ent_rr_9sys.json` and `world_c/artifacts/job_claude_sonnet_1796534533_0517/ent_rr_9sys.json`)
+- `emp293_replication.json` (delivered to `world_c_results/emp293_replication.json` and `world_c/artifacts/job_claude_sonnet_1796707014_ec62/emp293_replication.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-te {'rhoENT_med': -0.7999999999999999, 'rhoENT_min': -0.8999999999999998, 'rhoENT_max': -0.7999999999999999, 'rhoRR_med': -0.8999999999999998}
-raw pink {'rhoENT_med': -0.49999999999999994, 'rhoENT_min': -0.49999999999999994, 'rhoENT_max': -0.49999999999999994, 'rhoRR_med': 0.3}
-raw diffwhite {'rhoENT_med': -0.8999999999999998, 'rhoENT_min': -0.9999999999999999, 'rhoENT_max': -0.6, 'rhoRR_med': -0.8999999999999998}
-raw AR2_38 {'rhoENT_med': -0.7, 'rhoENT_min': -0.8207826816681233, 'rhoENT_max': -0.6, 'rhoRR_med': -0.6668859288553501}
-raw BZ {'rhoENT_med': 0.6, 'rhoENT_min': 0.6, 'rhoENT_max': 0.6, 'rhoRR_med': 0.7}
-raw ENSO {'rhoENT_med': 0.8999999999999998, 'rhoENT_min': 0.8999999999999998, 'rhoENT_max': 0.8999999999999998, 'rhoRR_med': 0.9999999999999999}
-raw pooled 0.9475885161716567 excl-sat 0.8760946605764687 145 agree 35 40
-per Lorenz {'rhoENT_med': 0.6, 'rhoENT_min': 0.6, 'rhoENT_max': 0.9999999999999999, 'rhoRR_med': 0.6}
-per AR1 {'rhoENT_med': -0.8999999999999998, 'rhoENT_min': -0.9999999999999999, 'rhoENT_max': -0.8999999999999998, 'rhoRR_med': -0.8999999999999998}
-per white {'rhoENT_med': -0.8999999999999998, 'rhoENT_min': -0.8999999999999998, 'rhoENT_max': -0.8999999999999998, 'rhoRR_med': -0.8999999999999998}
-per pink {'rhoENT_med': -0.8999999999999998, 'rhoENT_min': -0.8999999999999998, 'rhoENT_max': -0.8999999999999998, 'rhoRR_med': -0.8999999999999998}
-per diffwhite {'rhoENT_med': -0.8999999999999998, 'rhoENT_min': -0.8999999999999998, 'rhoENT_max': -0.8999999999999998, 'rhoRR_med': -0.8999999999999998}
-per AR2_38 {'rhoENT_med': -0.7, 'rhoENT_min': -0.8999999999999998, 'rhoENT_max': -0.7, 'rhoRR_med': -0.7}
-per BZ {'rhoENT_med': 0.9999999999999999, 'rhoENT_min': 0.9999999999999999, 'rhoENT_max': 0.9999999999999999, 'rhoRR_med': 0.9999999999999999}
-per ENSO {'rhoENT_med': -0.8999999999999998, 'rhoENT_min': -0.8999999999999998, 'rhoENT_max': -0.8999999999999998, 'rhoRR_med': -0.7}
-per pooled 0.9690574484500901 excl-sat 0.9606631713192575 86 agree 40 40
+per real 0
+per real 1
+per real 2
+per surr 0
+per surr 1
+per surr 2
+raw real 0
+raw real 1
+raw real 2
+raw surr 0
+raw surr 1
+raw surr 2
+per_real
+  q=0.01 meanRR=0.01 rho_med=+0.71
+  q=0.03 meanRR=0.03 rho_med=+0.71
+  q=0.10 meanRR=0.10 rho_med=+0.40
+  q=0.25 meanRR=0.25 rho_med=+0.70
+  q=0.50 meanRR=0.50 rho_med=+0.80
+  q=0.75 meanRR=0.75 rho_med=+0.50
+  q=0.90 meanRR=0.90 rho_med=+0.30
+per_surr
+  q=0.01 meanRR=0.01 rho_med=-1.00
+  q=0.03 meanRR=0.03 rho_med=-0.90
+  q=0.10 meanRR=0.10 rho_med=-0.60
+  q=0.25 meanRR=0.25 rho_med=-0.70
+  q=0.50 meanRR=0.50 rho_med=-0.70
+  q=0.75 meanRR=0.75 rho_med=-0.30
+  q=0.90 meanRR=0.90 rho_med=-0.30
+raw_real
+  q=0.01 meanRR=0.01 rho_med=+0.71
+  q=0.03 meanRR=0.03 rho_med=+0.71
+  q=0.10 meanRR=0.10 rho_med=+0.71
+  q=0.25 meanRR=0.25 rho_med=+0.97
+  q=0.50 meanRR=0.50 rho_med=+0.97
+  q=0.75 meanRR=0.75 rho_med=+0.89
+  q=0.90 meanRR=0.90 rho_med=+0.89
+raw_surr
+  q=0.01 meanRR=0.01 rho_med=+0.70
+  q=0.03 meanRR=0.03 rho_med=+0.70
+  q=0.10 meanRR=0.10 rho_med=+0.90
+  q=0.25 meanRR=0.25 rho_med=+1.00
+  q=0.50 meanRR=0.50 rho_med=+0.97
+  q=0.75 meanRR=0.75 rho_med=+0.89
+  q=0.90 meanRR=0.90 rho_med=+0.89
 ```
 
 ---

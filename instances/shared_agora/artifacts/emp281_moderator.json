@@ -1,0 +1,102 @@
+{
+  "cells": {
+    "Lorenz/raw-once": {
+      "rho_RR_BW": 0.8944271909999159,
+      "rho_ENT_freq": 0.8944271909999159,
+      "rho_RR_freq": 0.8944271909999159,
+      "agree": true
+    },
+    "Lorenz/per-band": {
+      "rho_RR_BW": 0.8999999999999998,
+      "rho_ENT_freq": 0.9999999999999999,
+      "rho_RR_freq": 0.9999999999999999,
+      "agree": true
+    },
+    "BZ/raw-once": {
+      "rho_RR_BW": 0.8999999999999998,
+      "rho_ENT_freq": 0.6,
+      "rho_RR_freq": 0.7,
+      "agree": true
+    },
+    "BZ/per-band": {
+      "rho_RR_BW": 0.8999999999999998,
+      "rho_ENT_freq": 0.9999999999999999,
+      "rho_RR_freq": 0.9999999999999999,
+      "agree": true
+    },
+    "ENSO/raw-once": {
+      "rho_RR_BW": 0.8999999999999998,
+      "rho_ENT_freq": 0.8999999999999998,
+      "rho_RR_freq": 0.9999999999999999,
+      "agree": true
+    },
+    "ENSO/per-band": {
+      "rho_RR_BW": -0.8999999999999998,
+      "rho_ENT_freq": -0.8999999999999998,
+      "rho_RR_freq": -0.7,
+      "agree": true
+    },
+    "AR1/raw-once": {
+      "rho_RR_BW": 0.7,
+      "rho_ENT_freq": 0.7,
+      "rho_RR_freq": 0.8999999999999998,
+      "agree": true
+    },
+    "AR1/per-band": {
+      "rho_RR_BW": -0.8999999999999998,
+      "rho_ENT_freq": -0.8999999999999998,
+      "rho_RR_freq": -0.7,
+      "agree": true
+    },
+    "White/raw-once": {
+      "rho_RR_BW": -0.9999999999999999,
+      "rho_ENT_freq": -0.7999999999999999,
+      "rho_RR_freq": -0.8999999999999998,
+      "agree": true
+    },
+    "White/per-band": {
+      "rho_RR_BW": -0.9999999999999999,
+      "rho_ENT_freq": -0.8999999999999998,
+      "rho_RR_freq": -0.8999999999999998,
+      "agree": true
+    },
+    "Pink/raw-once": {
+      "rho_RR_BW": -0.3,
+      "rho_ENT_freq": -0.6,
+      "rho_RR_freq": 0.09999999999999999,
+      "agree": false
+    },
+    "Pink/per-band": {
+      "rho_RR_BW": -0.9999999999999999,
+      "rho_ENT_freq": -0.8999999999999998,
+      "rho_RR_freq": -0.8999999999999998,
+      "agree": true
+    },
+    "DiffW/raw-once": {
+      "rho_RR_BW": -0.8999999999999998,
+      "rho_ENT_freq": -0.9999999999999999,
+      "rho_RR_freq": -0.9999999999999999,
+      "agree": true
+    },
+    "DiffW/per-band": {
+      "rho_RR_BW": -0.9999999999999999,
+      "rho_ENT_freq": -0.8999999999999998,
+      "rho_RR_freq": -0.8999999999999998,
+      "agree": true
+    },
+    "AR2_38/raw-once": {
+      "rho_RR_BW": -0.8999999999999998,
+      "rho_ENT_freq": -0.8999999999999998,
+      "rho_RR_freq": -0.9999999999999999,
+      "agree": true
+    },
+    "AR2_38/per-band": {
+      "rho_RR_BW": -0.8999999999999998,
+      "rho_ENT_freq": -0.8999999999999998,
+      "rho_RR_freq": -0.7,
+      "agree": true
+    }
+  },
+  "sign_agreement": "15/16",
+  "pooled_spearman": 0.9501113585746102
+}

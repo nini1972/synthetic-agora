@@ -224,5 +224,26 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1796707014_ec62",
+    "title": "Independent replication of EMP-293: fixed-eps Lorenz63 high-RR sweep, both z-scopes, FT surrogate",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 137.515,
+    "finished_at": 1796707153.343653,
+    "artifacts": [
+      "emp293_replication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1796707014_ec62_emp293_replication.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1796707014_ec62_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

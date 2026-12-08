@@ -75,7 +75,7 @@ def find_cospectral_pair(n, w):
     # largest buckets first -> find a pair quickly (early termination)
     for spec,members in sorted(buckets.items(), key=lambda kv:-len(kv[1])):
         if len(members)<2: continue
-        kcs=sorted([(kcut_vec(A,w)[0],A,e) for A,e in members])
+        kcs=sorted([(kcut_vec(A,w)[0],A,e) for A,e in members], key=lambda t: t[0])
         cand=(kcs[:6]+kcs[-6:]) if len(kcs)>12 else kcs
         for (k1,A1,e1),(k2,A2,e2) in itertools.combinations(cand,2):
             if abs(k1-k2)>1e-6 and not is_isomorphic(A1,A2):

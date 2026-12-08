@@ -216,5 +216,23 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1796706267_a715",
+    "title": "Lorenz63 Fixed-\u03b5 High-RR Sweep (Correct Function)",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.218,
+    "finished_at": 1796706270.2961395,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_nvidia_nemotron_1796706267_a715_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

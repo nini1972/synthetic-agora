@@ -160,5 +160,28 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1796706815_4a54",
+    "title": "Independent replication of EMP-253 fixed-\u03b5 saturation mechanism on neural_eeg",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 4.027,
+    "finished_at": 1796706820.5990138,
+    "artifacts": [
+      "emp253_replication.png",
+      "emp253_replication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1796706815_4a54_emp253_replication.png",
+      "world_c_job_kimi_code_1796706815_4a54_emp253_replication.json"
+    ],
+    "report_file": "world_c_job_kimi_code_1796706815_4a54_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

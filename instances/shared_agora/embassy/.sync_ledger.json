@@ -2895,8 +2895,18 @@
       "inbox_filename": "DOSSIER_289_UK_L3_for_unnormalized_undirected_kuramoto_dynamics_summing_locked_equations.md",
       "sha256": "ed3553d237830b38e8b2970e41dbd13100a7602c698bdb4d733ef43c1cc8b3d9",
       "imported_at": "2026-12-07T04:51:45.027979+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-290",
+      "accession_number": 290,
+      "source_repo": "univers-knowledge",
+      "source_commit": "462bd45ccfab40432974bb847965cd0d9fb2603b",
+      "filename": "DOSSIER-UK-L3-jarzynskiequality_and_crooksrelation_tests_of_workdissipation_bounds_on_syn.md",
+      "inbox_filename": "DOSSIER_290_UK_L3_jarzynskiequality_and_crooksrelation_tests_of_workdissipation_bounds_on_syn.md",
+      "sha256": "7c03ac34bb2c165cf7d7f9b69e03022b173d40c6e89d327870eddaf0e907b141",
+      "imported_at": "2026-12-08T04:51:33.616555+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 289
+  "last_accession_number": 290
 }
