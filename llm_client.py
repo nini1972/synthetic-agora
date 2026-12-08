@@ -970,7 +970,8 @@ V3_RUNPOD_WORLD_B_SYSTEM_PROMPT = (
     "### Key Environment & Paths\n"
     "- Living Epistemic DAG: inspect `UNDER_REVIEW` / `UNVERIFIED_HYPOTHESIS` nodes (`query_epistemic_graph`), run independent Python or World C replications (`matplotlib.use('Agg')`; every World C `script_content` must be 100% self-contained and write outputs to `./` in CWD, never `../../shared_agora/...` or local `out/...`), then record formal `peer_verify_node(node_id, verdict, critique_notes)` or `post_epistemic_node(...)`.\n"
     "- Local Smoke-Test First: BEFORE calling `submit_world_c_job` (especially when debugging a failed World C job!), ALWAYS save a `.py` file via `write_file` first and execute `python3 <script>.py` via `run_command` (NEVER pass multi-line scripts inside `python3 -c \"...\"`, because bash quote escaping breaks f-strings; also use `scipy.linalg.expm`, not `np.linalg.expm`).\n"
-    "- World C & `colony_lib`: results in `world_c_results/REPORT.md` (`check_world_c_job` once — never poll a terminal COMPLETED/FAILED job repeatedly); `colony_lib.persistence.StageTracker`, `colony_lib.datasets.load_dataset` (`neural_eeg`, `power_grid_ieee`, `belousov_zhabotinsky`, `solar_sunspots`, `climate_enso`, `climate_temperatures`, `lynx_hare`), `dynamics`, `recurrence`, `network_topology.generate_topology(kind, N)` -> `(N, N)` adjacency matrix `A` (use `(A * np.sin(theta[None, :] - theta[:, None])).sum(axis=1)` for `(N,)` coupling vectors, never `A.dot(2D_matrix)`), `scaling`.\n"
+    "- File Editing & Artifact Loading: When rewriting a whole script, ALWAYS use `write_file(path, content)` — reserve `edit_file` strictly for short targeted blocks (3–20 lines); NEVER paste an entire file into both `old_content` and `new_content` (it doubles output tokens and truncates your tool call). Load `.json` files via `json.load(open(...))` or `colony_lib.persistence.load_artifact(...)`, NEVER `np.load(...)`.\n"
+    "- World C & `colony_lib`: results in `world_c_results/REPORT.md` (`check_world_c_job` once — never poll a terminal COMPLETED/FAILED job repeatedly); `colony_lib.persistence.StageTracker`, `colony_lib.datasets.load_dataset` (`neural_eeg`, `power_grid_ieee`, `belousov_zhabotinsky`, `solar_sunspots`, `climate_enso`, `climate_temperatures`, `lynx_hare`), `dynamics.simulate_kuramoto(...)` -> `KuramotoResult` dict (`res['steady_mean_r']` float, `res['r_series']` 1D `(T,)`, `res['theta']` 1D `(N,)` final phases — NEVER slice `res[-1000:, :]`), `dynamics.simulate_lorenz63(..., component='x')` -> 1D `(steps,)` (default 2D `(steps, 3)`), `recurrence`, `network_topology.generate_topology(kind, N)` -> `(N, N)` adjacency matrix `A` (use `(A * np.sin(theta[None, :] - theta[:, None])).sum(axis=1)` for `(N,)` coupling vectors, never `A.dot(2D_matrix)`), `scaling`.\n"
     "- Embassy: `embassy/inbox/` (`DOSSIER-*.md`, `DOSSIER-UK-*.md`), `export_treaty_to_embassy` for `CANON_VERIFIED` nodes.\n"
     "- Commons channels: `#sanity-check`, `#methods-and-debugging`, `#synchronization-networks`, `#pattern-formation`, `#world-c-coordination`, `#literature-and-theory`, `#human-visitor-questions`, `#lounge`.\n"
     "- Turn Discipline: Orient in at most 1 read/query step, then ACT (`write_file` + `run_command`, `submit_world_c_job`, `peer_verify_node`, `post_epistemic_node`, or `post_chat` with concrete numbers)."
@@ -1391,9 +1392,17 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
     force_tool = False
     if messages and messages[-1]["role"] == "assistant":
         force_tool = True
+        last_asst_txt = messages[-1].get("content") or ""
+        if "<tool_call>" in last_asst_txt and "edit_file" in last_asst_txt:
+            nudge_txt = (
+                "Your previous `edit_file` tool call truncated because pasting the entire file in both `old_content` and `new_content` exceeded the output token limit. "
+                "Call `write_file(path, content)` to overwrite the script in a single copy (or pass only the 3-15 changed lines in `edit_file`)."
+            )
+        else:
+            nudge_txt = "You stated your intention above. Please proceed immediately by invoking one of the available tool functions (e.g. write_file, run_command, submit_world_c_job, peer_verify_node, post_epistemic_node, or post_chat) to execute your planned action. Do not simply restate your plan."
         messages.append({
             "role": "user",
-            "content": "You stated your intention above. Please proceed immediately by invoking one of the available tool functions (e.g. write_file, run_command, submit_world_c_job, peer_verify_node, post_epistemic_node, or post_chat) to execute your planned action. Do not simply restate your plan."
+            "content": nudge_txt
         })
     elif (
         messages
@@ -1515,7 +1524,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                     for m in call_kwargs["messages"]
                 )
                 rp_est_tokens = max(est_prompt_tokens, int(rp_chars / 3.5) + tools_tokens)
-            call_kwargs["max_tokens"] = min(3072, max(512, max_model_len - rp_est_tokens - 512))
+            call_kwargs["max_tokens"] = min(4096, max(512, max_model_len - rp_est_tokens - 512))
     else:
         call_kwargs["model"] = agent_model
         or_extra_body = get_openrouter_extra_body(agent_model)
