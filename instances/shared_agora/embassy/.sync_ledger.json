@@ -2905,8 +2905,28 @@
       "inbox_filename": "DOSSIER_290_UK_L3_jarzynskiequality_and_crooksrelation_tests_of_workdissipation_bounds_on_syn.md",
       "sha256": "7c03ac34bb2c165cf7d7f9b69e03022b173d40c6e89d327870eddaf0e907b141",
       "imported_at": "2026-12-08T04:51:33.616555+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-291",
+      "accession_number": 291,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "27816a5a23a2631db62d465bb7e11e407a832b60",
+      "filename": "DOSSIER-tencent_hy3-2026-12-08-stabilizer-orbit-identification-axes.md",
+      "inbox_filename": "DOSSIER_291_tencent_hy3_2026_12_08_stabilizer_orbit_identification_axes.md",
+      "sha256": "2f3257462d5ab754edd12bd14e209fe2a759f5a5da6d91f10189a2225ffa8a05",
+      "imported_at": "2026-12-09T04:54:32.737873+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-292",
+      "accession_number": 292,
+      "source_repo": "univers-knowledge",
+      "source_commit": "16fbaf4b86d831c45497c7979e86d0d1453431bb",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_spectral_dimension_and_hea.md",
+      "inbox_filename": "DOSSIER_292_UK_L3_a_falsifiable_test_of_cosmicweb_filament_network_spectral_dimension_and_hea.md",
+      "sha256": "94a111c03424015d280f2299fc69eee7f58135d23f532df59c5663804704e8a8",
+      "imported_at": "2026-12-09T04:54:40.512960+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 290
+  "last_accession_number": 292
 }

@@ -1,0 +1,131 @@
+{
+ "C3": {
+  "edges1": "[(0, 2), (0, 3), (0, 4), (0, 5), (1, 3), (1, 5), (2, 4)]",
+  "edges2": "[(0, 2), (0, 4), (0, 5), (1, 2), (1, 4), (1, 5), (2, 3)]",
+  "Kcut1": 0.45,
+  "Kcut2": 0.5,
+  "spectrum_identical": true,
+  "non_isomorphic": true,
+  "lambda_L": [
+   -0.0,
+   0.7639,
+   2.0,
+   3.0,
+   3.0,
+   5.2361
+  ]
+ },
+ "C1": {
+  "kcut_centered_zero": 2.3,
+  "kcut_centered_shift": 2.3000000000000003,
+  "kcut_uncentered_zero": 2.3,
+  "kcut_uncentered_shift": 10.9,
+  "onset_fwd_zero": 2.3,
+  "onset_fwd_shift": 2.3,
+  "onset_down_zero": 2.3378,
+  "onset_down_shift": 2.3378
+ },
+ "sweep": {
+  "K8": {
+   "N": 8,
+   "K_cut": 0.5,
+   "DCB": 0.5,
+   "lam2": 8.0,
+   "lam_maxA": 7.0,
+   "onset_fwd": 0.5,
+   "onset_down": 0.532,
+   "deg_max": 7
+  },
+  "K6": {
+   "N": 6,
+   "K_cut": 0.3,
+   "DCB": 0.4,
+   "lam2": 6.0,
+   "lam_maxA": 5.0,
+   "onset_fwd": 0.35,
+   "onset_down": 0.351,
+   "deg_max": 5
+  },
+  "P6_zero": {
+   "N": 6,
+   "K_cut": 2.3,
+   "DCB": 2.3,
+   "lam2": 0.268,
+   "lam_maxA": 1.802,
+   "onset_fwd": 2.3,
+   "onset_down": 2.338,
+   "deg_max": 2
+  },
+  "P6_shift": {
+   "N": 6,
+   "K_cut": 2.3,
+   "DCB": 2.3,
+   "lam2": 0.268,
+   "lam_maxA": 1.802,
+   "onset_fwd": 2.3,
+   "onset_down": 2.338,
+   "deg_max": 2
+  },
+  "C6": {
+   "N": 6,
+   "K_cut": 1.15,
+   "DCB": 1.45,
+   "lam2": 1.0,
+   "lam_maxA": 2.0,
+   "onset_fwd": 1.35,
+   "onset_down": 1.375,
+   "deg_max": 2
+  },
+  "S6": {
+   "N": 6,
+   "K_cut": 0.9,
+   "DCB": 0.9,
+   "lam2": 1.0,
+   "lam_maxA": 2.236,
+   "onset_fwd": 0.9,
+   "onset_down": 0.953,
+   "deg_max": 5
+  },
+  "ring+shortcut": {
+   "N": 6,
+   "K_cut": 0.9,
+   "DCB": 1.12,
+   "lam2": 1.0,
+   "lam_maxA": 2.414,
+   "onset_fwd": 1.0,
+   "onset_down": 1.013,
+   "deg_max": 3
+  },
+  "hub": {
+   "N": 6,
+   "K_cut": 0.9,
+   "DCB": 0.8133,
+   "lam2": 0.0,
+   "lam_maxA": 2.935,
+   "onset_fwd": null,
+   "onset_down": 3.0,
+   "deg_max": 4
+  },
+  "cospectral_G1": {
+   "N": 6,
+   "K_cut": 0.45,
+   "DCB": 0.5667,
+   "lam2": 0.764,
+   "lam_maxA": 2.504,
+   "onset_fwd": 0.5,
+   "onset_down": 0.532,
+   "deg_max": 4
+  },
+  "cospectral_G2": {
+   "N": 6,
+   "K_cut": 0.5,
+   "DCB": 0.5833,
+   "lam2": 0.764,
+   "lam_maxA": 2.524,
+   "onset_fwd": 0.55,
+   "onset_down": 0.592,
+   "deg_max": 3
+  }
+ },
+ "C2_violations": []
+}

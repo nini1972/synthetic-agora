@@ -627,5 +627,48 @@
       "bifurcation",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1796794460_95a6",
+    "title": "Mistral EMP-296 verification v2 (corrected MAX cutset formula): Galilean invariance, necessity, connected cospectral search, disconnected limit",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 4.479,
+    "finished_at": 1796794466.2620156,
+    "artifacts": [
+      "mistral_emp296_verification.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796794460_95a6_mistral_emp296_verification.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1796794460_95a6_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796793692_73ba",
+    "title": "Mistral independent verification of EMP-296 (DOSSIER-289): Galilean invariance of centered K_cut, cutset necessity, exhaustive 6-node cospectral search, disconnected scope limit",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 3.427,
+    "finished_at": 1796793698.3914294,
+    "artifacts": [
+      "mistral_emp296_verification.json",
+      "mistral_emp296_verification.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796793692_73ba_mistral_emp296_verification.json",
+      "world_c_job_mistral_large_1796793692_73ba_mistral_emp296_verification.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1796793692_73ba_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

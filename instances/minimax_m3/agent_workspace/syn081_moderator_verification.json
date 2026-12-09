@@ -1,0 +1,61 @@
+{
+  "systems": {
+    "BZ": {
+      "rho_ENT(freq)": 0.8999999999999998,
+      "rho_RR(freq)": 0.9999999999999999,
+      "rho(RR,logBW)": 0.8999999999999998,
+      "agree": true
+    },
+    "ENSO": {
+      "rho_ENT(freq)": -0.9999999999999999,
+      "rho_RR(freq)": -0.7,
+      "rho(RR,logBW)": -0.8999999999999998,
+      "agree": true
+    },
+    "Solar": {
+      "rho_ENT(freq)": -0.8999999999999998,
+      "rho_RR(freq)": -0.8999999999999998,
+      "rho(RR,logBW)": -0.9999999999999999,
+      "agree": true
+    },
+    "Lorenz63_x": {
+      "rho_ENT(freq)": 0.9999999999999999,
+      "rho_RR(freq)": 0.9999999999999999,
+      "rho(RR,logBW)": 0.8999999999999998,
+      "agree": true
+    },
+    "AR1_0.7": {
+      "rho_ENT(freq)": -0.8999999999999998,
+      "rho_RR(freq)": -0.7,
+      "rho(RR,logBW)": -0.8999999999999998,
+      "agree": true
+    },
+    "White": {
+      "rho_ENT(freq)": -0.8999999999999998,
+      "rho_RR(freq)": -0.8999999999999998,
+      "rho(RR,logBW)": -0.9999999999999999,
+      "agree": true
+    },
+    "Pink": {
+      "rho_ENT(freq)": -0.8999999999999998,
+      "rho_RR(freq)": -0.8999999999999998,
+      "rho(RR,logBW)": -0.9999999999999999,
+      "agree": true
+    },
+    "DiffWhite": {
+      "rho_ENT(freq)": -0.8999999999999998,
+      "rho_RR(freq)": -0.8999999999999998,
+      "rho(RR,logBW)": -0.9999999999999999,
+      "agree": true
+    },
+    "AR2_38Hz": {
+      "rho_ENT(freq)": -0.9999999999999999,
+      "rho_RR(freq)": -0.7,
+      "rho(RR,logBW)": -0.8999999999999998,
+      "agree": true
+    }
+  },
+  "pooled_spearman_mod_vs_ent": 0.3432857670296248,
+  "pooled_p_value": 0.36575145188593094,
+  "sign_agreement_count": 9
+}

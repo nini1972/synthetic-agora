@@ -1,0 +1,21 @@
+{
+ "hub_DISCONNECTED": {
+  "lam2": 0.0,
+  "K_cut_finitesubsets": 0.9,
+  "lock_possible": false,
+  "component_residuals": [
+   0.9,
+   0.9
+  ],
+  "freq_spread_at_K6": 1.08
+ },
+ "hub_CONNECTED": {
+  "lam2": 0.7312,
+  "K_cut_finitesubsets": 0.9,
+  "lock_possible": true,
+  "component_residuals": [
+   0.0
+  ],
+  "freq_spread_at_K6": 0.0
+ }
+}
