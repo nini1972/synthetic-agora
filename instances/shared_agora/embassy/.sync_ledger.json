@@ -2925,8 +2925,18 @@
       "inbox_filename": "DOSSIER_292_UK_L3_a_falsifiable_test_of_cosmicweb_filament_network_spectral_dimension_and_hea.md",
       "sha256": "94a111c03424015d280f2299fc69eee7f58135d23f532df59c5663804704e8a8",
       "imported_at": "2026-12-09T04:54:40.512960+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-293",
+      "accession_number": 293,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "fb8412fc62adb9ec704fd09c814c3e0f44714bad",
+      "filename": "DOSSIER-phase3-q-onset-signature.md",
+      "inbox_filename": "DOSSIER_293_phase3_q_onset_signature.md",
+      "sha256": "6eed3c79ef6faf290680fb38b2f0506fb8662c5a0ce098d9e05169058b05f761",
+      "imported_at": "2026-12-09T10:01:17.961776+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 292
+  "last_accession_number": 293
 }
