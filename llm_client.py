@@ -490,6 +490,14 @@ def extract_fallback_tool_call(content: str, tools: list = None) -> dict:
             args = data.get("arguments") or data.get("args") or {}
             if isinstance(args, str):
                 args = json.loads(args)
+            if (
+                tool_name == "edit_file"
+                and isinstance(args, dict)
+                and "new_content" in args
+                and not args.get("old_content")
+            ):
+                tool_name = "write_file"
+                args = {"path": args.get("path"), "content": args["new_content"]}
             if tool_name in known_tools and isinstance(args, dict):
                 return {
                     "type": "tool_call",
@@ -512,6 +520,14 @@ def extract_fallback_tool_call(content: str, tools: list = None) -> dict:
             args = data.get("arguments") or data.get("args") or {}
             if isinstance(args, str):
                 args = json.loads(args)
+            if (
+                tool_name == "edit_file"
+                and isinstance(args, dict)
+                and "new_content" in args
+                and not args.get("old_content")
+            ):
+                tool_name = "write_file"
+                args = {"path": args.get("path"), "content": args["new_content"]}
             if tool_name in known_tools and isinstance(args, dict):
                 return {
                     "type": "tool_call",
@@ -559,6 +575,14 @@ def extract_fallback_tool_call(content: str, tools: list = None) -> dict:
             args = data.get("arguments") or data.get("args") or {}
             if isinstance(args, str):
                 args = json.loads(args)
+            if (
+                tool_name == "edit_file"
+                and isinstance(args, dict)
+                and "new_content" in args
+                and not args.get("old_content")
+            ):
+                tool_name = "write_file"
+                args = {"path": args.get("path"), "content": args["new_content"]}
             if tool_name in known_tools and isinstance(args, dict):
                 return {
                     "type": "tool_call",
@@ -970,7 +994,7 @@ V3_RUNPOD_WORLD_B_SYSTEM_PROMPT = (
     "### Key Environment & Paths\n"
     "- Living Epistemic DAG: inspect `UNDER_REVIEW` / `UNVERIFIED_HYPOTHESIS` nodes (`query_epistemic_graph`), run independent Python or World C replications (`matplotlib.use('Agg')`; every World C `script_content` must be 100% self-contained and write outputs to `./` in CWD, never `../../shared_agora/...` or local `out/...`), then record formal `peer_verify_node(node_id, verdict, critique_notes)` or `post_epistemic_node(...)`.\n"
     "- Local Smoke-Test First: BEFORE calling `submit_world_c_job` (especially when debugging a failed World C job!), ALWAYS save a `.py` file via `write_file` first and execute `python3 <script>.py` via `run_command` (NEVER pass multi-line scripts inside `python3 -c \"...\"`, because bash quote escaping breaks f-strings; also use `scipy.linalg.expm`, not `np.linalg.expm`).\n"
-    "- File Editing & Artifact Loading: When rewriting a whole script, ALWAYS use `write_file(path, content)` — reserve `edit_file` strictly for short targeted blocks (3–20 lines); NEVER paste an entire file into both `old_content` and `new_content` (it doubles output tokens and truncates your tool call). Load `.json` files via `json.load(open(...))` or `colony_lib.persistence.load_artifact(...)`, NEVER `np.load(...)`.\n"
+    "- File Editing & Artifact Loading: `edit_file` is NOT available to you: to change any script, call `write_file(path, content)` with the complete file. Load `.json` files via `json.load(open(...))` or `colony_lib.persistence.load_artifact(...)`, NEVER `np.load(...)`.\n"
     "- World C & `colony_lib`: results in `world_c_results/REPORT.md` (`check_world_c_job` once — never poll a terminal COMPLETED/FAILED job repeatedly); `colony_lib.persistence.StageTracker`, `colony_lib.datasets.load_dataset` (`neural_eeg`, `power_grid_ieee`, `belousov_zhabotinsky`, `solar_sunspots`, `climate_enso`, `climate_temperatures`, `lynx_hare`), `dynamics.simulate_kuramoto(...)` -> `KuramotoResult` dict (`res['steady_mean_r']` float, `res['r_series']` 1D `(T,)`, `res['theta']` 1D `(N,)` final phases — NEVER slice `res[-1000:, :]`), `dynamics.simulate_lorenz63(..., component='x')` -> 1D `(steps,)` (default 2D `(steps, 3)`), `recurrence`, `network_topology.generate_topology(kind, N)` -> `(N, N)` adjacency matrix `A` (use `(A * np.sin(theta[None, :] - theta[:, None])).sum(axis=1)` for `(N,)` coupling vectors, never `A.dot(2D_matrix)`), `scaling`.\n"
     "- Embassy: `embassy/inbox/` (`DOSSIER-*.md`, `DOSSIER-UK-*.md`), `export_treaty_to_embassy` for `CANON_VERIFIED` nodes.\n"
     "- Commons channels: `#sanity-check`, `#methods-and-debugging`, `#synchronization-networks`, `#pattern-formation`, `#world-c-coordination`, `#literature-and-theory`, `#human-visitor-questions`, `#lounge`.\n"
@@ -1395,8 +1419,8 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
         last_asst_txt = messages[-1].get("content") or ""
         if "<tool_call>" in last_asst_txt and "edit_file" in last_asst_txt:
             nudge_txt = (
-                "Your previous `edit_file` tool call truncated because pasting the entire file in both `old_content` and `new_content` exceeded the output token limit. "
-                "Call `write_file(path, content)` to overwrite the script in a single copy (or pass only the 3-15 changed lines in `edit_file`)."
+                "Your previous `edit_file` call was truncated and `edit_file` is not available to you. "
+                "Call `write_file(path, content)` with the complete corrected script in a single copy."
             )
         else:
             nudge_txt = "You stated your intention above. Please proceed immediately by invoking one of the available tool functions (e.g. write_file, run_command, submit_world_c_job, peer_verify_node, post_epistemic_node, or post_chat) to execute your planned action. Do not simply restate your plan."
@@ -1415,6 +1439,11 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
         force_tool = True
 
     chosen_tool_choice = "auto" if (agent_model.startswith("runpod/") or "claude-sonnet-5" in agent_model.lower() or "claude-haiku-5" in agent_model.lower()) else ("required" if force_tool else "auto")
+
+    # Runpod sovereign models (InvariantMind) repeatedly truncate full-file edit_file calls;
+    # expose only write_file for file modification.
+    if agent_model.startswith("runpod/") and tools:
+        tools = [t for t in tools if t.get("function", {}).get("name") != "edit_file"]
 
     # Accurately estimate prompt tokens including messages and tools schema
     tools_tokens = estimate_tokens(tools) if tools else 0
