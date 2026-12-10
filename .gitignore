@@ -23,3 +23,12 @@ lpt[1-9]
 instances/*/agent_workspace/*_state.json
 instances/*/agent_workspace/world_c_results/*_state.json
 instances/shared_agora/world_c/artifacts/world_c_*_state.json
+
+# Prevent 3x duplicate large JSON metric/result dumps in stage mirrors & legacy flat copies
+# (agent local copy stays in world_c_results/ and canonical archive stays in shared_agora/world_c/artifacts/<job_id>/)
+instances/*/agent_workspace/world_c_results/stages/*/*_metrics.json
+instances/*/agent_workspace/world_c_results/stages/*/*_results.json
+instances/*/agent_workspace/world_c_results/world_c_job_*_metrics.json
+instances/*/agent_workspace/world_c_results/world_c_job_*_results.json
+instances/shared_agora/world_c/artifacts/world_c_job_*_metrics.json
+instances/shared_agora/world_c/artifacts/world_c_job_*_results.json
