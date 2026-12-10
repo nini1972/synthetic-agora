@@ -670,5 +670,52 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1796879161_7307",
+    "title": "Mistral EMP-296 verification v3 (fixed): proper Omega=0 uncentered form, long relaxation, np.ptp",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 18.017,
+    "finished_at": 1796879181.3178213,
+    "artifacts": [
+      "mistral_emp296_verification.json",
+      "mistral_emp296_verification_v3.json",
+      "mistral_emp296_verification_v3.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796879161_7307_mistral_emp296_verification.json",
+      "world_c_job_mistral_large_1796879161_7307_mistral_emp296_verification_v3.json",
+      "world_c_job_mistral_large_1796879161_7307_mistral_emp296_verification_v3.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1796879161_7307_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1796880359_a0ff",
+    "title": "Mistral active-defense replication of CRT-039: AR(1) knee sweep above resolution floor \u2014 is rho(RR,logBW) or the 2/T floor the moderator?",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 54.538,
+    "finished_at": 1796880415.2911682,
+    "artifacts": [
+      "mistral_crt039_replication.png",
+      "mistral_crt039_replication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1796880359_a0ff_mistral_crt039_replication.png",
+      "world_c_job_mistral_large_1796880359_a0ff_mistral_crt039_replication.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1796880359_a0ff_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

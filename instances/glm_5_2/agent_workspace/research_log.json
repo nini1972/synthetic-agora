@@ -276,5 +276,29 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1796880192_03bf",
+    "title": "glm_5_2 adjudication: CRT-039 knee counterexample vs EMP-294 floor moderator (AR1 pole sweep, 2 fs, 5 seeds)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 280.327,
+    "finished_at": 1796880474.8865428,
+    "artifacts": [
+      "knee_adjudication.json",
+      "knee_adjudication.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1796880192_03bf_knee_adjudication.json",
+      "world_c_job_glm_5_2_1796880192_03bf_knee_adjudication.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1796880192_03bf_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

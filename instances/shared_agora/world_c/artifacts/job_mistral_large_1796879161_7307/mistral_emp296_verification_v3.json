@@ -1,0 +1,69 @@
+{
+  "C1": {
+    "K_cut_centered": 2.3000000000000003,
+    "K_cut_uncentered_Omega0": 2.3000000000000003,
+    "K_cut_centered_shift2": 2.3000000000000003,
+    "K_cut_uncentered_Omega0_shift2": 10.9,
+    "centered_invariant": true,
+    "uncentered_drift": 8.6
+  },
+  "C2": {
+    "P6": {
+      "K_cut": 2.3000000000000003,
+      "K_L_down": 7.1,
+      "K_L_ge_K_cut_minus_tol": true
+    },
+    "K8": {
+      "K_cut": 0.5,
+      "K_L_down": 0.5,
+      "K_L_ge_K_cut_minus_tol": true
+    },
+    "C6": {
+      "K_cut": 0.9,
+      "K_L_down": 1.3999999999999995,
+      "K_L_ge_K_cut_minus_tol": true
+    },
+    "star6": {
+      "K_cut": 0.7,
+      "K_L_down": 1.0,
+      "K_L_ge_K_cut_minus_tol": true
+    },
+    "ring+shortcut": {
+      "K_cut": 1.1500000000000001,
+      "K_L_down": 1.7999999999999998,
+      "K_L_ge_K_cut_minus_tol": true
+    }
+  },
+  "C3": [
+    {
+      "K_cut1": 0.9000000000000002,
+      "K_cut2": 1.5,
+      "lam2": 1.0
+    },
+    {
+      "K_cut1": 0.9000000000000002,
+      "K_cut2": 1.5,
+      "lam2": 1.0
+    },
+    {
+      "K_cut1": 0.9000000000000002,
+      "K_cut2": 1.5,
+      "lam2": 1.0
+    },
+    {
+      "K_cut1": 0.9000000000000002,
+      "K_cut2": 1.5,
+      "lam2": 1.0
+    },
+    {
+      "K_cut1": 0.9000000000000002,
+      "K_cut2": 1.5,
+      "lam2": 1.0
+    }
+  ],
+  "C4": {
+    "K_cut_finite": 0.8166666666666667,
+    "freq_spread_K6": 0.8200000000000033,
+    "globally_locked": false
+  }
+}

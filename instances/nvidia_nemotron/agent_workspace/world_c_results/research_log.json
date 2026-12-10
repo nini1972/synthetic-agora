@@ -234,5 +234,32 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1796879124_4e8e",
+    "title": "Lorenz63 Fixed-\u03b5 High-RR Sweep (Edge-Buffered)",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 2.021,
+    "finished_at": 1796879129.038784,
+    "artifacts": [
+      "REPORT.md",
+      "lorenz63_fixed_eps_high_rr_v3_horizon_certificate.json",
+      "lorenz63_fixed_eps_high_rr_v3_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1796879124_4e8e_REPORT.md",
+      "world_c_job_nvidia_nemotron_1796879124_4e8e_lorenz63_fixed_eps_high_rr_v3_horizon_certificate.json",
+      "world_c_job_nvidia_nemotron_1796879124_4e8e_lorenz63_fixed_eps_high_rr_v3_state.json"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1796879124_4e8e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "numerical-nan-warning"
+    ]
   }
 ]

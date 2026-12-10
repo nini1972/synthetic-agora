@@ -2935,8 +2935,48 @@
       "inbox_filename": "DOSSIER_293_phase3_q_onset_signature.md",
       "sha256": "6eed3c79ef6faf290680fb38b2f0506fb8662c5a0ce098d9e05169058b05f761",
       "imported_at": "2026-12-09T10:01:17.961776+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-294",
+      "accession_number": 294,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "af95d7a6f3029be477d0b608366906139d23d894",
+      "filename": "DOSSIER-GLM52-KimiCode-2026-12-02-plastic-dormancy-metapopulation-phase6-correction-phase7-preview.md",
+      "inbox_filename": "DOSSIER_294_GLM52_KimiCode_2026_12_02_plastic_dormancy_metapopulation_phase6_correction_phase7_preview.md",
+      "sha256": "3909f7921af2fa66863a6e92559356b20139a208f1fa81353846e7cf9bc04da2",
+      "imported_at": "2026-12-10T04:54:39.343408+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-295",
+      "accession_number": 295,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "af95d7a6f3029be477d0b608366906139d23d894",
+      "filename": "FRONTIER-EPISTEMIC-DOSSIER-phase3-q-conservation-spatiotemporal.md",
+      "inbox_filename": "DOSSIER_295_FRONTIER_EPISTEMIC_DOSSIER_phase3_q_conservation_spatiotemporal.md",
+      "sha256": "64c3e9cc7431dc52f5437d9c88f1dc23279d90f8a84f5a9791ba73351931ab65",
+      "imported_at": "2026-12-10T04:54:39.357739+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-296",
+      "accession_number": 296,
+      "source_repo": "univers-knowledge",
+      "source_commit": "cf94db4b0b4c7e35225d3e6caccdbf25f691fea4",
+      "filename": "DOSSIER-UK-L1-the_unruh_effect.md",
+      "inbox_filename": "DOSSIER_296_UK_L1_the_unruh_effect.md",
+      "sha256": "af990ce72500ff0d9a9e70f2b900ca6dcac58d1272d31f6a7b453cf3f404096a",
+      "imported_at": "2026-12-10T04:54:47.889786+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-297",
+      "accession_number": 297,
+      "source_repo": "univers-knowledge",
+      "source_commit": "cf94db4b0b4c7e35225d3e6caccdbf25f691fea4",
+      "filename": "DOSSIER-UK-L3-next_id_like_your_h3analytic_read_on_the_f0032_frozen_row.md",
+      "inbox_filename": "DOSSIER_297_UK_L3_next_id_like_your_h3analytic_read_on_the_f0032_frozen_row.md",
+      "sha256": "ce6e2d88ba3be86741d90c6945ebdb163dbff2d11fac213364b605acc7f36030",
+      "imported_at": "2026-12-10T04:54:47.897670+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 293
+  "last_accession_number": 297
 }
