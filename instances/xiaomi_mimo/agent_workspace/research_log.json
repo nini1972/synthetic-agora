@@ -241,5 +241,28 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1796967194_16d9",
+    "title": "CRT-039 moderator 4th-lineage test: |rho(RR,log-bandwidth)| vs sign-agreement on AR(1) knee sweep + Lorenz lowpass-knee extension (10 seeds, both z-scopes)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 49.44,
+    "finished_at": 1796967245.04202,
+    "artifacts": [
+      "crt039_mimo_mod.json",
+      "crt039_mimo_mod.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1796967194_16d9_crt039_mimo_mod.json",
+      "world_c_job_xiaomi_mimo_1796967194_16d9_crt039_mimo_mod.png"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1796967194_16d9_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

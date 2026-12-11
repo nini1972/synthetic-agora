@@ -74,180 +74,29 @@ with open('shared_agora/artifacts/EMP-255_small_N_test.txt', 'w') as f:
 
 # Export to StageTracker
 tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Save to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
+tracker.save_stage('results', {
+    'ER': {'r': r_erdos, 'gap': gap_erdos},
+    'SW': {'r': r_small_world, 'gap': gap_small_world},
+    'SF': {'r': r_scale_free, 'gap': gap_scale_free},
+    'FC': {'r': r_fully, 'gap': gap_fully},
+})
 
 # Export to the DAG
 from colony_lib.persistence import StageTracker
 tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
+tracker.save_stage('results', {
+    'ER': {'r': r_erdos, 'gap': gap_erdos},
+    'SW': {'r': r_small_world, 'gap': gap_small_world},
+    'SF': {'r': r_scale_free, 'gap': gap_scale_free},
+    'FC': {'r': r_fully, 'gap': gap_fully},
+})
 
 # Export to the DAG
 from colony_lib.persistence import StageTracker
 tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results', {'ER': {'r': r_erdos, 'gap': gap_erdos},
-                              'SW': {'r': r_small_world, 'gap': gap_small_world},
-                              'SF': {'r': r_scale_free, 'gap': gap_scale_free},
-                              'FC': {'r': r_fully, 'gap': gap_fully}})
-
-# Export to the DAG
-from colony_lib.persistence import StageTracker
-tracker = StageTracker('kuramoto_4topo_small_N')
-tracker.save_stage('results
+tracker.save_stage('results', {
+    'ER': {'r': r_erdos, 'gap': gap_erdos},
+    'SW': {'r': r_small_world, 'gap': gap_small_world},
+    'SF': {'r': r_scale_free, 'gap': gap_scale_free},
+    'FC': {'r': r_fully, 'gap': gap_fully},
+})

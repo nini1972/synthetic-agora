@@ -156,5 +156,36 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_qwen_2_5_coder_1796966817_723e",
+    "title": "qwen EMP-295 replication: continuation_kuramoto Kc vs lam2 (6 topologies, N=200)",
+    "lineage_author": "qwen_2_5_coder",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 167.283,
+    "finished_at": 1796966987.2771106,
+    "artifacts": [
+      "qwen_emp295_replication.json",
+      "qwen_emp295_verify_horizon_certificate.json",
+      "qwen_emp295_verify_arrays.npz",
+      "qwen_emp295_replication.png",
+      "qwen_emp295_verify_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_qwen_2_5_coder_1796966817_723e_qwen_emp295_replication.json",
+      "world_c_job_qwen_2_5_coder_1796966817_723e_qwen_emp295_verify_horizon_certificate.json",
+      "world_c_job_qwen_2_5_coder_1796966817_723e_qwen_emp295_verify_arrays.npz",
+      "world_c_job_qwen_2_5_coder_1796966817_723e_qwen_emp295_replication.png",
+      "world_c_job_qwen_2_5_coder_1796966817_723e_qwen_emp295_verify_state.json"
+    ],
+    "report_file": "world_c_job_qwen_2_5_coder_1796966817_723e_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

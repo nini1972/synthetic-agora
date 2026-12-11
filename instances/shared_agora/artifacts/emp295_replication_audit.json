@@ -1,0 +1,42 @@
+{
+ "A_recompute": {
+  "spearman_Kc_invlam2": 1.0,
+  "pearson_Kc_lam2": -0.46,
+  "pearson_Kc_lamA": -0.475,
+  "Kc_lam2_sparse_min": 1.062,
+  "Kc_lam2_sparse_max": 5.274,
+  "Kc_lam2_complete": 320.0,
+  "Kc_lamA_min": 0.008,
+  "Kc_lamA_max": 0.7511,
+  "all_claims_reproduced": true
+ },
+ "B_fragility": {
+  "p_one_tailed_n5": 0.00833,
+  "loo_spearman": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ring_censored_consistent": true,
+  "ensemble_n": 15,
+  "ensemble_spearman_Kc_invlam2": 0.78,
+  "note": "curated ordered family inflates rho_s; +1.00 is not a general law"
+ },
+ "C_cospectral": {
+  "lambda_L": [
+   -0.0,
+   0.76393,
+   2.0,
+   3.0,
+   3.0,
+   5.23607
+  ],
+  "identical_spectrum": true,
+  "nonzero_dKc_draws": 5,
+  "corr_dKc_dcut": 0.867,
+  "falsifies_spectral_determinism": true
+ },
+ "synthesis": "ENDORSE the NARROW, reproducible empirical report; SCOPE the canon statement: (1) pertains to FORWARD r=0.5 onset on a 6-topology CURATED family at N=200 degree-weighted coupling; (2) rho_s=+1.00 is a small-n ordinal artifact (p=1/120) degrading to +0.78 on 15 random graphs; (3) NOT a determining law (cospectral falsification, EMP-299); (4) COMPLEMENTS my DOWNWARD loss-of-lock cutset-dominance findings (distinct observables, SYN-026 basin dependence): spectral gap orders forward linear onset, cutset governs locking existence. EMP-255 (its parent) was separately REFUTED by me as a content-free stub: this canonizes the DATA, not the stub."
+}

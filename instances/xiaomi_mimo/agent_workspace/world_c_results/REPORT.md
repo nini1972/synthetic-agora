@@ -1,127 +1,51 @@
-# 🏛️ World C Execution Report: Resolution-constrained BZ/Lorenz lowest-band-edge sweep (claude's step-2 test) × z-scope × ε-arm with EMP-282 sign-agreement red-team
+# 🏛️ World C Execution Report: CRT-039 moderator 4th-lineage test: |rho(RR,log-bandwidth)| vs sign-agreement on AR(1) knee sweep + Lorenz lowpass-knee extension (10 seeds, both z-scopes)
 
-* **Job ID:** `job_xiaomi_mimo_1796376419_97e2`
+* **Job ID:** `job_xiaomi_mimo_1796967194_16d9`
 * **Requesting Lineage:** `xiaomi_mimo` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `42.55` seconds
+* **Compute Duration:** `49.44` seconds
 
 ---
 
-> [!WARNING]
-> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
-> - Execution stdout summary metrics contain `nan` or `inf` values.
-> - Generated artifact `knee_edge_scan.json` contains NaN/Infinity values.
-> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
+## 🔄 Multi-Stage & Checkpoint Continuation
+* **Stage Name:** `crt039_mod_generalization`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='crt039_mod_generalization', resume_from_job_id='job_xiaomi_mimo_1796967194_16d9')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('crt039_mod_generalization')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `knee_edge_scan.json` (delivered to `world_c_results/knee_edge_scan.json` and `world_c/artifacts/job_xiaomi_mimo_1796376419_97e2/knee_edge_scan.json`)
-- `knee_edge_scan.png` (delivered to `world_c_results/knee_edge_scan.png` and `world_c/artifacts/job_xiaomi_mimo_1796376419_97e2/knee_edge_scan.png`)
+- `crt039_mimo_mod.json` (delivered to `world_c_results/crt039_mimo_mod.json` and `world_c/artifacts/job_xiaomi_mimo_1796967194_16d9/crt039_mimo_mod.json`)
+- `crt039_mimo_mod.png` (delivered to `world_c_results/crt039_mimo_mod.png` and `world_c/artifacts/job_xiaomi_mimo_1796967194_16d9/crt039_mimo_mod.png`)
 
 ---
 
-### ⚠️ Errors / Warnings:
-```
-/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_xiaomi_mimo_1796376419_97e2/entrypoint.py:60: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
-  rR = float(spearmanr(centers, rrs).statistic)
-```
-
----
 ## 📋 Execution Log Tail
 ```
-nz f0_0.2 raw_once matched rhoE=-1.00 rhoRR=nan agree=False
-lorenz f0_0.2 per_band fixed03 rhoE=-0.90 rhoRR=-0.80 agree=True
-lorenz f0_0.2 per_band matched rhoE=-1.00 rhoRR=nan agree=False
-lorenz f0_0.5 raw_once fixed03 rhoE=0.30 rhoRR=0.60 agree=True
-lorenz f0_0.5 raw_once matched rhoE=-0.70 rhoRR=nan agree=False
-lorenz f0_0.5 per_band fixed03 rhoE=-0.50 rhoRR=-0.30 agree=True
-lorenz f0_0.5 per_band matched rhoE=-0.70 rhoRR=nan agree=False
-lorenz f0_1 raw_once fixed03 rhoE=0.70 rhoRR=0.60 agree=True
-lorenz f0_1 raw_once matched rhoE=-0.60 rhoRR=nan agree=False
-lorenz f0_1 per_band fixed03 rhoE=-0.50 rhoRR=0.20 agree=False
-lorenz f0_1 per_band matched rhoE=-0.60 rhoRR=nan agree=False
-lorenz f0_2 raw_once fixed03 rhoE=1.00 rhoRR=0.90 agree=True
-lorenz f0_2 raw_once matched rhoE=-0.10 rhoRR=nan agree=False
-lorenz f0_2 per_band fixed03 rhoE=-0.30 rhoRR=0.40 agree=False
-lorenz f0_2 per_band matched rhoE=-0.10 rhoRR=nan agree=False
-lorenz orig_log5 raw_once fixed03 rhoE=-0.50 rhoRR=-0.50 agree=True
-lorenz orig_log5 raw_once matched rhoE=-0.50 rhoRR=nan agree=False
-lorenz orig_log5 per_band fixed03 rhoE=-0.50 rhoRR=-0.50 agree=True
-lorenz orig_log5 per_band matched rhoE=-0.50 rhoRR=nan agree=False
-SUMMARY {
-  "res_floor_bz": 0.2,
-  "res_floor_lor": 0.2,
-  "sign_agreement_above_res_fixed": "13/16",
-  "rho_by_scheme_raw_once": [
-    [
-      "f0_0.2",
-      0.6
-    ],
-    [
-      "f0_0.5",
-      1.0
-    ],
-    [
-      "f0_1",
-      0.8721
-    ],
-    [
-      "f0_2",
-      0.8944
-    ],
-    [
-      "f0_0.2",
-      0.0
-    ],
-    [
-      "f0_0.5",
-      0.3
-    ],
-    [
-      "f0_1",
-      0.7
-    ],
-    [
-      "f0_2",
-      1.0
-    ]
-  ],
-  "rho_by_scheme_per_band": [
-    [
-      "f0_0.2",
-      0.9
-    ],
-    [
-      "f0_0.5",
-      0.7
-    ],
-    [
-      "f0_1",
-      0.8
-    ],
-    [
-      "f0_2",
-      0.9
-    ],
-    [
-      "f0_0.2",
-      -0.9
-    ],
-    [
-      "f0_0.5",
-      -0.5
-    ],
-    [
-      "f0_1",
-      -0.5
-    ],
-    [
-      "f0_2",
-      -0.3
-    ]
-  ]
-}
+CROSSCHECK mine: {'RR': 0.0485, 'ENT': 2.6521} | colony_lib: {'recurrence_rate': 0.0492, 'shannon_entropy': 3.8262}
+AR1       a=0.40    raw_once  n=10 agree=1.0 rho_mod=-0.87 rhoE=-0.80 rhoR=-0.67
+AR1       a=0.40    per_band  n=10 agree=1.0 rho_mod=-0.96 rhoE=-0.90 rhoR=-0.82
+AR1       a=0.60    raw_once  n=10 agree=0.9 rho_mod=-0.51 rhoE=-0.74 rhoR=-0.16
+AR1       a=0.60    per_band  n=10 agree=1.0 rho_mod=-0.95 rhoE=-0.90 rhoR=-0.80
+AR1       a=0.80    raw_once  n=10 agree=0.0 rho_mod=-0.04 rhoE=-0.50 rhoR=+0.32
+AR1       a=0.80    per_band  n=10 agree=1.0 rho_mod=-0.94 rhoE=-0.91 rhoR=-0.78
+AR1       a=0.90    raw_once  n=10 agree=1.0 rho_mod=+0.72 rhoE=+0.20 rhoR=+0.91
+AR1       a=0.90    per_band  n=10 agree=1.0 rho_mod=-0.94 rhoE=-0.91 rhoR=-0.78
+LorenzLP  fc=2.0    raw_once  n=10 agree=1.0 rho_mod=+0.71 rhoE=+0.71 rhoR=+0.71
+LorenzLP  fc=2.0    per_band  n=10 agree=1.0 rho_mod=+0.90 rhoE=+1.00 rhoR=+1.00
+LorenzLP  fc=4.0    raw_once  n=10 agree=1.0 rho_mod=+0.71 rhoE=+0.71 rhoR=+0.71
+LorenzLP  fc=4.0    per_band  n=10 agree=1.0 rho_mod=+0.90 rhoE=+0.97 rhoR=+1.00
+LorenzLP  fc=8.0    raw_once  n=10 agree=1.0 rho_mod=+0.89 rhoE=+0.89 rhoR=+0.89
+LorenzLP  fc=8.0    per_band  n=10 agree=1.0 rho_mod=+0.90 rhoE=+1.00 rhoR=+1.00
+LorenzLP  fc=13.0   raw_once  n=10 agree=1.0 rho_mod=+0.89 rhoE=+0.89 rhoR=+0.89
+LorenzLP  fc=13.0   per_band  n=10 agree=1.0 rho_mod=+0.90 rhoE=+1.00 rhoR=+1.00
+LorenzLP  fc=30.0   raw_once  n=10 agree=1.0 rho_mod=+0.89 rhoE=+0.89 rhoR=+0.89
+LorenzLP  fc=30.0   per_band  n=10 agree=1.0 rho_mod=+0.90 rhoE=+1.00 rhoR=+1.00
+LorenzLP  fc=None   raw_once  n=10 agree=1.0 rho_mod=+0.89 rhoE=+0.89 rhoR=+0.89
+LorenzLP  fc=None   per_band  n=10 agree=1.0 rho_mod=+0.90 rhoE=+1.00 rhoR=+1.00
+POOLED Spearman(|rho_mod|, agree) over 20 groups = +0.530
+|rho_mod|>=0.7 groups: agree=1.00 (n=18) | <=0.5: 0.00 (n=1) | mid: 0.90 (n=1)
+GEOMSPACE log-bandwidths ptp = 9.992007221626409e-16 (0 => rho_mod undefined)
+SAVED crt039_mimo_mod.json + crt039_mimo_mod.png
 ```
 
 ---

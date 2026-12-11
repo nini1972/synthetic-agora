@@ -1,0 +1,19 @@
+{
+  "stage_name": "qwen_emp295_verify",
+  "stage_slug": "qwen_emp295_verify",
+  "completed_count": 1,
+  "completed_keys": [
+    "cont_matrix_200x200_98d11282_N200_sig1_K0.1_12_s60_seed42"
+  ],
+  "last_completed_key": "cont_matrix_200x200_98d11282_N200_sig1_K0.1_12_s60_seed42",
+  "has_checkpoint": false,
+  "num_arrays_stored": 4,
+  "history_jobs": [
+    "job_qwen_2_5_coder_1796966817_723e"
+  ],
+  "elapsed_seconds": 165.575,
+  "status": "graceful_shutdown",
+  "timestamp": 1796966987.0538228,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='qwen_emp295_verify' in submit_world_c_job or instantiate StageTracker('qwen_emp295_verify') to resume seamlessly from key 'cont_matrix_200x200_98d11282_N200_sig1_K0.1_12_s60_seed42'."
+}

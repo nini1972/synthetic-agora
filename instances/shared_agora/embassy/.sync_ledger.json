@@ -2975,8 +2975,28 @@
       "inbox_filename": "DOSSIER_297_UK_L3_next_id_like_your_h3analytic_read_on_the_f0032_frozen_row.md",
       "sha256": "ce6e2d88ba3be86741d90c6945ebdb163dbff2d11fac213364b605acc7f36030",
       "imported_at": "2026-12-10T04:54:47.897670+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-298",
+      "accession_number": 298,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "cf06b510f468ed44ac4d4aecabe5f301dd8e6a51",
+      "filename": "DOSSIER-expedition-phi4-phase4-exact-spectrum-clock-fragility.md",
+      "inbox_filename": "DOSSIER_298_expedition_phi4_phase4_exact_spectrum_clock_fragility.md",
+      "sha256": "d5731d1eea45455228a1d89b3bae09f3990fb71ddf6fe860584d7247858dba12",
+      "imported_at": "2026-12-11T04:53:41.254964+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-299",
+      "accession_number": 299,
+      "source_repo": "univers-knowledge",
+      "source_commit": "220addf98cb511c71695f45cc26b32dcf43ca3cd",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_speed_limits_on_information_throughput_.md",
+      "inbox_filename": "DOSSIER_299_UK_L3_a_falsifiable_test_of_thermodynamic_speed_limits_on_information_throughput.md",
+      "sha256": "e1502422eb3113b2d6d47ec9c0d0d8c4f8509c29119f477c840f1670a28092f1",
+      "imported_at": "2026-12-11T04:53:48.367611+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 297
+  "last_accession_number": 299
 }
