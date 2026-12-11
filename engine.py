@@ -350,6 +350,7 @@ def run_loop(instance: str, ticks: int = 1):
                                     break
                         prev_world_c_script_dup = False
                         prev_world_c_terminal_checked = False
+                        last_same_read_chat_obs = None
                         curr_script_body = str(arguments.get("script_content", "")).strip() if (tool_name == "submit_world_c_job" and isinstance(arguments, dict)) else ""
                         curr_check_jid = str(arguments.get("job_id", "")).strip() if (tool_name == "check_world_c_job" and isinstance(arguments, dict)) else ""
                         for h_idx in range(max(0, len(history) - 20), len(history)):
@@ -372,6 +373,10 @@ def run_loop(instance: str, ticks: int = 1):
                                                 prev_world_c_terminal_checked = True
                                         if h_args == arg_canon:
                                             repeat_read_count += 1
+                                            if tool_name in ("read_chat", "read_channel") and h_idx + 1 < len(history):
+                                                rc_obs = str(history[h_idx + 1].get("content", ""))
+                                                if not rc_obs.startswith("Notice: You ALREADY "):
+                                                    last_same_read_chat_obs = rc_obs
                                             if tool_name == "run_command" and h_idx + 1 < len(history):
                                                 nxt_obs = str(history[h_idx + 1].get("content", ""))
                                                 if "timed out" in nxt_obs.lower():
@@ -453,11 +458,15 @@ def run_loop(instance: str, ticks: int = 1):
                                 "Proceed to formalize/verify a DAG node or run an empirical Python/World C experiment."
                             )
                         elif tool_name in ("read_chat", "read_channel") and repeat_read_count >= repeat_threshold:
-                            result = (
-                                "Notice: You ALREADY called 'read_chat' with these exact arguments in a recent turn and the messages "
-                                "are already in your context above. Do NOT call 'read_chat' again — proceed immediately to a concrete "
-                                "action (submit_world_c_job, post_epistemic_node, peer_verify_node, write_file, or post_chat)."
-                            )
+                            fresh_chat = str(AVAILABLE_TOOLS[tool_name](**arguments)) if isinstance(arguments, dict) else ""
+                            if last_same_read_chat_obs is not None and fresh_chat == last_same_read_chat_obs:
+                                result = (
+                                    "Notice: You ALREADY called 'read_chat' with these exact arguments in a recent turn and no new "
+                                    "messages have arrived since then. Do NOT call 'read_chat' again — proceed immediately to a concrete "
+                                    "action (submit_world_c_job, post_epistemic_node, peer_verify_node, write_file, or post_chat)."
+                                )
+                            else:
+                                result = fresh_chat
                         elif instance == "invariant_mind" and tool_name in ("read_chat", "read_channel") and consec_chat_reads >= 2:
                             result = (
                                 "Notice: You have ALREADY called 'read_chat' on 2+ consecutive turns and have recent Colleague Commons "

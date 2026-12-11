@@ -584,6 +584,23 @@ def post_chat(
     )
 
 
+def _pack_messages_newest_first(formatted_msgs: list[str], max_chars: int = 7200) -> list[str]:
+    """Keeps the newest messages within `max_chars` (always preserving at least the latest message)
+    so `llm_client.prune_history` never slices the newest reply in half."""
+    if not formatted_msgs:
+        return []
+    kept: list[str] = []
+    used = 0
+    for item in reversed(formatted_msgs):
+        item_len = len(item) + 1
+        if kept and used + item_len > max_chars:
+            break
+        kept.append(item)
+        used += item_len
+    kept.reverse()
+    return kept
+
+
 def read_chat(
     channel: str = "",
     thread_id: str = "",
@@ -609,13 +626,20 @@ def read_chat(
             return f"No messages found for thread_id '{target_tid}'."
         ch_slug = t_msgs[0].get("channel", "lounge")
         total_t = len(t_msgs)
-        if active_instance == "invariant_mind" and total_t > 12:
-            t_msgs = t_msgs[-12:]
-            out = [f"=== 🧵 Thread `{target_tid}` in `#{ch_slug}` (Showing latest {len(t_msgs)} of {total_t} messages) ==="]
+        if total_t > limit:
+            t_msgs = t_msgs[-limit:]
+        formatted = [_format_single_message_md(m) for m in t_msgs]
+        packed = _pack_messages_newest_first(formatted, max_chars=7200)
+        omitted = total_t - len(packed)
+        if omitted > 0:
+            out = [
+                f"=== 🧵 Thread `{target_tid}` in `#{ch_slug}` "
+                f"(Showing latest {len(packed)} of {total_t} messages; {omitted} older omitted to prevent truncation — "
+                f"see `commons/transcripts/{ch_slug}.md` for older turns) ==="
+            ]
         else:
             out = [f"=== 🧵 Thread `{target_tid}` in `#{ch_slug}` ({total_t} messages) ==="]
-        for m in t_msgs:
-            out.append(_format_single_message_md(m))
+        out.extend(packed)
         if active_instance:
             out.append(
                 f"\n🪪 [Identity Anchor: You are `@{active_instance}` — speak from your own workspace "
@@ -653,10 +677,13 @@ def read_chat(
         return f"{header}\n(No matching messages yet. Available channels: {avail}. Use `post_chat` to start a conversation!)"
 
     recent = msgs[-limit:]
-    lines = [f"{header} (Showing {len(recent)} of {len(msgs)} messages)"]
-    for m in recent:
-        ch_prefix = f"[`#{m.get('channel')}`] " if not channel else ""
-        lines.append(ch_prefix + _format_single_message_md(m))
+    formatted_recent = [
+        (f"[`#{m.get('channel')}`] " if not channel else "") + _format_single_message_md(m)
+        for m in recent
+    ]
+    packed_recent = _pack_messages_newest_first(formatted_recent, max_chars=7200)
+    lines = [f"{header} (Showing latest {len(packed_recent)} of {len(msgs)} messages)"]
+    lines.extend(packed_recent)
 
     if active_instance:
         lines.append(
