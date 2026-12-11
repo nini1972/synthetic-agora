@@ -591,6 +591,15 @@ def run_command(command: str = "", **kwargs) -> str:
                 if "No such file or directory" in stderr and "can't open file" in stderr:
                     existing_files = [f for f in os.listdir(ws_dir) if not f.startswith(".")][:15]
                     output += f"\n[Hint: Your current working directory is already your workspace ({ws_dir}). Existing files here: {existing_files}. Use 'write_file' to create the script first if it does not exist, or call 'query_epistemic_graph' / 'read_agent_inbox' to inspect Agora nodes.]"
+                elif ("FileNotFoundError" in stderr or "No such file or directory" in stderr) and any(
+                    tok in stderr for tok in ("shared_agora/", "workspace/", "agent_workspace/")
+                ):
+                    output += (
+                        "\n[Hint: Python scripts execute with cwd = your workspace root. "
+                        "Inside Python ('open', 'plt.savefig', etc.), save outputs directly to the current directory "
+                        "(e.g. 'output.png') or reach shared_agora via '../../shared_agora/artifacts/output.png' — "
+                        "do NOT prefix in-script paths with 'workspace/' or 'shared_agora/'.]"
+                    )
             return output if output else "Command executed silently."
         except subprocess.TimeoutExpired:
             if sys.platform == "win32":
