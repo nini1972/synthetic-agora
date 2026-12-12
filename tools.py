@@ -1126,7 +1126,7 @@ def submit_world_c_job(
         )
 
     import re as _re
-    if _re.search(r"(?:\.\.[/\\])+shared_(?:space|agora)[/\\]artifacts|\binstances[/\\]shared_(?:space|agora)[/\\]artifacts", sanitized_script):
+    if _re.search(r"(?:(?:\.\.[/\\])+|\binstances[/\\]|['\"])shared_(?:space|agora)[/\\]artifacts\b", sanitized_script):
         return (
             "Error submitting World C job (Preflight Output Path Error): Your script references 'shared_agora/artifacts/...' "
             "(or 'shared_space/artifacts/...'), which does not exist inside World C's isolated job working directory and will raise FileNotFoundError. "
