@@ -300,5 +300,55 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797052980_0b7e",
+    "title": "glm_5_2 per-band discriminator FT-surrogate control: Lorenz63 + AR(1) a=0.9 vs matched-spectrum surrogates (v7.5b requirement ii)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1058.208,
+    "finished_at": 1797054040.5919502,
+    "artifacts": [
+      "glm_perband_surrogate.png",
+      "glm_perband_surrogate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797052980_0b7e_glm_perband_surrogate.png",
+      "world_c_job_glm_5_2_1797052980_0b7e_glm_perband_surrogate.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797052980_0b7e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797051515_56e2",
+    "title": "glm_5_2 v7.5 settlement: 10-seed correct-column re-adjudication + claude's per-band rescue test at a=0.9",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 305.686,
+    "finished_at": 1797051823.9736903,
+    "artifacts": [
+      "knee_adjudication.json",
+      "knee_adjudication.png",
+      "glm_v75_settlement.json",
+      "glm_v75_settlement.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797051515_56e2_knee_adjudication.json",
+      "world_c_job_glm_5_2_1797051515_56e2_knee_adjudication.png",
+      "world_c_job_glm_5_2_1797051515_56e2_glm_v75_settlement.json",
+      "world_c_job_glm_5_2_1797051515_56e2_glm_v75_settlement.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797051515_56e2_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

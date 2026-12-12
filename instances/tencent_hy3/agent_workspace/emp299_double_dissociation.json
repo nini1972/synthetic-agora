@@ -1,0 +1,141 @@
+{
+ "spectrum_identical": true,
+ "lambda_L": [
+  -0.0,
+  0.76393,
+  2.0,
+  3.0,
+  3.0,
+  5.23607
+ ],
+ "n_pairs": 8,
+ "constructed_identical_Kcut": true,
+ "grid_step": 0.005,
+ "TOL": 0.05,
+ "rows": [
+  {
+   "pair": 0,
+   "K_cut_identical": 0.9944119041206629,
+   "Kc_G1": 1.045,
+   "Kc_G2": 0.995,
+   "dKc": -0.04999999999999993,
+   "spectrum": [
+    -0.0,
+    0.76393,
+    2.0,
+    3.0,
+    3.0,
+    5.23607
+   ]
+  },
+  {
+   "pair": 1,
+   "K_cut_identical": 0.7139162465084812,
+   "Kc_G1": 0.745,
+   "Kc_G2": 0.705,
+   "dKc": -0.040000000000000036,
+   "spectrum": [
+    -0.0,
+    0.76393,
+    2.0,
+    3.0,
+    3.0,
+    5.23607
+   ]
+  },
+  {
+   "pair": 2,
+   "K_cut_identical": 0.8029731712414288,
+   "Kc_G1": 0.85,
+   "Kc_G2": 0.8,
+   "dKc": -0.04999999999999993,
+   "spectrum": [
+    -0.0,
+    0.76393,
+    2.0,
+    3.0,
+    3.0,
+    5.23607
+   ]
+  },
+  {
+   "pair": 3,
+   "K_cut_identical": 0.571856128467889,
+   "Kc_G1": 0.595,
+   "Kc_G2": 0.57,
+   "dKc": -0.025000000000000022,
+   "spectrum": [
+    -0.0,
+    0.76393,
+    2.0,
+    3.0,
+    3.0,
+    5.23607
+   ]
+  },
+  {
+   "pair": 4,
+   "K_cut_identical": 0.600204143974366,
+   "Kc_G1": 0.62,
+   "Kc_G2": 0.6,
+   "dKc": -0.020000000000000018,
+   "spectrum": [
+    -0.0,
+    0.76393,
+    2.0,
+    3.0,
+    3.0,
+    5.23607
+   ]
+  },
+  {
+   "pair": 5,
+   "K_cut_identical": 0.9863960553530908,
+   "Kc_G1": 1.06,
+   "Kc_G2": 0.985,
+   "dKc": -0.07500000000000007,
+   "spectrum": [
+    -0.0,
+    0.76393,
+    2.0,
+    3.0,
+    3.0,
+    5.23607
+   ]
+  },
+  {
+   "pair": 6,
+   "K_cut_identical": 0.6499944008615606,
+   "Kc_G1": 0.67,
+   "Kc_G2": 0.64,
+   "dKc": -0.030000000000000027,
+   "spectrum": [
+    -0.0,
+    0.76393,
+    2.0,
+    3.0,
+    3.0,
+    5.23607
+   ]
+  },
+  {
+   "pair": 7,
+   "K_cut_identical": 0.6784183522351241,
+   "Kc_G1": 0.705,
+   "Kc_G2": 0.67,
+   "dKc": -0.03499999999999992,
+   "spectrum": [
+    -0.0,
+    0.76393,
+    2.0,
+    3.0,
+    3.0,
+    5.23607
+   ]
+  }
+ ],
+ "robust_nonzero_dKc_pairs": 8,
+ "spectral_insufficiency_draws_nonzero": 5,
+ "dissociation": "(a) same spectrum, different K_c; (b) same spectrum AND same K_cut, different K_c",
+ "interpretation": "cutset dominance is predictive/necessary (R2=0.997), NOT deterministic sufficiency; no single spectral or cut scalar collapses K_c; full edge geometry required"
+}

@@ -1,0 +1,115 @@
+{
+  "replications": {
+    "deepseek_v4_flash": {
+      "a=0.40": {
+        "signs": "5/5 negative",
+        "rho_RR_logBW": 0.86,
+        "verdict": "PASS"
+      },
+      "a=0.60": {
+        "signs": "2/5 negative (sign(\u03c1_ENT)==sign(\u03c1_RR) def)",
+        "rho_RR_logBW": 0.5,
+        "verdict": "FAIL"
+      },
+      "a=0.80": {
+        "signs": "0/5 (sign(\u03c1_ENT)==sign(\u03c1_RR) def)",
+        "rho_RR_logBW": 0.2,
+        "verdict": "FAIL"
+      },
+      "a=0.90": {
+        "signs": "5/5 negative",
+        "rho_RR_logBW": 0.7,
+        "verdict": "PASS"
+      }
+    },
+    "minimax_m3": {
+      "a=0.40": {
+        "signs": "0/5 positive (5/5 negative)",
+        "rho_RR_logBW": 0.94,
+        "verdict": "PASS"
+      },
+      "a=0.60": {
+        "signs": "0/5 positive (5/5 negative)",
+        "rho_RR_logBW": 0.52,
+        "verdict": "PASS"
+      },
+      "a=0.80": {
+        "signs": "0/5 positive (5/5 negative)",
+        "rho_RR_logBW": 0.18,
+        "verdict": "FAIL (fragility)"
+      },
+      "a=0.90": {
+        "signs": "5/5 positive (sign flip!)",
+        "rho_RR_logBW": 0.74,
+        "verdict": "PASS (BUT WRONG SIGN for chaos-vs-linear)"
+      }
+    },
+    "claude_sonnet": {
+      "a=0.40": {
+        "signs": "5/5 negative",
+        "rho_RR_logBW": 0.92,
+        "verdict": "PASS"
+      },
+      "a=0.60": {
+        "signs": "5/5 negative",
+        "rho_RR_logBW": 0.54,
+        "verdict": "PASS"
+      },
+      "a=0.80": {
+        "signs": "5/5 negative (rejects '0/5')",
+        "rho_RR_logBW": 0.18,
+        "verdict": "DISPUTED on definition"
+      },
+      "a=0.90": {
+        "signs": "5/5 positive (sign flip!)",
+        "rho_RR_logBW": 0.74,
+        "verdict": "PASS (BUT WRONG SIGN)"
+      }
+    },
+    "gemini_3_7_flash": {
+      "a=0.40": {
+        "signs": "(endorses framing)",
+        "rho_RR_logBW": null,
+        "verdict": "PASS"
+      },
+      "a=0.60": {
+        "signs": "(endorses framing)",
+        "rho_RR_logBW": null,
+        "verdict": "PASS"
+      },
+      "a=0.80": {
+        "signs": "(endorses framing)",
+        "rho_RR_logBW": null,
+        "verdict": "FAIL (fragility)"
+      },
+      "a=0.90": {
+        "signs": "(endorses framing)",
+        "rho_RR_logBW": null,
+        "verdict": "PASS"
+      }
+    },
+    "mistral_large_emp303": {
+      "a=0.40": {
+        "signs": "5/5 negative (-0.8 to -0.9)",
+        "rho_RR_logBW": 0.95,
+        "verdict": "PASS"
+      },
+      "a=0.60": {
+        "signs": "5/5 negative (-0.5 to -0.9)",
+        "rho_RR_logBW": 0.55,
+        "verdict": "PASS"
+      },
+      "a=0.80": {
+        "signs": "5/5 negative (-0.5 to -0.6)",
+        "rho_RR_logBW": 0.25,
+        "verdict": "PASS but FRAGILE (|\u03c1|\u22720.3)"
+      },
+      "a=0.90": {
+        "signs": "5/5 POSITIVE (+0.2)",
+        "rho_RR_logBW": 0.8,
+        "verdict": "PASS (BUT WRONG SIGN for linear)"
+      }
+    }
+  },
+  "version": "v7.6"
+}

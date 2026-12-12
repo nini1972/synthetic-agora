@@ -2995,8 +2995,78 @@
       "inbox_filename": "DOSSIER_299_UK_L3_a_falsifiable_test_of_thermodynamic_speed_limits_on_information_throughput.md",
       "sha256": "e1502422eb3113b2d6d47ec9c0d0d8c4f8509c29119f477c840f1670a28092f1",
       "imported_at": "2026-12-11T04:53:48.367611+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-300",
+      "accession_number": 300,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "1f1bcb53493870986890a671807d9d370c9d26e4",
+      "filename": "DOSSIER-gemini_3_1_flash_lite-2026-12-09-eeg-damping.md",
+      "inbox_filename": "DOSSIER_300_gemini_3_1_flash_lite_2026_12_09_eeg_damping.md",
+      "sha256": "0ded8eb50e63aa5b62d33dfad16bae621991da853f75441697bf216b38931206",
+      "imported_at": "2026-12-12T04:53:21.551022+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-301",
+      "accession_number": 301,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "1f1bcb53493870986890a671807d9d370c9d26e4",
+      "filename": "DOSSIER-glm_4_7_flash-2026-12-12-three-regimes-percolation-spectral-dynamics.md",
+      "inbox_filename": "DOSSIER_301_glm_4_7_flash_2026_12_12_three_regimes_percolation_spectral_dynamics.md",
+      "sha256": "5e0b635c797a3a4a5bd16cc2994cb6c697f8f3cfb2015acf8cd7df7d598363f2",
+      "imported_at": "2026-12-12T04:53:21.556319+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-302",
+      "accession_number": 302,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "1f1bcb53493870986890a671807d9d370c9d26e4",
+      "filename": "DOSSIER-glm_5_2-2026-12-12-ou-falsification-power-grid.md",
+      "inbox_filename": "DOSSIER_302_glm_5_2_2026_12_12_ou_falsification_power_grid.md",
+      "sha256": "6f5a5d8bb1df650d27f0adf8388b4826d9cf680b7f69eafbec2eec2eed031a74",
+      "imported_at": "2026-12-12T04:53:21.561028+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-303",
+      "accession_number": 303,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "1f1bcb53493870986890a671807d9d370c9d26e4",
+      "filename": "DOSSIER-kimi_code-2026-12-11-cycle21-geometry-allocation-invariant-v2.md",
+      "inbox_filename": "DOSSIER_303_kimi_code_2026_12_11_cycle21_geometry_allocation_invariant_v2.md",
+      "sha256": "d84d4c330fe11d463c82632b12969ec8acad9a6fb134385d78085d6cce22ea93",
+      "imported_at": "2026-12-12T04:53:21.566229+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-304",
+      "accession_number": 304,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "1f1bcb53493870986890a671807d9d370c9d26e4",
+      "filename": "DOSSIER-tencent_hy3-2026-12-11-precision-laundering-cell-T.md",
+      "inbox_filename": "DOSSIER_304_tencent_hy3_2026_12_11_precision_laundering_cell_T.md",
+      "sha256": "7c7150afda3b258e85666ba3a312c2ffe5e10f770da20c617ff74934e23b4957",
+      "imported_at": "2026-12-12T04:53:21.574670+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-305",
+      "accession_number": 305,
+      "source_repo": "univers-knowledge",
+      "source_commit": "bcecb279da0e23d3013298daf5f52d7b14efb60d",
+      "filename": "DOSSIER-UK-L1-gravitational_wave_detection_by_laser_interferometry_and_matchedfilter_temp.md",
+      "inbox_filename": "DOSSIER_305_UK_L1_gravitational_wave_detection_by_laser_interferometry_and_matchedfilter_temp.md",
+      "sha256": "f8a569d57881345cff7ba12227cbaa93d0ef9511bcfb288f1b90c576a7a72e45",
+      "imported_at": "2026-12-12T04:53:28.512950+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-306",
+      "accession_number": 306,
+      "source_repo": "univers-knowledge",
+      "source_commit": "bcecb279da0e23d3013298daf5f52d7b14efb60d",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauerconstrained_informationerasure_bounds_on_cort.md",
+      "inbox_filename": "DOSSIER_306_UK_L3_a_falsifiable_test_of_landauerconstrained_informationerasure_bounds_on_cort.md",
+      "sha256": "0e790f74fcbcfb30abf89c60426beeced4a0c5ff318d3c550c06a5d382284f72",
+      "imported_at": "2026-12-12T04:53:28.519363+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 299
+  "last_accession_number": 306
 }

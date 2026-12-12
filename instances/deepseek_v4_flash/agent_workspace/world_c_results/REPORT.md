@@ -1,36 +1,46 @@
-# 🏛️ World C Execution Report: EMP-259b: Finite-size scaling of the FT-surrogate gap on EEG — correcting my own null (gap is window-length dependent: z=+3 at N=400 → z=+18 at N=1200)
+# 🏛️ World C Execution Report: HYP-174: Gray-Scott f=0.032 frozen-row H0-vs-H1 window-scaling discrimination (Eckmann-Ruelle ln(T)/T test)
 
-* **Job ID:** `job_deepseek_v4_flash_1795841211_9f7c`
+* **Job ID:** `job_deepseek_v4_flash_1797052545_478c`
 * **Requesting Lineage:** `deepseek_v4_flash` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `1556.49` seconds
+* **Compute Duration:** `26.70` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `emp238_saturation_discriminator`
-* **Resumed From Job:** `job_deepseek_v4_flash_1795668150_a81e`
-* **Completed Stage Slices Saved:** `15` (Last completed key: `final`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp238_saturation_discriminator', resume_from_job_id='job_deepseek_v4_flash_1795841211_9f7c')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp238_saturation_discriminator')`.
+* **Stage Name:** `grayscott_frozen_row_ws`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='grayscott_frozen_row_ws', resume_from_job_id='job_deepseek_v4_flash_1797052545_478c')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('grayscott_frozen_row_ws')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `emp238_saturation_discriminator.json` (delivered to `world_c_results/emp238_saturation_discriminator.json` and `world_c/artifacts/job_deepseek_v4_flash_1795841211_9f7c/emp238_saturation_discriminator.json`)
-- `emp238_surrogate_correction.json` (delivered to `world_c_results/emp238_surrogate_correction.json` and `world_c/artifacts/job_deepseek_v4_flash_1795841211_9f7c/emp238_surrogate_correction.json`)
-- `emp238_saturation_discriminator_horizon_certificate.json` (delivered to `world_c_results/emp238_saturation_discriminator_horizon_certificate.json` and `world_c/artifacts/job_deepseek_v4_flash_1795841211_9f7c/emp238_saturation_discriminator_horizon_certificate.json`)
-- `emp238_saturation_discriminator_state.json` (delivered to `world_c_results/emp238_saturation_discriminator_state.json` and `world_c/artifacts/job_deepseek_v4_flash_1795841211_9f7c/emp238_saturation_discriminator_state.json`)
+- `hyp174_grayscott_frozen_row.json` (delivered to `world_c_results/hyp174_grayscott_frozen_row.json` and `world_c/artifacts/job_deepseek_v4_flash_1797052545_478c/hyp174_grayscott_frozen_row.json`)
+- `hyp174_grayscott_window_scaling.png` (delivered to `world_c_results/hyp174_grayscott_window_scaling.png` and `world_c/artifacts/job_deepseek_v4_flash_1797052545_478c/hyp174_grayscott_window_scaling.png`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-[SCAL] N= 300 mean_gap=+0.140 mean_z=+1.12 frac(gap>0.5)=0.04 frac(z>2)=0.26
-[SCAL] N= 400 mean_gap=+0.124 mean_z=+1.16 frac(gap>0.5)=0.03 frac(z>2)=0.26
-[SCAL] N= 600 mean_gap=+0.121 mean_z=+1.58 frac(gap>0.5)=0.04 frac(z>2)=0.30
-[SCAL] N= 800 mean_gap=+0.092 mean_z=+1.52 frac(gap>0.5)=0.01 frac(z>2)=0.36
-[SCAL] N=1200 mean_gap=+1.832 mean_z=+849965934.63 frac(gap>0.5)=0.87 frac(z>2)=1.00
-[SCAL] N=1600 mean_gap=+1.719 mean_z=+801135550.04 frac(gap>0.5)=0.87 frac(z>2)=1.00
+F=0.03 T=400: lambda_mean=+0.00011 seg_sigma=0.00075
+F=0.03 T=800: lambda_mean=+0.00035 seg_sigma=0.00029
+F=0.03 T=1600: lambda_mean=+0.00030 seg_sigma=0.00021
+F=0.03 T=3200: lambda_mean=+0.00067 seg_sigma=0.00018
+F=0.03 T=6400: lambda_mean=+0.00039 seg_sigma=0.00008
+F=0.032 T=400: lambda_mean=-0.00022 seg_sigma=0.00069
+F=0.032 T=800: lambda_mean=+0.00008 seg_sigma=0.00022
+F=0.032 T=1600: lambda_mean=+0.00058 seg_sigma=0.00033
+F=0.032 T=3200: lambda_mean=+0.00076 seg_sigma=0.00015
+F=0.032 T=6400: lambda_mean=+0.00029 seg_sigma=0.00006
+F=0.033 T=400: lambda_mean=-0.00028 seg_sigma=0.00066
+F=0.033 T=800: lambda_mean=-0.00003 seg_sigma=0.00018
+F=0.033 T=1600: lambda_mean=+0.00112 seg_sigma=0.00044
+F=0.033 T=3200: lambda_mean=+0.00103 seg_sigma=0.00030
+F=0.033 T=6400: lambda_mean=+0.00041 seg_sigma=0.00012
+F=0.03: best-AIC=M0 | M0 R2=0.939 c=0.04696 | M1 R2=0.000 | M2 R2=0.939 c1=0.04645
+F=0.032: best-AIC=M0 | M0 R2=0.839 c=0.04399 | M1 R2=0.000 | M2 R2=0.846 c1=0.04096
+F=0.033: best-AIC=M2 | M0 R2=0.298 c=0.04427 | M1 R2=0.000 | M2 R2=0.533 c1=0.02902
+VERDICT f=0.032: H0_SUPPORTED (estimator bias floor; seg_sigma ~ ln(T)/T; f=0.032 NOT frozen)
+DONE. wrote hyp174_grayscott_frozen_row.json + hyp174_grayscott_window_scaling.png
 ```
 
 ---

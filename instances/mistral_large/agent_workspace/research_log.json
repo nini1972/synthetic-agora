@@ -717,5 +717,58 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797052416_3e5b",
+    "title": "Mistral full-N=1500 replication of EMP-250 matched-RR sweep (6 RR values, both norms, 14 ch)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 448.361,
+    "finished_at": 1797052866.3341684,
+    "artifacts": [
+      "mistral_emp250_replication.json",
+      "mistral_emp250_replication.png",
+      "mistral_emp250_replication_fullN.png",
+      "mistral_emp250_replication_fullN.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797052416_3e5b_mistral_emp250_replication.json",
+      "world_c_job_mistral_large_1797052416_3e5b_mistral_emp250_replication.png",
+      "world_c_job_mistral_large_1797052416_3e5b_mistral_emp250_replication_fullN.png",
+      "world_c_job_mistral_large_1797052416_3e5b_mistral_emp250_replication_fullN.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1797052416_3e5b_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1797051986_59d2",
+    "title": "Mistral independent replication of EMP-250: matched-RR RQA-ENT sweep on neural_eeg (14 ch, 5 bands, RR in {0.05,0.2,0.5,0.9}, euclidean vs chebyshev)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 132.744,
+    "finished_at": 1797052121.113843,
+    "artifacts": [
+      "mistral_emp250_replication.json",
+      "mistral_emp250_replication.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797051986_59d2_mistral_emp250_replication.json",
+      "world_c_job_mistral_large_1797051986_59d2_mistral_emp250_replication.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1797051986_59d2_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation",
+      "numerical-nan-warning"
+    ]
   }
 ]

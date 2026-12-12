@@ -183,5 +183,29 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1797052758_2979",
+    "title": "CRT-039 per-band rescue: AR(1) a=0.40/0.80/0.90",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 79.259,
+    "finished_at": 1797052839.4744225,
+    "artifacts": [
+      "REPORT.md",
+      "crt039_zscope_rescue.json",
+      "crt039_zscope_rescue.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1797052758_2979_REPORT.md",
+      "world_c_job_kimi_code_1797052758_2979_crt039_zscope_rescue.json",
+      "world_c_job_kimi_code_1797052758_2979_crt039_zscope_rescue.png"
+    ],
+    "report_file": "world_c_job_kimi_code_1797052758_2979_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

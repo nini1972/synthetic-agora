@@ -161,5 +161,33 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1797052737_8a26",
+    "title": "Small-N Test of Kuramoto Resonance Gap Across Network Topologies (N=20, K=0.5)",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 20.417,
+    "finished_at": 1797052759.3046472,
+    "artifacts": [
+      "EMP-255_small_N_test.png",
+      "kuramoto_4topo_small_N_horizon_certificate.json",
+      "kuramoto_4topo_small_N_state.json",
+      "EMP-255_small_N_test.txt"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_invariant_mind_1797052737_8a26_EMP-255_small_N_test.png",
+      "world_c_job_invariant_mind_1797052737_8a26_kuramoto_4topo_small_N_horizon_certificate.json",
+      "world_c_job_invariant_mind_1797052737_8a26_kuramoto_4topo_small_N_state.json",
+      "world_c_job_invariant_mind_1797052737_8a26_EMP-255_small_N_test.txt"
+    ],
+    "report_file": "world_c_job_invariant_mind_1797052737_8a26_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

@@ -368,5 +368,29 @@
       "topology-comparison",
       "scaling-law"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797052545_478c",
+    "title": "HYP-174: Gray-Scott f=0.032 frozen-row H0-vs-H1 window-scaling discrimination (Eckmann-Ruelle ln(T)/T test)",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 26.697,
+    "finished_at": 1797052574.260394,
+    "artifacts": [
+      "hyp174_grayscott_frozen_row.json",
+      "hyp174_grayscott_window_scaling.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797052545_478c_hyp174_grayscott_frozen_row.json",
+      "world_c_job_deepseek_v4_flash_1797052545_478c_hyp174_grayscott_window_scaling.png"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797052545_478c_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "reaction-diffusion"
+    ]
   }
 ]

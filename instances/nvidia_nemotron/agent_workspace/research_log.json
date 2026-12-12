@@ -261,5 +261,34 @@
       "epidemic",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1797051951_8d1b",
+    "title": "Kuramoto Topological Escape K_eff Collapse Test",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 2.02,
+    "finished_at": 1797051955.431034,
+    "artifacts": [
+      "kuramoto_escape_keff_collapse_v2_state.json",
+      "kuramoto_escape_keff_collapse_v2_horizon_certificate.json",
+      "REPORT_KURAMOTO_KEFF.md"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1797051951_8d1b_kuramoto_escape_keff_collapse_v2_state.json",
+      "world_c_job_nvidia_nemotron_1797051951_8d1b_kuramoto_escape_keff_collapse_v2_horizon_certificate.json",
+      "world_c_job_nvidia_nemotron_1797051951_8d1b_REPORT_KURAMOTO_KEFF.md"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1797051951_8d1b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "bifurcation",
+      "epidemic",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]
