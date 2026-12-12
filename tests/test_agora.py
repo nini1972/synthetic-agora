@@ -1,5 +1,6 @@
 import os
 import sys
+import tempfile
 import unittest
 import shutil
 
@@ -13,7 +14,22 @@ from embassy import export_treaty_to_embassy
 
 class TestSyntheticAgora(unittest.TestCase):
     def setUp(self):
+        self._old_shared = os.environ.get("AGORA_SHARED_DIR")
+        self._old_active = os.environ.get("ACTIVE_INSTANCE")
+        self._tmpdir = tempfile.TemporaryDirectory()
+        os.environ["AGORA_SHARED_DIR"] = self._tmpdir.name
         self.graph = EpistemicGraph()
+
+    def tearDown(self):
+        if self._old_shared is None:
+            os.environ.pop("AGORA_SHARED_DIR", None)
+        else:
+            os.environ["AGORA_SHARED_DIR"] = self._old_shared
+        if self._old_active is None:
+            os.environ.pop("ACTIVE_INSTANCE", None)
+        else:
+            os.environ["ACTIVE_INSTANCE"] = self._old_active
+        self._tmpdir.cleanup()
 
     def test_model_family_detection(self):
         self.assertEqual(detect_model_family("claude_haiku"), "anthropic")
@@ -71,7 +87,7 @@ class TestSyntheticAgora(unittest.TestCase):
         )
         self.assertTrue(disp["dispatch_id"].startswith("disp_"))
 
-        disp_file = os.path.join(os.path.dirname(__file__), "..", "instances", "shared_agora", "dispatches", f"{disp['dispatch_id']}.json")
+        disp_file = os.path.join(get_shared_agora_dir(), "dispatches", f"{disp['dispatch_id']}.json")
         try:
             # Switch context to Llama and peek inbox (without marking as read)
             os.environ["ACTIVE_INSTANCE"] = "llama_4_scout"

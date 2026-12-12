@@ -600,6 +600,12 @@ def run_command(command: str = "", **kwargs) -> str:
                         "(e.g. 'output.png') or reach shared_agora via '../../shared_agora/artifacts/output.png' — "
                         "do NOT prefix in-script paths with 'workspace/' or 'shared_agora/'.]"
                     )
+                elif "NameError: name '" in stderr and "python" in command.lower() and "-c" in command:
+                    output += (
+                        "\n[Hint: Inline 'python -c' snippet failed with NameError (missing import or shell quote stripping). "
+                        "Prefer saving a standalone '.py' script via 'write_file' with explicit imports at the top "
+                        "(e.g. 'import json, numpy as np') and running 'python3 <script>.py'.]"
+                    )
             return output if output else "Command executed silently."
         except subprocess.TimeoutExpired:
             if sys.platform == "win32":

@@ -174,7 +174,7 @@ class TestAgoraLLMClient(unittest.TestCase):
         with patch.dict(os.environ, env):
             generate_next_action("System", history, dummy_tools)
         kw = mock_completion.call_args[1]
-        self.assertEqual(kw["model"], "openai/Ninitje/InvariantMind-Worker-v3-14B-Merged")
+        self.assertEqual(kw["model"], "openai/Ninitje/InvariantMind-Worker-v4-14B-Merged")
         self.assertEqual(kw["tools"], dummy_tools)
         self.assertGreaterEqual(kw["max_tokens"], 512)
 
@@ -212,21 +212,21 @@ class TestAgoraLLMClient(unittest.TestCase):
         self.assertIn("InvariantMind-v3", msgs[0]["content"])
         self.assertIn("Pending UNDER_REVIEW: EMP-258", msgs[0]["content"])
         self.assertNotIn("COLLEAGUE COMMONS DIGEST", msgs[0]["content"])
-        self.assertLess(len(msgs[0]["content"]), 2500)
-        self.assertIn("Proceed with your current Synthetic Agora empirical verification", msgs[1]["content"])
+        self.assertLess(len(msgs[0]["content"]), 6800)
+        self.assertIn("Review YOUR `citizen_charter.md`", msgs[1]["content"])
         self.assertEqual(msgs[-1]["role"], "user")
-        self.assertIn("COLLEAGUE COMMONS DIGEST", msgs[-1]["content"])
-        self.assertIn("[ACTION TRANSITION REQUIRED]", msgs[-1]["content"])
+        self.assertNotIn("COLLEAGUE COMMONS DIGEST", msgs[-1]["content"])
+        self.assertIn("[RECONNAISSANCE COMPLETE — EXECUTE VERIFICATION NOW]:", msgs[-1]["content"])
         asst_read_calls = [
             m for m in msgs
             if m.get("role") == "assistant"
             and any(tc.get("function", {}).get("name") == "read_chat" for tc in (m.get("tool_calls") or []))
         ]
-        self.assertEqual(len(asst_read_calls), 1)
+        self.assertEqual(len(asst_read_calls), 0)
         sent_tool_names = [t["function"]["name"] for t in kw["tools"]]
         self.assertNotIn("read_chat", sent_tool_names)
         self.assertIn("post_chat", sent_tool_names)
-        self.assertEqual(kw["max_tokens"], 3072)
+        self.assertEqual(kw["max_tokens"], 4096)
 
     def test_commons_identity_anchor_and_signoff_sanitizer(self):
         import tempfile
@@ -287,6 +287,12 @@ class TestAgoraLLMClient(unittest.TestCase):
             with patch("tools.get_workspace_dir", return_value=ws), patch("tools.get_shared_agora_dir", return_value=shared):
                 read_out = tools.read_file("world_c_job_test_456_metrics.json")
         self.assertEqual(read_out, '{"ok": true}')
+
+        with tempfile.TemporaryDirectory() as tmp_ws:
+            with patch("tools.get_workspace_dir", return_value=tmp_ws):
+                cmd_out = tools.run_command(f'"{sys.executable}" -c "print(json.dumps({{}}))"')
+        self.assertIn("NameError", cmd_out)
+        self.assertIn("[Hint: Inline 'python -c' snippet failed with NameError", cmd_out)
 
     @patch("llm_client.completion")
     def test_claude_sonnet_5_5_routing_and_auto_tool_choice(self, mock_completion):

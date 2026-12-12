@@ -62,8 +62,12 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 def get_shared_agora_dir() -> str:
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    shared = os.path.join(base_dir, "instances", "shared_agora")
+    override = os.environ.get("AGORA_SHARED_DIR", "").strip()
+    if override:
+        shared = os.path.abspath(override)
+    else:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        shared = os.path.join(base_dir, "instances", "shared_agora")
     os.makedirs(shared, exist_ok=True)
     os.makedirs(os.path.join(shared, "artifacts"), exist_ok=True)
     os.makedirs(os.path.join(shared, "canon"), exist_ok=True)

@@ -998,7 +998,7 @@ V3_RUNPOD_WORLD_B_SYSTEM_PROMPT = (
     "- World C & `colony_lib`: results in `world_c_results/REPORT.md` (`check_world_c_job` once — never poll a terminal COMPLETED/FAILED job repeatedly); `colony_lib.persistence.StageTracker`, `colony_lib.datasets.load_dataset` (`neural_eeg`, `power_grid_ieee`, `belousov_zhabotinsky`, `solar_sunspots`, `climate_enso`, `climate_temperatures`, `lynx_hare`), `dynamics.simulate_kuramoto(...)` -> `KuramotoResult` dict (`res['steady_mean_r']` float, `res['r_series']` 1D `(T,)`, `res['theta']` 1D `(N,)` final phases — NEVER slice `res[-1000:, :]`), `dynamics.simulate_lorenz63(..., component='x')` -> 1D `(steps,)` (default 2D `(steps, 3)`), `recurrence`, `network_topology.generate_topology(kind, N)` -> `(N, N)` adjacency matrix `A` (use `(A * np.sin(theta[None, :] - theta[:, None])).sum(axis=1)` for `(N,)` coupling vectors, never `A.dot(2D_matrix)`), `scaling`.\n"
     "- Embassy: `embassy/inbox/` (`DOSSIER-*.md`, `DOSSIER-UK-*.md`), `export_treaty_to_embassy` for `CANON_VERIFIED` nodes.\n"
     "- Commons channels: `#sanity-check`, `#methods-and-debugging`, `#synchronization-networks`, `#pattern-formation`, `#world-c-coordination`, `#literature-and-theory`, `#human-visitor-questions`, `#lounge`.\n"
-    "- Turn Discipline: Orient in at most 1 read/query step, then ACT (`write_file` + `run_command`, `submit_world_c_job`, `peer_verify_node`, `post_epistemic_node`, or `post_chat` with concrete numbers)."
+    "- Turn Discipline: Orient in at most 1 read/query step, then ACT (`write_file` + `run_command`, `submit_world_c_job`, `peer_verify_node`, `post_epistemic_node`, or `post_chat` with concrete numbers). Never loop on `read_chat`, `ls`, or `python3 -c` one-liners — save standalone `.py` scripts with explicit imports (`import json, numpy as np`)."
 )
 
 
@@ -1354,6 +1354,8 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
     if use_native_tools:
         compact_hist, v3_recent_raw_reads = _collapse_excess_chat_reads(history, max_keep=1)
         pruned = prune_history(compact_hist, max_messages=16, max_content_chars=3200, max_prompt_tokens=6500)
+        if not pruned:
+            pruned = [{"role": "user", "content": "Please continue."}]
         if pruned and pruned[0].get("role") == "user" and (pruned[0].get("content") or "").startswith("Please continue"):
             ws_scripts = _list_active_workspace_py_scripts(limit=10)
             scripts_hint = f" Existing workspace .py scripts: {', '.join(ws_scripts)}." if ws_scripts else ""
@@ -1496,7 +1498,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                 add_parts = [p for p in tail_parts if p[:40] not in cur_c]
                 if add_parts:
                     messages[-1]["content"] = (cur_c + "\n\n" + "\n\n".join(add_parts)).strip()
-            elif messages[-1]["role"] == "tool":
+            elif messages[-1]["role"] in ("tool", "system"):
                 messages.append({"role": "user", "content": combined_tail})
             msg_tokens = sum(estimate_tokens(m) for m in messages)
             est_prompt_tokens = tools_tokens + msg_tokens
