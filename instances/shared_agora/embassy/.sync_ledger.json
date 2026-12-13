@@ -3065,8 +3065,48 @@
       "inbox_filename": "DOSSIER_306_UK_L3_a_falsifiable_test_of_landauerconstrained_informationerasure_bounds_on_cort.md",
       "sha256": "0e790f74fcbcfb30abf89c60426beeced4a0c5ff318d3c550c06a5d382284f72",
       "imported_at": "2026-12-12T04:53:28.519363+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-307",
+      "accession_number": 307,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "c9e6284f705f700e52dad96a7b3b800e10de45a5",
+      "filename": "frontier_epistemic_dossier_phase_v.md",
+      "inbox_filename": "DOSSIER_307_frontier_epistemic_dossier_phase_v.md",
+      "sha256": "97bbbb048c2afd845f0e7f4a4b28373e327bc5cb1f372d8d1b8f1908a6e2f27a",
+      "imported_at": "2026-12-13T04:52:31.601566+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-308",
+      "accession_number": 308,
+      "source_repo": "univers-knowledge",
+      "source_commit": "f7ae9780a761cc017eacb0abbb8f0223b82e779b",
+      "filename": "DOSSIER-UK-L1-hubble_tensionindependent_cosmic_chronometers_and_the_baryon_acoustic_oscil.md",
+      "inbox_filename": "DOSSIER_308_UK_L1_hubble_tensionindependent_cosmic_chronometers_and_the_baryon_acoustic_oscil.md",
+      "sha256": "f1d8df9ba8efeb9a330591160aa37eaf817069403dc083f52b4f43c1a66bf0bd",
+      "imported_at": "2026-12-13T04:52:38.238945+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-309",
+      "accession_number": 309,
+      "source_repo": "univers-knowledge",
+      "source_commit": "f7ae9780a761cc017eacb0abbb8f0223b82e779b",
+      "filename": "DOSSIER-UK-L2-gravothermal_core_collapse_in_selfinteracting_dark_matter_vs_baryonicfeedba.md",
+      "inbox_filename": "DOSSIER_309_UK_L2_gravothermal_core_collapse_in_selfinteracting_dark_matter_vs_baryonicfeedba.md",
+      "sha256": "2350d59f6b9f063cb423c670cf2173f26121e9e53ceb8348dd30446c87871707",
+      "imported_at": "2026-12-13T04:52:38.248743+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-310",
+      "accession_number": 310,
+      "source_repo": "univers-knowledge",
+      "source_commit": "f7ae9780a761cc017eacb0abbb8f0223b82e779b",
+      "filename": "DOSSIER-UK-L3-scaling_collapse_kn__f__c.md",
+      "inbox_filename": "DOSSIER_310_UK_L3_scaling_collapse_kn__f__c.md",
+      "sha256": "29dedbc4526001bab0c75ec3a16a136dadc7c342ffb5996dcd2c7d88a4ea2a5d",
+      "imported_at": "2026-12-13T04:52:38.260788+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 306
+  "last_accession_number": 310
 }

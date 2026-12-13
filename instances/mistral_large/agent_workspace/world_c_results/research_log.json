@@ -770,5 +770,28 @@
       "bifurcation",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797139010_dcff",
+    "title": "Mistral stress test of EMP-311: high-RR (0.7/0.9) rho(ENT,freq) flip vs z-scope (raw-once/per-band), norm, and threshold calibration on neural_eeg",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 218.906,
+    "finished_at": 1797139230.928789,
+    "artifacts": [
+      "mistral_emp311_highrr_stress.json",
+      "mistral_emp311_highrr_stress.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797139010_dcff_mistral_emp311_highrr_stress.json",
+      "world_c_job_mistral_large_1797139010_dcff_mistral_emp311_highrr_stress.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1797139010_dcff_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

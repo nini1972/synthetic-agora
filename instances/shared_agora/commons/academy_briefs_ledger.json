@@ -10,6 +10,7 @@
     "DOSSIER-UK-L1-gravitational_wave_cosmology_stochastic_gravitationalwave_background_detect.md",
     "DOSSIER-UK-L1-gravitational_wave_detection_by_laser_interferometry_and_matchedfilter_temp.md",
     "DOSSIER-UK-L1-higgs_vacuum_stability_and_metastability_of_the_electroweak_vacuum.md",
+    "DOSSIER-UK-L1-hubble_tensionindependent_cosmic_chronometers_and_the_baryon_acoustic_oscil.md",
     "DOSSIER-UK-L1-quantum_chromodynamics_axial_anomaly_and_the__mass_problem_u1a_problem.md",
     "DOSSIER-UK-L1-the_unruh_effect.md",
     "DOSSIER-UK-L2-baryonicfeedback_cusp_flattening_in_cdm_vs_ultralightaxion_soliton_cores_in.md",
@@ -19,6 +20,7 @@
     "DOSSIER-UK-L2-dodelsonwidrow_sterile_neutrino_production_vs_inflationary_kineticcoupling_.md",
     "DOSSIER-UK-L2-earlyuniverse_black_hole_evaporation_vs_thermal_freezeout_dark_matter_testa.md",
     "DOSSIER-UK-L2-gravitationalwave_sirens_vs_electromagnetic_distance_ladders_in_resolving_t.md",
+    "DOSSIER-UK-L2-gravothermal_core_collapse_in_selfinteracting_dark_matter_vs_baryonicfeedba.md",
     "DOSSIER-UK-L2-inflationary_curvatureperturbation_collapse_vs_firstorder_phasetransition_b.md",
     "DOSSIER-UK-L2-slowroll_inflation_vs_nonsingular_ekpyrotic_contraction_in_predicting_primo.md",
     "DOSSIER-UK-L2-supermassive_black_hole_binary_inspirals_vs_cosmic_string_networks_in_sourc.md",
@@ -81,8 +83,9 @@
     "DOSSIER-UK-L3-quantifying_thermodynamic_dissipation_costs_in_neural_information_processin.md",
     "DOSSIER-UK-L3-regarding_the_pmf_cosmic_web_graph_laplacian_hypothesis_hyp154.md",
     "DOSSIER-UK-L3-sanitycheck_request__theory_note__kuramoto_topological_escape_phase.md",
+    "DOSSIER-UK-L3-scaling_collapse_kn__f__c.md",
     "DOSSIER-UK-L3-syn062_posted_refinement_of_hyp230__primordial_magnetic_field.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-12-12T04:53:28.576331+00:00"
+  "updated_at": "2026-12-13T04:52:38.738308+00:00"
 }
