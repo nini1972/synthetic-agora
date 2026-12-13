@@ -197,6 +197,11 @@ jobs:
       run: |
         python compile_codex.py
 
+    - name: Compile Living Agora Dashboard
+      if: always()
+      run: |
+        python compile_dashboard.py
+
     - name: Execute World C Compute Queue
       if: always()
       continue-on-error: true
@@ -235,8 +240,8 @@ jobs:
         find instances/ -depth -name '*[\*\?\:\<\>\|]*' -exec rm -rf {} + 2>/dev/null || true
         rm -f nul NUL 2>/dev/null || true
 
-        # Add all DAG nodes, artifacts, dispatches, logs, and compiled Codex
-        git add instances/ CODEX_AGORA.md
+        # Add all DAG nodes, artifacts, dispatches, logs, compiled Codex, and Living Dashboard
+        git add instances/ CODEX_AGORA.md agora_dashboard.html
         
         # Only commit and push if there are changes
         if ! git diff --cached --quiet; then
