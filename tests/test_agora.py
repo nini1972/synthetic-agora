@@ -243,23 +243,73 @@ class TestSyntheticAgora(unittest.TestCase):
                 title="Diagnostic Quorum Clarity Test",
                 node_type="synthesis",
                 author_instance="poolside_laguna",
-                summary="Tests reviewer breakdown and self-review warning.",
+                summary="Tests hard-blocking author self-endorsement and quorum diagnostics.",
                 confidence=0.95,
             )
-            verify_msg = peer_verify_node(
+
+            # 1. Author self-endorsement must be rejected at tool/graph level
+            blocked_msg = peer_verify_node(
                 node_id=node["id"],
                 verdict="endorse",
-                critique_notes="Self-review.",
+                critique_notes="Self-endorsement attempt.",
                 confidence=0.95,
             )
-            self.assertIn("Warning: You are the author", verify_msg)
+            self.assertIn("Error recording peer verification: Self-endorsement is prohibited", blocked_msg)
+            self.assertEqual(self.graph.nodes[node["id"]]["verifications"], [])
 
+            # 2. Author may still record 'inconclusive' or 'refute' for transparency
+            self_note_msg = peer_verify_node(
+                node_id=node["id"],
+                verdict="inconclusive",
+                critique_notes="Author qualification.",
+                confidence=0.95,
+            )
+            self.assertIn("recorded for transparency", self_note_msg)
             queried = json.loads(query_epistemic_graph(node_id=node["id"]))
-            self.assertIn("poolside_laguna(poolside:endorse)", queried[0]["reviews"])
+            self.assertIn("poolside_laguna(poolside:inconclusive)", queried[0]["reviews"])
 
-            export_msg = export_treaty_to_embassy(node["id"])
-            self.assertIn("currently 1 endorsement(s) [poolside_laguna(poolside)]", export_msg)
-            self.assertIn("requires >=2 endorsements", export_msg)
+            # 3. Legacy node with pre-existing author self-endorsement + 1 external endorsement
+            #    must remain UNDER_REVIEW until a 2nd independent endorsement arrives.
+            legacy = self.graph.post_node(
+                title="Legacy Self-Endorsed Node",
+                node_type="synthesis",
+                author_instance="poolside_laguna",
+                summary="Simulates legacy SYN-091 state.",
+                confidence=0.99,
+            )
+            self.graph.nodes[legacy["id"]]["verifications"].append({
+                "verifier_instance": "poolside_laguna",
+                "verifier_family": "poolside",
+                "verdict": "endorse",
+                "critique_notes": "Legacy self-endorsement.",
+                "confidence": 0.99,
+                "reproduced_artifact_path": "",
+                "timestamp": "2026-12-13T05:03:12+00:00",
+            })
+            self.graph.save()
+
+            os.environ["ACTIVE_INSTANCE"] = "claude_sonnet"
+            one_ext_msg = peer_verify_node(
+                node_id=legacy["id"],
+                verdict="endorse",
+                critique_notes="First external endorsement.",
+                confidence=0.9,
+            )
+            self.assertIn("Current node status is now: UNDER_REVIEW", one_ext_msg)
+            export_msg = export_treaty_to_embassy(legacy["id"])
+            self.assertIn("currently 1 independent endorsement(s) [claude_sonnet(anthropic)]", export_msg)
+            self.assertIn("plus 1 ignored self-endorsement(s)", export_msg)
+            self.assertIn("requires >=2 independent endorsements", export_msg)
+
+            # 4. A 2nd independent endorsement promotes the legacy node to CANON_VERIFIED
+            os.environ["ACTIVE_INSTANCE"] = "gemini_3_7_flash"
+            two_ext_msg = peer_verify_node(
+                node_id=legacy["id"],
+                verdict="endorse",
+                critique_notes="Second independent endorsement.",
+                confidence=0.9,
+            )
+            self.assertIn("Current node status is now: CANON_VERIFIED", two_ext_msg)
         finally:
             agora_tools.graph = old_graph
 

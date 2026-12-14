@@ -150,10 +150,14 @@ class EpistemicGraph:
         temp_path = self.file_path + ".tmp"
         with open(temp_path, "w", encoding="utf-8") as f:
             json.dump({"meta": self.meta, "nodes": self.nodes}, f, indent=2, ensure_ascii=False)
-        if os.path.exists(self.file_path):
-            os.replace(temp_path, self.file_path)
-        else:
-            os.rename(temp_path, self.file_path)
+        for attempt in range(8):
+            try:
+                os.replace(temp_path, self.file_path)
+                break
+            except PermissionError:
+                if attempt == 7:
+                    raise
+                time.sleep(0.02 * (attempt + 1))
 
     def generate_node_id(self, node_type: str) -> str:
         prefix = {
@@ -258,6 +262,12 @@ class EpistemicGraph:
                 raise ValueError(f"Node '{node_id}' does not exist in the Epistemic DAG.")
             
             node = self.nodes[node_id]
+            if verdict == "endorse" and verifier_instance == node.get("author_instance"):
+                raise ValueError(
+                    f"Self-endorsement is prohibited: '{verifier_instance}' is the author of '{node_id}'. "
+                    "Anti-echo quorum requires independent endorsements from other agents/model families "
+                    "(authors may still submit 'refute' or 'inconclusive' to retract or qualify their own node)."
+                )
             verifier_family = detect_model_family(verifier_instance)
 
             verification_entry = {
@@ -283,8 +293,12 @@ class EpistemicGraph:
     def _evaluate_quorum(self, node_id: str):
         node = self.nodes[node_id]
         verifications = node.get("verifications", [])
-        
-        endorsements = [v for v in verifications if v.get("verdict") == "endorse"]
+        author_instance = node.get("author_instance")
+
+        endorsements = [
+            v for v in verifications
+            if v.get("verdict") == "endorse" and v.get("verifier_instance") != author_instance
+        ]
         refutations = [v for v in verifications if v.get("verdict") == "refute"]
         
         endorsing_families = set(v.get("verifier_family") for v in endorsements)

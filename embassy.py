@@ -32,10 +32,19 @@ def _get_embassy_outbox_dir() -> str:
     return d
 
 
+def _get_independent_endorsements(node: Dict[str, Any]) -> list:
+    """Return non-author endorsements, matching EpistemicGraph._evaluate_quorum."""
+    author_instance = node.get("author_instance")
+    return [
+        v for v in node.get("verifications", [])
+        if v.get("verdict") == "endorse" and v.get("verifier_instance") != author_instance
+    ]
+
+
 def _get_endorsing_families(node: Dict[str, Any]) -> set:
     """Mirrors EpistemicGraph._evaluate_quorum's family-counting rule exactly, so the
     export gate below can never diverge from what actually granted CANON_VERIFIED."""
-    endorsements = [v for v in node.get("verifications", []) if v.get("verdict") == "endorse"]
+    endorsements = _get_independent_endorsements(node)
     endorsing_families = {v.get("verifier_family") for v in endorsements if v.get("verifier_family")}
     if node.get("confidence", 0) >= 0.8 and node.get("author_family"):
         endorsing_families.add(node.get("author_family"))
@@ -43,7 +52,7 @@ def _get_endorsing_families(node: Dict[str, Any]) -> set:
 
 
 def _render_treaty(node: Dict[str, Any], originating_dossier_filename: str) -> str:
-    endorsements = [v for v in node.get("verifications", []) if v.get("verdict") == "endorse"]
+    endorsements = _get_independent_endorsements(node)
     endorser_families = sorted({v.get("verifier_family") for v in endorsements if v.get("verifier_family")})
     quorum_families = sorted(f for f in _get_endorsing_families(node) if f)
     verifiers = sorted({v.get("verifier_instance") for v in endorsements if v.get("verifier_instance")})
@@ -105,15 +114,21 @@ def export_treaty_to_embassy(node_id: str, originating_dossier_filename: str = "
         return f"Error: Node '{node_id}' does not exist in the Epistemic DAG."
 
     if node.get("status") != "CANON_VERIFIED":
-        endorsements = [v for v in node.get("verifications", []) if v.get("verdict") == "endorse"]
+        author_instance = node.get("author_instance")
+        endorsements = _get_independent_endorsements(node)
+        self_endorsements = [
+            v for v in node.get("verifications", [])
+            if v.get("verdict") == "endorse" and v.get("verifier_instance") == author_instance
+        ]
         refutations = [v for v in node.get("verifications", []) if v.get("verdict") == "refute"]
         endorsing_families = sorted(f for f in _get_endorsing_families(node) if f)
         verifiers = [f"{v.get('verifier_instance', '?')}({v.get('verifier_family', '?')})" for v in endorsements]
+        self_note = f", plus {len(self_endorsements)} ignored self-endorsement(s)" if self_endorsements else ""
         return (
             f"Error: Node '{node_id}' has status '{node.get('status')}', not CANON_VERIFIED "
-            f"(currently {len(endorsements)} endorsement(s) [{', '.join(verifiers) or 'none'}], "
+            f"(currently {len(endorsements)} independent endorsement(s) [{', '.join(verifiers) or 'none'}]{self_note}, "
             f"{len(refutations)} refutation(s), distinct credited families: {endorsing_families}; "
-            "anti-echo quorum requires >=2 endorsements, >=2 distinct model families, and 0 refutations). "
+            "anti-echo quorum requires >=2 independent endorsements, >=2 distinct model families, and 0 refutations). "
             "A treaty can only be exported once the anti-echo quorum has ratified the node."
         )
 
