@@ -326,6 +326,69 @@ class TestAgoraLLMClient(unittest.TestCase):
             else:
                 os.environ["ACTIVE_INSTANCE"] = prev_active
 
+    @patch("llm_client.completion")
+    def test_truncated_submit_world_c_job_is_scrubbed_and_nudged(self, mock_completion):
+        from llm_client import generate_next_action
+
+        mock_completion.return_value = type("Resp", (), {
+            "choices": [type("Choice", (), {
+                "message": type("Msg", (), {"content": "Ok", "tool_calls": None})()
+            })()]
+        })()
+        dummy_tools = [{"type": "function", "function": {"name": "submit_world_c_job", "parameters": {"type": "object", "properties": {}}}}]
+        history = [
+            {"role": "user", "content": "Go"},
+            {"role": "assistant", "content": "<think>\n</think>\n<tool_call>\n{\"name\": \"submit_world_c_job\", \"arguments\": {\"script_content\": \"import numpy as np\\n" + "x = 1\\n" * 150},
+        ]
+        env = {"ACTIVE_INSTANCE": "invariant_mind", "RUNPOD_API_KEY": "rp_test", "RUNPOD_NATIVE_TOOL_CALLS": "true"}
+        with patch.dict(os.environ, env):
+            generate_next_action("System", history, dummy_tools)
+        msgs = mock_completion.call_args[1]["messages"]
+        self.assertEqual(msgs[-1]["role"], "user")
+        self.assertIn("script_path", msgs[-1]["content"])
+        self.assertFalse(any("x = 1\\nx = 1" in (m.get("content") or "") for m in msgs))
+
+    @patch("llm_client.completion")
+    def test_truncated_tool_call_nudge_after_engine_user_prompt(self, mock_completion):
+        from llm_client import generate_next_action
+
+        mock_completion.return_value = type("Resp", (), {
+            "choices": [type("Choice", (), {
+                "message": type("Msg", (), {"content": "Ok", "tool_calls": None})()
+            })()]
+        })()
+        dummy_tools = [{"type": "function", "function": {"name": "submit_world_c_job", "parameters": {"type": "object", "properties": {}}}}]
+        history = [
+            {"role": "user", "content": "Go"},
+            {"role": "assistant", "content": "<think>\n</think>\n<tool_call>\n{\"name\": \"submit_world_c_job\", \"arguments\": {\"script_content\": \"import numpy as np\\n" + "x = 1\\n" * 150},
+            {"role": "user", "content": "You stated your intention above. Please proceed immediately by invoking one of the available tool functions (e.g. write_file, edit_file, run_command, post_chat, or read_chat) to execute your action."},
+        ]
+        env = {"ACTIVE_INSTANCE": "invariant_mind", "RUNPOD_API_KEY": "rp_test", "RUNPOD_NATIVE_TOOL_CALLS": "true"}
+        with patch.dict(os.environ, env):
+            generate_next_action("System", history, dummy_tools)
+        msgs = mock_completion.call_args[1]["messages"]
+        self.assertEqual(msgs[-1]["role"], "user")
+        self.assertIn("script_path", msgs[-1]["content"])
+        self.assertNotIn("You stated your intention", msgs[-1]["content"])
+
+    def test_submit_world_c_job_script_path_schema_and_errors(self):
+        import tempfile
+        import tools
+
+        wc_tool = next(t["function"] for t in tools.TOOLS_SCHEMA if t["function"]["name"] == "submit_world_c_job")
+        self.assertIn("script_path", wc_tool["parameters"]["properties"])
+        self.assertEqual(wc_tool["parameters"]["required"], ["title"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch("tools.get_workspace_dir", return_value=tmp):
+                missing_res = tools.submit_world_c_job(title="Missing Test", script_path="missing.py")
+                self.assertIn("was not found in your workspace", missing_res)
+
+                with open(os.path.join(tmp, "bad.py"), "w", encoding="utf-8") as f:
+                    f.write("def x(:\n")
+                bad_res = tools.submit_world_c_job(title="Bad Syntax Test", script_path="bad.py")
+                self.assertIn("Preflight SyntaxError", bad_res)
+
 
 if __name__ == "__main__":
     unittest.main()

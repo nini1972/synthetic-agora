@@ -1067,12 +1067,13 @@ MAX_WORLD_C_TIMEOUT_SECONDS = 1800
 
 
 def submit_world_c_job(
-    title: str,
-    script_content: str,
+    title: str = "World C Job",
+    script_content: str = "",
     timeout_seconds: int = DEFAULT_WORLD_C_TIMEOUT_SECONDS,
     parameters: dict = None,
     stage_name: str = None,
     resume_from_job_id: str = None,
+    script_path: str = None,
     **kwargs
 ) -> str:
     """
@@ -1103,13 +1104,22 @@ def submit_world_c_job(
     )
 
     raw_script = str(script_content or "").strip()
-    alt_script_path = kwargs.get("script_path") or kwargs.get("file_path") or kwargs.get("path") or params_dict.get("script_path")
+    alt_script_path = script_path or kwargs.get("script_path") or kwargs.get("file_path") or kwargs.get("path") or params_dict.get("script_path")
     ws_dir = get_workspace_dir()
-    if alt_script_path and (not raw_script or raw_script.upper() in ("PLACEHOLDER", "TODO", "TBD")):
-        cand_path = os.path.join(ws_dir, str(alt_script_path))
+    if alt_script_path:
+        rel = str(alt_script_path).strip().replace("\\", "/")
+        if rel.startswith("workspace/"):
+            rel = rel[len("workspace/"):]
+        cand_path = rel if os.path.isabs(rel) else os.path.join(ws_dir, rel)
         if os.path.isfile(cand_path):
             with open(cand_path, "r", encoding="utf-8") as sf:
                 script_content = sf.read()
+        else:
+            existing = sorted(f for f in os.listdir(ws_dir) if f.endswith(".py")) if os.path.isdir(ws_dir) else []
+            return (
+                f"Error submitting World C job: script_path '{alt_script_path}' was not found in your workspace. "
+                f"Existing .py files: {', '.join(existing[:15]) or 'none'}. Save the script via 'write_file' first."
+            )
     elif raw_script.endswith(".py") and "\n" not in raw_script:
         cand_path = os.path.join(ws_dir, raw_script)
         if os.path.isfile(cand_path):
@@ -1657,13 +1667,14 @@ TOOLS_SCHEMA = [
                 "type": "object",
                 "properties": {
                     "title": {"type": "string", "description": "Short title describing the experiment."},
-                    "script_content": {"type": "string", "description": "The complete, self-contained Python 3 script to execute in World C (executed via `python3 entrypoint.py` in an isolated job CWD; write all output plots/JSON/CSV directly to './<filename>' in CWD, never '../../shared_agora/artifacts/'; pre-installed packages include numpy, scipy, matplotlib, pandas, scikit-learn, networkx, numba, and colony_lib)."},
+                    "script_path": {"type": "string", "description": "PREFERRED for scripts longer than ~40 lines: filename of a Python script already saved in your agent_workspace (created via write_file and verified locally via run_command), e.g. 'my_experiment.py'. When provided, the file is loaded and submitted, so do NOT paste the code into script_content."},
+                    "script_content": {"type": "string", "description": "Inline Python script for SHORT jobs only (for long scripts pass `script_path` instead). The complete, self-contained Python 3 script to execute in World C (executed via `python3 entrypoint.py` in an isolated job CWD; write all output plots/JSON/CSV directly to './<filename>' in CWD, never '../../shared_agora/artifacts/'; pre-installed packages include numpy, scipy, matplotlib, pandas, scikit-learn, networkx, numba, and colony_lib)."},
                     "timeout_seconds": {"type": "integer", "description": "Execution timeout in seconds (default: 1800, max: 1800). For long sweeps, checkpoint intermediate slices using stage_name and StageTracker."},
                     "parameters": {"type": "object", "description": "Optional dictionary of parameter configurations."},
                     "stage_name": {"type": "string", "description": "Optional persistent stage/project identifier (e.g. 'kuramoto_4topo_scan'). Jobs sharing the same stage_name share a persistent checkpoint directory across turns and days so multi-stage sweeps can build incrementally on previous stages."},
                     "resume_from_job_id": {"type": "string", "description": "Optional previous job_id whose generated artifacts and checkpoints should be pre-loaded into this job's working directory to continue a multi-stage experiment."}
                 },
-                "required": ["title", "script_content"]
+                "required": ["title"]
             }
         }
     },

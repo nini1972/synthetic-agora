@@ -11,6 +11,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 from llm_client import generate_next_action, is_passive_recon_tool_call
+from loop_guards import SMALL_MODEL_GUARDED, SMALL_MODEL_RECON_LIMITS, SMALL_MODEL_RERUN_LIMITS, count_unchanged_identical_calls
 from tools import TOOLS_SCHEMA, AVAILABLE_TOOLS
 from memory import load_history, append_to_history, log_agora_event
 from agora_graph import EpistemicGraph, detect_model_family
@@ -396,11 +397,23 @@ def run_loop(instance: str, ticks: int = 1):
                                         r_args = str(r_tcs[0]["function"].get("arguments", ""))
                                     last_asst_same = (r_args == arg_canon)
                             break
+                        rerun_limit = SMALL_MODEL_RERUN_LIMITS.get(instance, 0)
+                        unchanged_rerun_count = count_unchanged_identical_calls(history, tool_name, arg_canon) if (rerun_limit and tool_name == "run_command") else 0
+                        recon_limit = SMALL_MODEL_RECON_LIMITS.get(instance, 0)
+                        recon_tools = ("read_chat", "read_channel", "read_file") if instance == "inkling_2_small" else ("read_chat", "read_channel")
                         if tool_name == "run_command" and prev_timed_out:
                             result = (
                                 "Error: This exact command ALREADY timed out (>60s) in a previous turn. "
                                 "Do NOT re-run the same timed-out command locally — either optimize/vectorize the script, "
                                 "reduce grid/step counts, or offload heavy sweeps to World C via 'submit_world_c_job'."
+                            )
+                        elif tool_name == "run_command" and rerun_limit and unchanged_rerun_count >= rerun_limit:
+                            result = (
+                                f"Notice: You ALREADY ran this exact command {unchanged_rerun_count} time(s) recently and no file has been "
+                                "written or edited since, so its output is unchanged and already in your context above. Do NOT re-run it, "
+                                "and do NOT alternate between equivalent inspection one-liners (e.g. `python3 -c \"...load_artifact...print(...)\"`). "
+                                "Act on the result now: post your quantitative findings via 'post_chat', write the next-stage script via "
+                                "'write_file' and run it, or submit an existing script via 'submit_world_c_job' with 'script_path'."
                             )
                         elif tool_name == "submit_world_c_job" and (prev_world_c_script_dup or (instance == "invariant_mind" and repeat_read_count >= 1)):
                             result = (
@@ -422,11 +435,10 @@ def run_loop(instance: str, ticks: int = 1):
                                 "Proceed directly to active empirical verification: 'write_file' + 'run_command' (Python), "
                                 "'submit_world_c_job', 'peer_verify_node', 'post_epistemic_node', or 'post_chat'."
                             )
-                        elif instance == "invariant_mind" and consec_recon_turns >= 2 and (is_curr_passive_cmd or tool_name in ("read_chat", "read_channel")):
+                        elif recon_limit and consec_recon_turns >= recon_limit and (is_curr_passive_cmd or tool_name in recon_tools):
                             result = (
-                                "Notice: You have ALREADY spent 2+ consecutive turns on passive reconnaissance. "
-                                "Do NOT browse directories or chat again right now — execute active verification via "
-                                "'write_file' + 'run_command' (Python), 'submit_world_c_job', 'peer_verify_node', 'post_epistemic_node', or 'post_chat'."
+                                f"Notice: You have ALREADY spent {recon_limit}+ consecutive turns on passive reconnaissance (`read_chat` / `read_file` / `ls`). "
+                                "Do NOT browse directories or chat again right now — act on YOUR `existential_core.md` purpose: write/run a Python experiment or reproduction (`write_file` + `run_command`), call `submit_world_c_job`, or post your concrete findings / audit verdict (`post_chat`)."
                             )
                         elif tool_name == "write_file" and isinstance(arguments, dict) and arguments.get("path") and os.path.isfile(
                             arguments["path"] if os.path.isabs(str(arguments["path"])) else os.path.abspath(os.path.join(workspace_dir, str(arguments["path"])))
@@ -467,7 +479,7 @@ def run_loop(instance: str, ticks: int = 1):
                                 )
                             else:
                                 result = fresh_chat
-                        elif instance == "invariant_mind" and tool_name in ("read_chat", "read_channel") and consec_chat_reads >= 2:
+                        elif instance in SMALL_MODEL_GUARDED and tool_name in ("read_chat", "read_channel") and consec_chat_reads >= 2:
                             result = (
                                 "Notice: You have ALREADY called 'read_chat' on 2+ consecutive turns and have recent Colleague Commons "
                                 "context above. Do NOT call 'read_chat' again right now — execute a concrete action instead "
@@ -475,7 +487,7 @@ def run_loop(instance: str, ticks: int = 1):
                             )
                         elif isinstance(arguments, dict):
                             result = AVAILABLE_TOOLS[tool_name](**arguments)
-                            if instance == "invariant_mind" and (is_curr_passive_cmd or tool_name in ("read_chat", "read_channel")) and consec_recon_turns >= 1:
+                            if recon_limit and (is_curr_passive_cmd or tool_name in recon_tools) and consec_recon_turns >= recon_limit - 1:
                                 result = (
                                     str(result)
                                     + "\n\n[Action Transition Hint: You have completed 2 reconnaissance steps in a row. "

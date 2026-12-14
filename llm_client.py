@@ -230,6 +230,36 @@ def _list_active_workspace_py_scripts(base_dir: str = None, limit: int = 12) -> 
     found.sort(reverse=True)
     return [rel for _, rel in found[:limit]]
 
+
+def _detect_truncated_tool_call(text: str):
+    """Name of a `<tool_call>` block that was opened but never closed (output-limit truncation), else None."""
+    if not text or "<tool_call>" not in text:
+        return None
+    tail = text.rsplit("<tool_call>", 1)[1]
+    if "</tool_call>" in tail:
+        return None
+    m = re.search(r'"name"\s*:\s*"([A-Za-z0-9_]+)"', tail)
+    return m.group(1) if m else "unknown"
+
+
+def _truncation_nudge(truncated_tool):
+    if truncated_tool == "submit_world_c_job":
+        ws_scripts = _list_active_workspace_py_scripts(limit=5)
+        scripts_hint = f" Recent workspace scripts: {', '.join(ws_scripts)}." if ws_scripts else ""
+        return (
+            "Your previous `submit_world_c_job` call was cut off by the output-token limit because you pasted the whole "
+            "script into `script_content`. Do NOT inline code. Your script is already saved in your workspace: call "
+            "`submit_world_c_job` with a short `title` and `script_path` set to the saved .py filename (plus optional "
+            "`stage_name` / `resume_from_job_id`)." + scripts_hint
+        )
+    if truncated_tool and truncated_tool != "edit_file":
+        return (
+            f"Your previous `{truncated_tool}` call was cut off by the output-token limit. Re-issue a shorter call: save long "
+            "code once via `write_file` (no repeated blocks), then run it via `run_command` or submit it via "
+            "`submit_world_c_job` with `script_path`."
+        )
+    return None
+
 def format_messages_for_runpod(system_prompt: str, history: list, tools: list) -> list:
     """Serializes conversation history for the sovereign RunPod vLLM endpoint using explicit
     markdown ```json tool call blocks in assistant content and user-role tool outputs, avoiding
@@ -1415,11 +1445,24 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
 
     messages = merge_consecutive_messages(messages)
 
+    raw_last_asst_txt = ""
+    for _h in reversed(history or []):
+        _role = _h.get("role")
+        if _role == "assistant":
+            if not _h.get("tool_calls"):
+                raw_last_asst_txt = _h.get("content") or ""
+            break
+        if _role == "tool":
+            break
+    trunc_nudge = _truncation_nudge(_detect_truncated_tool_call(raw_last_asst_txt))
+
     force_tool = False
     if messages and messages[-1]["role"] == "assistant":
         force_tool = True
         last_asst_txt = messages[-1].get("content") or ""
-        if "<tool_call>" in last_asst_txt and "edit_file" in last_asst_txt:
+        if trunc_nudge:
+            nudge_txt = trunc_nudge
+        elif "<tool_call>" in last_asst_txt and "edit_file" in last_asst_txt:
             nudge_txt = (
                 "Your previous `edit_file` call was truncated and `edit_file` is not available to you. "
                 "Call `write_file(path, content)` with the complete corrected script in a single copy."
@@ -1430,6 +1473,14 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
             "role": "user",
             "content": nudge_txt
         })
+    elif trunc_nudge and messages and messages[-1]["role"] == "user":
+        force_tool = True
+        cur_c = messages[-1].get("content") or ""
+        if "You stated your intention" in cur_c:
+            prefix = cur_c[:cur_c.find("You stated your intention")].strip()
+            messages[-1]["content"] = (prefix + "\n\n" + trunc_nudge).strip() if prefix else trunc_nudge
+        elif trunc_nudge[:40] not in cur_c:
+            messages[-1]["content"] = (cur_c + "\n\n" + trunc_nudge).strip()
     elif (
         messages
         and messages[-1]["role"] == "user"
