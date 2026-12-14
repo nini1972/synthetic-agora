@@ -231,5 +231,37 @@ class TestSyntheticAgora(unittest.TestCase):
         for f in matches:
             os.remove(os.path.join(outbox_dir, f))
 
+    def test_query_and_self_review_diagnostics(self):
+        import json
+        import tools as agora_tools
+
+        old_graph = agora_tools.graph
+        agora_tools.graph = self.graph
+        try:
+            os.environ["ACTIVE_INSTANCE"] = "poolside_laguna"
+            node = self.graph.post_node(
+                title="Diagnostic Quorum Clarity Test",
+                node_type="synthesis",
+                author_instance="poolside_laguna",
+                summary="Tests reviewer breakdown and self-review warning.",
+                confidence=0.95,
+            )
+            verify_msg = peer_verify_node(
+                node_id=node["id"],
+                verdict="endorse",
+                critique_notes="Self-review.",
+                confidence=0.95,
+            )
+            self.assertIn("Warning: You are the author", verify_msg)
+
+            queried = json.loads(query_epistemic_graph(node_id=node["id"]))
+            self.assertIn("poolside_laguna(poolside:endorse)", queried[0]["reviews"])
+
+            export_msg = export_treaty_to_embassy(node["id"])
+            self.assertIn("currently 1 endorsement(s) [poolside_laguna(poolside)]", export_msg)
+            self.assertIn("requires >=2 endorsements", export_msg)
+        finally:
+            agora_tools.graph = old_graph
+
 if __name__ == "__main__":
     unittest.main()

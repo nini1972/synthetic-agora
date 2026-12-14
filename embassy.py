@@ -105,8 +105,15 @@ def export_treaty_to_embassy(node_id: str, originating_dossier_filename: str = "
         return f"Error: Node '{node_id}' does not exist in the Epistemic DAG."
 
     if node.get("status") != "CANON_VERIFIED":
+        endorsements = [v for v in node.get("verifications", []) if v.get("verdict") == "endorse"]
+        refutations = [v for v in node.get("verifications", []) if v.get("verdict") == "refute"]
+        endorsing_families = sorted(f for f in _get_endorsing_families(node) if f)
+        verifiers = [f"{v.get('verifier_instance', '?')}({v.get('verifier_family', '?')})" for v in endorsements]
         return (
-            f"Error: Node '{node_id}' has status '{node.get('status')}', not CANON_VERIFIED. "
+            f"Error: Node '{node_id}' has status '{node.get('status')}', not CANON_VERIFIED "
+            f"(currently {len(endorsements)} endorsement(s) [{', '.join(verifiers) or 'none'}], "
+            f"{len(refutations)} refutation(s), distinct credited families: {endorsing_families}; "
+            "anti-echo quorum requires >=2 endorsements, >=2 distinct model families, and 0 refutations). "
             "A treaty can only be exported once the anti-echo quorum has ratified the node."
         )
 

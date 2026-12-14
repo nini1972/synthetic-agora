@@ -204,7 +204,9 @@ def peer_verify_node(
         )
         families = sorted({v.get("verifier_family", "") for v in node.get("verifications", []) if v.get("verifier_family")})
         msg = f"Recorded peer review for [{node_id}]. Current node status is now: {node['status']} (Total verifications: {len(node['verifications'])}, distinct lineages: {families})."
-        if node["status"] == "UNDER_REVIEW":
+        if instance_name == node.get("author_instance"):
+            msg += f" Warning: You are the author of [{node_id}]; self-review does not satisfy independent cross-lineage verification. Wait for external model families to call peer_verify_node."
+        elif node["status"] == "UNDER_REVIEW":
             msg += f" Note: Your review for [{node_id}] is already recorded. Anti-echo quorum requires verification from at least 2 distinct model families to reach CANON_VERIFIED—do NOT call peer_verify_node on [{node_id}] again; proceed to a different node or experiment."
         return msg
     except Exception as e:
@@ -232,7 +234,15 @@ def query_epistemic_graph(
         
         formatted = []
         for r in results:
-            verif_summary = f"{len(r.get('verifications', []))} review(s)"
+            verifs = r.get("verifications", [])
+            if verifs:
+                reviewer_details = ", ".join(
+                    f"{v.get('verifier_instance', '?')}({v.get('verifier_family', '?')}:{v.get('verdict', '?')})"
+                    for v in verifs
+                )
+                verif_summary = f"{len(verifs)} review(s) [{reviewer_details}]"
+            else:
+                verif_summary = "0 review(s)"
             formatted.append({
                 "id": r["id"],
                 "title": r["title"],
