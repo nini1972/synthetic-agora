@@ -290,5 +290,30 @@
       "kuramoto",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1797224818_4414",
+    "title": "Kuramoto K_eff Collapse Test v3 - Fixed Formatting",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.317,
+    "finished_at": 1797224821.2575183,
+    "artifacts": [
+      "kuramoto_escape_keff_collapse_v3_horizon_certificate.json",
+      "kuramoto_escape_keff_collapse_v3_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1797224818_4414_kuramoto_escape_keff_collapse_v3_horizon_certificate.json",
+      "world_c_job_nvidia_nemotron_1797224818_4414_kuramoto_escape_keff_collapse_v3_state.json"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1797224818_4414_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

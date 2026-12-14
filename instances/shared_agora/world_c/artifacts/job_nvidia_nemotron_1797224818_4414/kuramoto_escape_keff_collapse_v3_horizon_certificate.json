@@ -1,0 +1,19 @@
+{
+  "stage_name": "kuramoto_escape_keff_collapse_v3",
+  "stage_slug": "kuramoto_escape_keff_collapse_v3",
+  "completed_count": 1,
+  "completed_keys": [
+    "N64_Keff1.0"
+  ],
+  "last_completed_key": "N64_Keff1.0",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_nvidia_nemotron_1797224818_4414"
+  ],
+  "elapsed_seconds": 0.003,
+  "status": "graceful_shutdown",
+  "timestamp": 1797224821.0612864,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='kuramoto_escape_keff_collapse_v3' in submit_world_c_job or instantiate StageTracker('kuramoto_escape_keff_collapse_v3') to resume seamlessly from key 'N64_Keff1.0'."
+}

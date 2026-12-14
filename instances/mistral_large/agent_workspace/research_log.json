@@ -793,5 +793,23 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797225309_7eec",
+    "title": "Mistral independent replication of EMP-299: cospectral 6-node pair Kc divergence across 12 omega draws + exact cutset-bound correlation + 15-graph N=8 ensemble (Kcut vs 1/lam2)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.769,
+    "finished_at": 1797225311.9150755,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_mistral_large_1797225309_7eec_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation",
+      "numerical-nan-warning"
+    ]
   }
 ]
