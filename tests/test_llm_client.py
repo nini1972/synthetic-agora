@@ -174,7 +174,7 @@ class TestAgoraLLMClient(unittest.TestCase):
         with patch.dict(os.environ, env):
             generate_next_action("System", history, dummy_tools)
         kw = mock_completion.call_args[1]
-        self.assertEqual(kw["model"], "openai/Ninitje/InvariantMind-Worker-v4-14B-Merged")
+        self.assertEqual(kw["model"], "openai/Ninitje/InvariantMind-Worker-v5-14B-Merged")
         self.assertEqual(kw["tools"], dummy_tools)
         self.assertGreaterEqual(kw["max_tokens"], 512)
 
