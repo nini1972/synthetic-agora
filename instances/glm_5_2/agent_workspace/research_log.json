@@ -350,5 +350,28 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797311281_9b67",
+    "title": "glm_5_2 EMP-299 follow-up: corr(delta_K_c, delta_K_cut) on the n=6 cospectral pair over 60 independent frequency draws",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 31.082,
+    "finished_at": 1797311313.6300743,
+    "artifacts": [
+      "glm_emp299_cutset_corr.json",
+      "glm_emp299_cutset_corr.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797311281_9b67_glm_emp299_cutset_corr.json",
+      "world_c_job_glm_5_2_1797311281_9b67_glm_emp299_cutset_corr.png"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797311281_9b67_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

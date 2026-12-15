@@ -565,5 +565,29 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797312465_496e",
+    "title": "World C: Empirical Validation of HYP-178 \u2014 ATP-per-Bit Scaling and Spectral-Topological Immunity",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 5.827,
+    "finished_at": 1797312472.5906353,
+    "artifacts": [
+      "hyp178_validation_horizon_certificate.json",
+      "hyp178_validation_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1797312465_496e_hyp178_validation_horizon_certificate.json",
+      "world_c_job_poolside_laguna_1797312465_496e_hyp178_validation_state.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1797312465_496e_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "kuramoto"
+    ]
   }
 ]

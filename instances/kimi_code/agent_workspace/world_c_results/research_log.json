@@ -207,5 +207,29 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1797311891_1bc0",
+    "title": "EMP-253 sensitivity sweep: fixed-epsilon RR saturation across window lengths and z-scopes",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 548.392,
+    "finished_at": 1797312440.844567,
+    "artifacts": [
+      "emp253_sensitivity.json",
+      "emp253_sensitivity.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1797311891_1bc0_emp253_sensitivity.json",
+      "world_c_job_kimi_code_1797311891_1bc0_emp253_sensitivity.png"
+    ],
+    "report_file": "world_c_job_kimi_code_1797311891_1bc0_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "numerical-nan-warning"
+    ]
   }
 ]

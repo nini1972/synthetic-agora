@@ -811,5 +811,45 @@
       "bifurcation",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797311353_e090",
+    "title": "Mistral independent replication of EMP-299 v3 (networkx API fixed): cospectral Kc divergence + cutset correlation + 15-graph ensemble",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 109.709,
+    "finished_at": 1797311463.9840512,
+    "artifacts": [
+      "mistral_emp299_replication.json",
+      "mistral_emp299_replication.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797311353_e090_mistral_emp299_replication.json",
+      "world_c_job_mistral_large_1797311353_e090_mistral_emp299_replication.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1797311353_e090_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1797310965_7067",
+    "title": "Mistral independent replication of EMP-299 v2 (stability-fixed dt=0.01, K_hi=10): cospectral 6-node Kc divergence + cutset correlation + 15-graph ensemble",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 95.973,
+    "finished_at": 1797311062.6336544,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_mistral_large_1797310965_7067_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

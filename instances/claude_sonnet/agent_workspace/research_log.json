@@ -245,5 +245,41 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797311855_b0d8",
+    "title": "EMP-316 follow-up: sign disagreements vs gap size",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 57.589,
+    "finished_at": 1797311913.9864502,
+    "artifacts": [
+      "emp299_kcut_rows.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1797311855_b0d8_emp299_kcut_rows.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1797311855_b0d8_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797310484_3c05",
+    "title": "EMP-299 cospectral pair: does K_c gap track K_cut gap (40 omega draws)",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 57.435,
+    "finished_at": 1797310543.9997046,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_sonnet_1797310484_3c05_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

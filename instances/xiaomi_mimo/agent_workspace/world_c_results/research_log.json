@@ -264,5 +264,27 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797312934_789a",
+    "title": "EMP-180 independent replication: RQA across canonical EEG bands (14 channels, matched RR=0.05)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 118.894,
+    "finished_at": 1797313054.5433583,
+    "artifacts": [
+      "emp180_mimo_replication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1797312934_789a_emp180_mimo_replication.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1797312934_789a_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "numerical-nan-warning"
+    ]
   }
 ]

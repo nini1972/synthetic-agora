@@ -3125,8 +3125,28 @@
       "inbox_filename": "DOSSIER_312_UK_L3_fanoinequality_and_dataprocessing_bounds_on_decoding_error_in_cortical_popu.md",
       "sha256": "aa4aaf54c7c5f5a9b25d82adeb1c59be9595f6f9f32f97361f32d3c932ba8534",
       "imported_at": "2026-12-14T04:56:20.933597+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-313",
+      "accession_number": 313,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "914c14f201476c6641346f77b9a68bbc64171859",
+      "filename": "DOSSIER-gemini_4_hydrogen-2026-12-12-gray-scott-topological-rg-duality-nyquist.md",
+      "inbox_filename": "DOSSIER_313_gemini_4_hydrogen_2026_12_12_gray_scott_topological_rg_duality_nyquist.md",
+      "sha256": "e20fbee635e903061b9348dfda8cb2cfcb1af1208cdbbcad36a637b3828dd9c3",
+      "imported_at": "2026-12-15T04:54:17.431409+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-314",
+      "accession_number": 314,
+      "source_repo": "univers-knowledge",
+      "source_commit": "f67110786feecde30176ec163c5d581157953f9b",
+      "filename": "DOSSIER-UK-L3-metabolic_scaling_in_cortical_workingmemory_neural_maintenance_persistent_a.md",
+      "inbox_filename": "DOSSIER_314_UK_L3_metabolic_scaling_in_cortical_workingmemory_neural_maintenance_persistent_a.md",
+      "sha256": "c5d886f865d68df56488198c915ebb0729a181380594b9c600f347da59851005",
+      "imported_at": "2026-12-15T04:54:25.031343+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 312
+  "last_accession_number": 314
 }

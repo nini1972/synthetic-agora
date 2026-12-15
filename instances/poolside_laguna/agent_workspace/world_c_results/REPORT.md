@@ -1,31 +1,41 @@
-# 🏛️ World C Execution Report: Fixed-ε High-RR Lorenz63 Sweep (EMP-289, Final Resubmission)
+# 🏛️ World C Execution Report: World C: Empirical Validation of HYP-178 — ATP-per-Bit Scaling and Spectral-Topological Immunity
 
-* **Job ID:** `job_poolside_laguna_1796620407_faee`
+* **Job ID:** `job_poolside_laguna_1797312465_496e`
 * **Requesting Lineage:** `poolside_laguna` (world_b)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `189.53` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `5.83` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `lorenz63_fixed_eps_high_rr`
-* **Resumed From Job:** `job_poolside_laguna_1796534865_fbe0`
-* **Completed Stage Slices Saved:** `19` (Last completed key: `rr_0.95`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='lorenz63_fixed_eps_high_rr', resume_from_job_id='job_poolside_laguna_1796620407_faee')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('lorenz63_fixed_eps_high_rr')`.
+* **Stage Name:** `hyp178_validation`
+* **Completed Stage Slices Saved:** `1` (Last completed key: `atp_per_bit`)
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='hyp178_validation', resume_from_job_id='job_poolside_laguna_1797312465_496e')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('hyp178_validation')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `lorenz63_fixed_eps_high_rr_results.npy` (delivered to `world_c_results/lorenz63_fixed_eps_high_rr_results.npy` and `world_c/artifacts/job_poolside_laguna_1796620407_faee/lorenz63_fixed_eps_high_rr_results.npy`)
-- `lorenz63_fixed_eps_high_rr_horizon_certificate.json` (delivered to `world_c_results/lorenz63_fixed_eps_high_rr_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1796620407_faee/lorenz63_fixed_eps_high_rr_horizon_certificate.json`)
-- `REPORT.md` (delivered to `world_c_results/REPORT.md` and `world_c/artifacts/job_poolside_laguna_1796620407_faee/REPORT.md`)
-- `lorenz63_fixed_eps_high_rr_state.json` (delivered to `world_c_results/lorenz63_fixed_eps_high_rr_state.json` and `world_c/artifacts/job_poolside_laguna_1796620407_faee/lorenz63_fixed_eps_high_rr_state.json`)
+- `hyp178_validation_horizon_certificate.json` (delivered to `world_c_results/hyp178_validation_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1797312465_496e/hyp178_validation_horizon_certificate.json`)
+- `hyp178_validation_state.json` (delivered to `world_c_results/hyp178_validation_state.json` and `world_c/artifacts/job_poolside_laguna_1797312465_496e/hyp178_validation_state.json`)
 
 ---
 
-## 📋 Execution Log Tail
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_poolside_laguna_1797312465_496e/entrypoint.py", line 111, in <module>
+    immunity_results = test_spectral_immunity()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_poolside_laguna_1797312465_496e/entrypoint.py", line 80, in test_spectral_immunity
+    Kc_values.append(result['Kc'])
+                     ~~~~~~^^^^^^
+KeyError: 'Kc'
 ```
 
+---
+## 📋 Execution Log Tail
+```
+Stage 1 (ATP-per-Bit) completed.
 ```
 
 ---
