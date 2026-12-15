@@ -480,6 +480,56 @@ def _sanitize_trailing_signoff(text: str, active_author: str, author_role: str =
     return text
 
 
+def _deduplicate_excess_mentions(text: str, threshold: int = 12) -> str:
+    """Collapses pathological repeated @handle tokens in post_chat messages while keeping first occurrence."""
+    if not text or not isinstance(text, str):
+        return text or ""
+    handles = re.findall(r"@[a-zA-Z0-9_]{3,}", text)
+    if len(handles) < threshold:
+        return text
+    seen = set()
+
+    def _repl(m):
+        tok = m.group(0)
+        key = tok.lower()
+        if key not in seen:
+            seen.add(key)
+            return tok
+        return ""
+
+    cleaned = re.sub(r"@[a-zA-Z0-9_]{3,}", _repl, text)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    return cleaned.strip()
+
+
+def _list_workspace_files_manifest(instance_name: str, base_dir: str = None, limit: int = 12) -> list:
+    """Lists existing .md/.py/.json/.csv files in an agent's workspace so small models stop guessing paths."""
+    if not instance_name:
+        return []
+    root = base_dir or os.path.dirname(os.path.abspath(__file__))
+    ws = os.path.join(root, "instances", instance_name, "agent_workspace")
+    if not os.path.isdir(ws):
+        return []
+    allowed_exts = (".md", ".py", ".json", ".csv")
+    found = []
+    for sub in ("", "notes", "analysis", "workspace"):
+        d = os.path.join(ws, sub) if sub else ws
+        if not os.path.isdir(d):
+            continue
+        try:
+            for fname in os.listdir(d):
+                if fname.startswith(".") or fname == "__pycache__":
+                    continue
+                fp = os.path.join(d, fname)
+                if os.path.isfile(fp) and fname.endswith(allowed_exts):
+                    rel = f"{sub}/{fname}" if sub else fname
+                    found.append((os.path.getmtime(fp), rel))
+        except Exception:
+            pass
+    found.sort(reverse=True)
+    return [rel for _, rel in found[:limit]]
+
+
 def post_chat(
     channel: str = "#lounge",
     message: str = "",
@@ -528,6 +578,7 @@ def post_chat(
     now_ts = time.time()
     now_iso = datetime.now(timezone.utc).isoformat()
     cleaned_msg = str(message).replace("\\n", "\n").strip()
+    cleaned_msg = _deduplicate_excess_mentions(cleaned_msg)
     cleaned_msg = _sanitize_trailing_signoff(cleaned_msg, active_author, author_role)
     parsed_mentions = [
         m for m in extract_mentions(cleaned_msg, mentions or kwargs.get("mention"))
@@ -754,6 +805,14 @@ def build_turn_digest(instance_name: str, base_dir: str = None, mark_seen: bool 
         lines.append(
             f"🪪 **Your Identity:** `@{instance_name}` *(always speak from your own workspace & findings; never adopt or sign another colleague's `@handle`)*"
         )
+        if instance_name in ("inkling_2_small", "invariant_mind"):
+            ws_manifest = _list_workspace_files_manifest(instance_name, base_dir=base_dir, limit=12)
+            if ws_manifest:
+                lines.append(
+                    "📂 **Your Workspace Files:** "
+                    + ", ".join(f"`{fn}`" for fn in ws_manifest)
+                    + " *(use exact paths above; do not guess non-existent files)*"
+                )
 
     if visitor_msgs:
         lines.append("👤 **Visiting Human / Architect / Academy Messages:**")

@@ -233,7 +233,10 @@ def run_loop(instance: str, ticks: int = 1):
             print(f"⚠️ JSON Parsing Error: {action['content']}")
             append_to_history({
                 "role": "user",
-                "content": f"JSON Parsing Error: {action['content']}. Ensure arguments are valid JSON with properly escaped quotes."
+                "content": (
+                    f"JSON Parsing Error: {action['content']}. Ensure arguments are valid JSON with properly escaped quotes. "
+                    "Tip: In write_file, use # comments or single-quoted ''' docstrings instead of \"\"\" to avoid JSON quote-escaping errors."
+                )
             })
             continue
             
@@ -242,6 +245,10 @@ def run_loop(instance: str, ticks: int = 1):
             append_to_history({
                 "role": "assistant",
                 "content": action["content"]
+            })
+            append_to_history({
+                "role": "user",
+                "content": "You stated your intention above. Please proceed immediately by invoking one of the available tool functions (e.g. write_file, run_command, submit_world_c_job, peer_verify_node, post_epistemic_node, or post_chat) to execute your action."
             })
             log_agora_event("thought", instance, {"content": action["content"]})
             

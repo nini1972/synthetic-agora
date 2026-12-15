@@ -1,6 +1,7 @@
 import os
 import sys
 import re
+import ast
 import uuid
 import json
 import time
@@ -231,6 +232,78 @@ def _list_active_workspace_py_scripts(base_dir: str = None, limit: int = 12) -> 
     return [rel for _, rel in found[:limit]]
 
 
+def _has_mention_repetition_spam(text: str) -> bool:
+    """Detects runaway @handle repetition loops in model outputs or post_chat tool calls."""
+    if not text or not isinstance(text, str):
+        return False
+    handles = re.findall(r"@[a-zA-Z0-9_]{3,}", text)
+    if len(handles) >= 18:
+        return True
+    if len(handles) >= 12 and len(set(h.lower() for h in handles)) <= len(handles) // 2:
+        return True
+    return False
+
+
+def _repair_write_file_json_args(raw_args: str):
+    """Recovers valid {'path': ..., 'content': ...} when small models emit unescaped triple-double-quotes in write_file."""
+    if not raw_args or not isinstance(raw_args, str):
+        return None
+    s = raw_args.strip()
+    if not s.endswith("}"):
+        return None
+    m_path = re.search(r'"path"\s*:\s*"([^"\\\r\n]+)"', s)
+    if not m_path:
+        return None
+    path_val = m_path.group(1).strip()
+    if not path_val or ".." in path_val.replace("\\", "/").split("/"):
+        return None
+    m_c = re.search(r'"content"\s*:\s*"', s)
+    if not m_c:
+        return None
+    c_start = m_c.end()
+    if m_path.start() < m_c.start():
+        end_idx = s.rfind('"')
+    else:
+        m_tail = re.search(r'"\s*,\s*"path"\s*:', s[c_start:])
+        if not m_tail:
+            return None
+        end_idx = c_start + m_tail.start()
+    if end_idx <= c_start:
+        return None
+    raw_content = s[c_start:end_idx]
+
+    def _unescape(match):
+        tok = match.group(0)
+        mapping = {
+            r"\n": "\n",
+            r"\t": "\t",
+            r"\r": "\r",
+            r'\"': '"',
+            r"\\": "\\",
+            r"\/": "/",
+            r"\b": "\b",
+            r"\f": "\f",
+        }
+        if tok in mapping:
+            return mapping[tok]
+        if tok.startswith(r"\u") and len(tok) == 6:
+            try:
+                return chr(int(tok[2:], 16))
+            except Exception:
+                return tok
+        return tok
+
+    decoded = re.sub(r'\\(?:u[0-9a-fA-F]{4}|[ntr"\\/bf])', _unescape, raw_content)
+    if path_val.endswith(".py"):
+        try:
+            ast.parse(decoded)
+        except Exception:
+            return None
+    elif len(decoded.strip()) < 20:
+        return None
+    return {"path": path_val, "content": decoded}
+
+
 def _detect_truncated_tool_call(text: str):
     """Name of a `<tool_call>` block that was opened but never closed (output-limit truncation), else None."""
     if not text or "<tool_call>" not in text:
@@ -242,7 +315,12 @@ def _detect_truncated_tool_call(text: str):
     return m.group(1) if m else "unknown"
 
 
-def _truncation_nudge(truncated_tool):
+def _truncation_nudge(truncated_tool, raw_text: str = ""):
+    if _has_mention_repetition_spam(raw_text) or truncated_tool == "post_chat":
+        return (
+            "Your previous `post_chat` call entered an `@mention` repetition loop and was cut off before `</tool_call>`. "
+            "Re-issue `post_chat` mentioning at most 2-3 colleagues and state your numerical findings concisely."
+        )
     if truncated_tool == "submit_world_c_job":
         ws_scripts = _list_active_workspace_py_scripts(limit=5)
         scripts_hint = f" Recent workspace scripts: {', '.join(ws_scripts)}." if ws_scripts else ""
@@ -1062,14 +1140,13 @@ def _build_world_b_charter_anchor(base_dir: str = None) -> str:
             with open(rep_path, "r", encoding="utf-8", errors="replace") as f:
                 rep_txt = f.read().strip()
             if rep_txt:
-                if len(rep_txt) > 1100:
-                    rep_txt = rep_txt[:1100].rstrip() + "\n..."
+                if len(rep_txt) > 950:
+                    rep_txt = rep_txt[:350].rstrip() + "\n...\n" + rep_txt[-580:].lstrip()
                 extra_hint = ""
                 if "**FAILED**" in rep_txt:
                     extra_hint = (
-                        "\n⚡ DEBUG NOTE: Your latest World C job above FAILED. Do NOT call `check_world_c_job` on it again "
-                        "and do NOT resubmit the same script. First write a corrected small-N test script via `write_file` "
-                        "and run `python3 <script>.py` via `run_command` to verify it runs with 0 errors before submitting to World C."
+                        "\n⚡ DEBUG NOTE: Latest World C job FAILED. Inspect the traceback above, "
+                        "do NOT re-poll or resubmit unchanged code — fix & test locally first (`run_command`)."
                     )
                 sections.append(f"=== 📊 YOUR LATEST WORLD C REPORT (`world_c_results/REPORT.md`) ===\n{rep_txt}{extra_hint}")
         except Exception:
@@ -1209,6 +1286,7 @@ def _collapse_excess_chat_reads(history: list, max_keep: int = 1) -> tuple[list,
                             pass
 
     drop_indices = set()
+    truncated_last_idx = None
     eff_max_keep = 0 if recent_recon_streak >= 1 else max_keep
     kept_valid_reads = 0
     seen_recon_sigs = set()
@@ -1217,6 +1295,17 @@ def _collapse_excess_chat_reads(history: list, max_keep: int = 1) -> tuple[list,
     i = len(history) - 1
     while i >= 0:
         m = history[i]
+        if (
+            m.get("role") == "assistant"
+            and not m.get("tool_calls")
+            and (_has_mention_repetition_spam(m.get("content", "")) or len(str(m.get("content") or "")) > 4000)
+        ):
+            if i == len(history) - 1:
+                truncated_last_idx = i
+            else:
+                drop_indices.add(i)
+            i -= 1
+            continue
         if (
             i < len(history) - 1
             and m.get("role") == "user"
@@ -1348,7 +1437,16 @@ def _collapse_excess_chat_reads(history: list, max_keep: int = 1) -> tuple[list,
             continue
         i -= 1
 
-    filtered = [m for idx, m in enumerate(history) if idx not in drop_indices]
+    filtered = []
+    for idx, m in enumerate(history):
+        if idx in drop_indices:
+            continue
+        if idx == truncated_last_idx:
+            m_copy = dict(m)
+            m_copy["content"] = "[Truncated oversized/repetitive assistant output]"
+            filtered.append(m_copy)
+        else:
+            filtered.append(m)
     return filtered, recent_recon_streak
 
 
@@ -1454,7 +1552,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
             break
         if _role == "tool":
             break
-    trunc_nudge = _truncation_nudge(_detect_truncated_tool_call(raw_last_asst_txt))
+    trunc_nudge = _truncation_nudge(_detect_truncated_tool_call(raw_last_asst_txt), raw_last_asst_txt)
 
     force_tool = False
     if messages and messages[-1]["role"] == "assistant":
@@ -1594,6 +1692,8 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
             call_kwargs["api_key"] = runpod_api_key
             call_kwargs["timeout"] = 300  # 300s deadline: allow serverless worker to cold-start cleanly without tripping timeout
             call_kwargs["num_retries"] = 0
+            call_kwargs["frequency_penalty"] = 0.25
+            call_kwargs["extra_body"] = {"repetition_penalty": 1.08}
             if not use_native_tools:
                 call_kwargs["messages"] = format_messages_for_runpod(system_prompt, history, tools)
                 call_kwargs.pop("tools", None)
@@ -1661,7 +1761,14 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                             "arguments": arguments if isinstance(arguments, dict) else {},
                         })
                     except Exception as json_err:
-                        if not parsed_calls:
+                        repaired = _repair_write_file_json_args(tc.function.arguments) if tc.function.name == "write_file" else None
+                        if repaired is not None:
+                            parsed_calls.append({
+                                "tool_call_id": tc.id,
+                                "tool_name": tc.function.name,
+                                "arguments": repaired,
+                            })
+                        elif not parsed_calls:
                             return {
                                 "type": "json_error",
                                 "content": f"JSON Decoding Error: {str(json_err)}. Received arguments string: {tc.function.arguments}"
@@ -1711,6 +1818,20 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                         timeout=120,
                     )
                     fb_msg = fb_response.choices[0].message
+                    if not fb_msg.tool_calls and tools:
+                        try:
+                            fb_retry = completion(
+                                model="openrouter/deepseek/deepseek-v4.1-flash",
+                                messages=messages,
+                                tools=tools,
+                                tool_choice="required",
+                                max_tokens=8192,
+                                timeout=120,
+                            )
+                            if fb_retry.choices[0].message.tool_calls:
+                                fb_msg = fb_retry.choices[0].message
+                        except Exception:
+                            pass
                     fb_content = fb_msg.content or getattr(fb_msg, "reasoning_content", "") or ""
                     if fb_msg.tool_calls:
                         tc = fb_msg.tool_calls[0]
@@ -1741,7 +1862,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                                 return fb_extracted
                         return {
                             "type": "thought",
-                            "content": fb_content or "I am reflecting and planning my next action."
+                            "content": (fb_content[:1800] if fb_content else "I am reflecting and planning my next action.")
                         }
                 except Exception as fb_err:
                     print(f"⚠️ [Agora Engine] Fallback to DeepSeek V4.1 Flash also failed: {fb_err}")

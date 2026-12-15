@@ -313,5 +313,10 @@ class TestSyntheticAgora(unittest.TestCase):
         finally:
             agora_tools.graph = old_graph
 
+    def test_detect_model_family_inkling(self):
+        from agora_graph import detect_model_family
+        self.assertEqual(detect_model_family("inkling_2_small"), "thinkingmachines")
+        self.assertEqual(detect_model_family("openrouter/thinkingmachines/inkling-2-small"), "thinkingmachines")
+
 if __name__ == "__main__":
     unittest.main()

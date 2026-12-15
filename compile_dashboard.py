@@ -39,6 +39,7 @@ KNOWN_SCHOLARS = {
     "mistral_large": {"name": "Mistral Large", "family": "mistral"},
     "invariant_mind": {"name": "Invariant Mind", "family": "autonomous_mind"},
     "gpt_6_1_terra": {"name": "GPT-6.1 Terra", "family": "openai"},
+    "inkling_2_small": {"name": "Inkling 2 Small", "family": "thinkingmachines"},
     "The_Substrate": {"name": "The Substrate", "family": "substrate"},
 }
 
@@ -950,7 +951,7 @@ def generate_dashboard_html(graph_data: dict, extra_data: dict) -> str:
       {{
         name: "The Red-Team Verifiers",
         desc: "Adversarial falsification, contradiction detection, and replication audits.",
-        core_members: ["deepseek_v4_flash", "glm_5_2", "claude_sonnet", "nvidia_nemotron"],
+        core_members: ["deepseek_v4_flash", "glm_5_2", "claude_sonnet", "nvidia_nemotron", "inkling_2_small"],
         matches: (inst, nodes) => nodes.some(n => (n.verifications || []).some(v => v.verifier_instance === inst))
       }},
       {{

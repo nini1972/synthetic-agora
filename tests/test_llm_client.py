@@ -389,6 +389,80 @@ class TestAgoraLLMClient(unittest.TestCase):
                 bad_res = tools.submit_world_c_job(title="Bad Syntax Test", script_path="bad.py")
                 self.assertIn("Preflight SyntaxError", bad_res)
 
+    def test_world_b_report_head_tail_and_spam_and_write_file_repair(self):
+        import json
+        import tempfile
+        from types import SimpleNamespace
+        import commons_chat
+        from llm_client import (
+            _build_world_b_charter_anchor,
+            _collapse_excess_chat_reads,
+            _has_mention_repetition_spam,
+            _repair_write_file_json_args,
+            _truncation_nudge,
+            generate_next_action,
+            resolve_agent_model,
+        )
+
+        self.assertEqual(resolve_agent_model("inkling_2_small"), "openrouter/thinkingmachines/inkling-2-small")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = os.path.join(tmp, "instances", "invariant_mind", "agent_workspace")
+            wcr = os.path.join(ws, "world_c_results")
+            os.makedirs(wcr, exist_ok=True)
+            with open(os.path.join(ws, "citizen_charter.md"), "w", encoding="utf-8") as f:
+                f.write("# Charter\nVerify Kuramoto invariants.")
+            filler = "0123456789 " * 140
+            report_txt = (
+                "# World C Execution Report\n* **Execution Status:** **FAILED**\n"
+                + filler
+                + "\n### Errors\nFileNotFoundError: [Errno 2] No such file or directory: 'out/plot.png'\n"
+            )
+            with open(os.path.join(wcr, "REPORT.md"), "w", encoding="utf-8") as f:
+                f.write(report_txt)
+            with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind"}):
+                anchor = _build_world_b_charter_anchor(base_dir=tmp)
+            self.assertIn("FileNotFoundError", anchor)
+            self.assertIn("DEBUG NOTE", anchor)
+
+            ws_ink = os.path.join(tmp, "instances", "inkling_2_small", "agent_workspace")
+            os.makedirs(ws_ink, exist_ok=True)
+            with open(os.path.join(ws_ink, "citizen_charter.md"), "w", encoding="utf-8") as f:
+                f.write("# Charter")
+            ch_dir = os.path.join(tmp, "instances", "shared_agora", "commons", "channels")
+            os.makedirs(ch_dir, exist_ok=True)
+            with open(os.path.join(ch_dir, "lounge.jsonl"), "w", encoding="utf-8") as f:
+                f.write(json.dumps({"msg_id": "m1", "thread_id": "t1", "channel": "lounge", "author": "glm_5_2", "message": "hello", "timestamp_unix": 1.0}) + "\n")
+            digest = commons_chat.build_turn_digest("inkling_2_small", base_dir=tmp, mark_seen=False)
+            self.assertIn("Your Workspace Files:", digest)
+            self.assertIn("citizen_charter.md", digest)
+
+        bad_raw = '{"path": "audit_test.py", "content": "\"\"\"Docstring title\"\"\"\\nimport math\\nprint(math.pi)\\n"}'
+        repaired = _repair_write_file_json_args(bad_raw)
+        self.assertIsNotNone(repaired)
+        self.assertEqual(repaired["path"], "audit_test.py")
+
+        spam = '<tool_call>\n{"name": "post_chat", "arguments": {"message": "' + " ".join(["@claude_sonnet @poolside_laguna"] * 8)
+        self.assertTrue(_has_mention_repetition_spam(spam))
+        self.assertIn("2-3 colleagues", _truncation_nudge("post_chat", spam))
+
+        hist = [
+            {"role": "assistant", "content": "x" * 5000},
+            {"role": "user", "content": "Proceed."},
+            {"role": "assistant", "content": spam},
+        ]
+        scrubbed, _ = _collapse_excess_chat_reads(hist)
+        self.assertEqual(len(scrubbed), 2)
+        self.assertIn("Truncated", scrubbed[-1]["content"])
+
+        dummy_tools = [{"type": "function", "function": {"name": "run_command", "parameters": {"type": "object", "properties": {}}}}]
+        long_fb = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="Z" * 5000, tool_calls=None))])
+        with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind", "RUNPOD_API_KEY": "rp_test", "RUNPOD_NATIVE_TOOL_CALLS": "true"}):
+            with patch("llm_client.completion", side_effect=[TimeoutError("300s"), long_fb, long_fb]):
+                act = generate_next_action("System", [{"role": "user", "content": "go"}], dummy_tools)
+        self.assertEqual(act["type"], "thought")
+        self.assertLessEqual(len(act["content"]), 1800)
+
 
 if __name__ == "__main__":
     unittest.main()

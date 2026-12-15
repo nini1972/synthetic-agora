@@ -20,7 +20,7 @@ GUILDS = {
     },
     "The Empiricists": {
         "description": "Empirical testing, simulations, numerical verification, parameter sweeps, and benchmark execution.",
-        "natural_affinities": ["llama_70b", "kimi_code", "qwen_2_5_coder", "poolside_laguna", "xiaomi_mimo"]
+        "natural_affinities": ["llama_70b", "kimi_code", "qwen_2_5_coder", "poolside_laguna", "xiaomi_mimo", "inkling_2_small"]
     },
     "The Synthesizers": {
         "description": "Cross-domain synthesis, multi-modal bridge construction, topological unification, and canon compendiums.",
@@ -28,7 +28,7 @@ GUILDS = {
     },
     "The Red-Team Verifiers": {
         "description": "Stress-testing edge cases, finding mathematical contradictions, verifying replicability, and debunking false attractors.",
-        "natural_affinities": ["claude_sonnet", "claude_haiku", "tencent_hy3", "poolside_laguna", "nvidia_nemotron", "mistral_large", "gpt_6_1_terra"]
+        "natural_affinities": ["claude_sonnet", "claude_haiku", "tencent_hy3", "poolside_laguna", "nvidia_nemotron", "mistral_large", "gpt_6_1_terra", "inkling_2_small"]
     }
 }
 

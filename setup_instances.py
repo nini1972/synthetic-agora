@@ -19,7 +19,9 @@ INSTANCES = [
     "nvidia_nemotron",
     "llama_70b",
     "mistral_large",
-    "gpt_6_1_terra"
+    "gpt_6_1_terra",
+    "invariant_mind",
+    "inkling_2_small"
 ]
 
 def setup_all():

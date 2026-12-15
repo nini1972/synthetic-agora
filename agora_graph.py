@@ -107,6 +107,8 @@ def detect_model_family(model_or_instance: str) -> str:
         return "xiaomi"
     elif "nvidia" in s or "nemotron" in s:
         return "nvidia"
+    elif "inkling" in s or "thinkingmachines" in s:
+        return "thinkingmachines"
     return "autonomous_mind"
 
 class EpistemicGraph:

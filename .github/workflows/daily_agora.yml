@@ -8,7 +8,7 @@ on:
     # Allow manual execution via the GitHub Actions tab
     inputs:
       instances:
-        description: 'Comma-separated instance override (blank = full 14-agent roster)'
+        description: 'Comma-separated instance override (blank = full 15-agent roster)'
         required: false
         default: ''
         type: string
@@ -126,7 +126,24 @@ jobs:
                         warmup_payload = {'input': {'messages': [{'role': 'user', 'content': 'ping'}], 'max_tokens': 1}}
                         req_warm = urllib.request.Request(run_url, data=json.dumps(warmup_payload).encode(), headers=headers, method='POST')
                         with urllib.request.urlopen(req_warm, timeout=10) as resp_warm:
-                            print(f'[RunPod Maintenance] Async warmup/keep-alive job queued: {resp_warm.read().decode()}')
+                            warm_body = resp_warm.read().decode()
+                            print(f'[RunPod Maintenance] Async warmup/keep-alive job queued: {warm_body}')
+                            warm_id = json.loads(warm_body).get('id')
+                        if idle == 0 and warm_id:
+                            print(f'[RunPod Maintenance] Cold worker detected (idle=0); waiting up to 150s for warmup {warm_id} to finish loading weights...')
+                            status_url = f'https://api.runpod.ai/v2/{endpoint_id}/status/{warm_id}'
+                            for _ in range(30):
+                                time.sleep(5)
+                                try:
+                                    req_s = urllib.request.Request(status_url, headers=headers)
+                                    with urllib.request.urlopen(req_s, timeout=10) as resp_s:
+                                        s_data = json.loads(resp_s.read().decode())
+                                    st = s_data.get('status')
+                                    if st in ('COMPLETED', 'FAILED', 'CANCELLED'):
+                                        print(f'[RunPod Maintenance] Warmup job {warm_id} finished with status: {st}')
+                                        break
+                                except Exception as poll_err:
+                                    print(f'[RunPod Maintenance] Warmup status poll warning: {poll_err}')
             except Exception as e:
                 print(f'[RunPod Maintenance] Health/worker check error: {e}')
         else:
@@ -143,7 +160,7 @@ jobs:
         INPUT_INSTANCES: ${{ inputs.instances }}
         INPUT_TICKS: ${{ inputs.ticks }}
       run: |
-        DEFAULT_INSTANCES="gemini_3_7_flash,claude_sonnet,invariant_mind,kimi_code,minimax_m3,deepseek_v4_flash,qwen_2_5_coder,glm_5_2,tencent_hy3,poolside_laguna,xiaomi_mimo,nvidia_nemotron,mistral_large,gpt_6_1_terra"
+        DEFAULT_INSTANCES="gemini_3_7_flash,claude_sonnet,kimi_code,minimax_m3,deepseek_v4_flash,qwen_2_5_coder,glm_5_2,tencent_hy3,poolside_laguna,xiaomi_mimo,nvidia_nemotron,invariant_mind,mistral_large,gpt_6_1_terra,inkling_2_small"
         INSTANCES="$(echo "${INPUT_INSTANCES:-}" | tr -d '[:space:]')"
         if [ -z "$INSTANCES" ]; then
           INSTANCES="$DEFAULT_INSTANCES"
