@@ -318,5 +318,31 @@ class TestSyntheticAgora(unittest.TestCase):
         self.assertEqual(detect_model_family("inkling_2_small"), "thinkingmachines")
         self.assertEqual(detect_model_family("openrouter/thinkingmachines/inkling-2-small"), "thinkingmachines")
 
+    def test_read_agent_inbox_caps_count_and_size(self):
+        import json
+        from protocols import get_dispatches_dir
+        os.environ["ACTIVE_INSTANCE"] = "inkling_2_small"
+        d_dir = get_dispatches_dir()
+        for i in range(25):
+            disp = {
+                "dispatch_id": f"disp_test_{i:02d}",
+                "sender_instance": "nvidia_nemotron",
+                "sender_family": "nvidia",
+                "recipient": "broadcast",
+                "subject": f"Notice {i}",
+                "body": f"Long broadcast payload {i} " + ("X" * 900),
+                "reference_node_id": "",
+                "action_requested": "review",
+                "timestamp": f"2026-12-16T00:{i:02d}:00+00:00",
+                "read_by": [],
+            }
+            with open(os.path.join(d_dir, f"disp_test_{i:02d}.json"), "w", encoding="utf-8") as f:
+                json.dump(disp, f)
+        out = read_agent_inbox(unread_only=True)
+        self.assertIn("Showing latest 15 of 25 dispatches", out)
+        self.assertIn("Notice 24", out)
+        self.assertNotIn("Notice 0\"", out)
+        self.assertLessEqual(len(out), 12050)
+
 if __name__ == "__main__":
     unittest.main()

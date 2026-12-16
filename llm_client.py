@@ -1185,6 +1185,30 @@ def build_v3_runpod_prompts(system_prompt: str) -> tuple[str, str]:
     return base_sys, digest_block
 
 
+def _count_recent_post_chats(messages: list, window: int = 3) -> tuple[bool, int]:
+    """Inspects the last `window` assistant turns with tool calls; returns (last_was_post_chat, count_in_window)."""
+    chat_post_tools = {"post_chat", "send_chat", "post_message"}
+    checked = 0
+    post_count = 0
+    last_was_post = False
+    for m in reversed(messages or []):
+        if m.get("role") != "assistant":
+            continue
+        tcs = m.get("tool_calls") or []
+        if not tcs:
+            continue
+        names = {(tc.get("function") or {}).get("name", "") for tc in tcs}
+        is_post = bool(names & chat_post_tools)
+        if checked == 0:
+            last_was_post = is_post
+        if is_post:
+            post_count += 1
+        checked += 1
+        if checked >= window:
+            break
+    return last_was_post, post_count
+
+
 def _count_trailing_chat_reads(messages: list) -> int:
     """Counts consecutive trailing passive reconnaissance turns (read_chat, read_file, or ls/find shell checks)."""
     count = 0
@@ -1614,13 +1638,21 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
     # Surface the live Colleague Commons Digest as a user-turn notification at the start of the turn
     if use_native_tools:
         trailing_reads = max(_count_trailing_chat_reads(messages), v3_recent_raw_reads)
+        last_was_post, recent_posts = _count_recent_post_chats(history, window=3)
+        post_cooldown_active = last_was_post or recent_posts >= 2
+        blocked_tools = set()
+        if tools and any(t.get("function", {}).get("name") != "edit_file" for t in tools):
+            blocked_tools.add("edit_file")
         if trailing_reads >= 2 and tools and len(tools) > 1:
-            blocked_recon_tools = {"read_chat", "read_channel"}
+            blocked_tools.update({"read_chat", "read_channel"})
             if trailing_reads >= 3:
-                blocked_recon_tools.add("read_file")
+                blocked_tools.add("read_file")
+        if post_cooldown_active:
+            blocked_tools.update({"post_chat", "send_chat", "post_message"})
+        if blocked_tools and tools:
             filtered_tools = [
                 t for t in tools
-                if t.get("function", {}).get("name") not in blocked_recon_tools
+                if t.get("function", {}).get("name") not in blocked_tools
             ]
             if filtered_tools:
                 tools = filtered_tools
@@ -1633,6 +1665,12 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
                     messages[1]["content"] = ((messages[1].get("content") or "") + "\n\n" + compact_digest).strip()
             else:
                 tail_parts.append(compact_digest)
+        if post_cooldown_active:
+            tail_parts.append(
+                "[CHAT COOLDOWN ACTIVE]: You already posted in Colleague Commons recently. Do NOT post another chat message yet — "
+                "execute a new Python/World C verification (`write_file` + `run_command` or `submit_world_c_job`), "
+                "submit `peer_verify_node`, or record quantitative findings via `post_epistemic_node`."
+            )
         if trailing_reads >= 2:
             tail_parts.append(
                 f"[RECONNAISSANCE COMPLETE — EXECUTE VERIFICATION NOW]: Your last {trailing_reads} turns were spent in "
@@ -1693,6 +1731,7 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
             call_kwargs["timeout"] = 300  # 300s deadline: allow serverless worker to cold-start cleanly without tripping timeout
             call_kwargs["num_retries"] = 0
             call_kwargs["frequency_penalty"] = 0.25
+            call_kwargs["presence_penalty"] = 0.25
             call_kwargs["extra_body"] = {"repetition_penalty": 1.08}
             if not use_native_tools:
                 call_kwargs["messages"] = format_messages_for_runpod(system_prompt, history, tools)

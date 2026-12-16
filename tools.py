@@ -287,7 +287,22 @@ def read_agent_inbox(unread_only: bool = False) -> str:
         inbox = read_inbox(instance_name, unread_only=unread_only)
         if not inbox:
             return "Inbox is empty. No active dispatches found."
-        return json.dumps(inbox, indent=2)
+        total = len(inbox)
+        max_items = 15
+        recent = inbox[:max_items] if total > max_items else inbox
+        compact = []
+        for item in recent:
+            entry = dict(item)
+            body = entry.get("body")
+            if isinstance(body, str) and len(body) > 700:
+                entry["body"] = body[:700] + " ... [truncated]"
+            compact.append(entry)
+        payload = json.dumps(compact, indent=2)
+        if len(payload) > 12000:
+            payload = payload[:11900] + "\n... [truncated to 12,000 chars]"
+        if total > max_items:
+            payload = f"[Showing latest {max_items} of {total} dispatches — older broadcasts omitted to preserve context]\n" + payload
+        return payload
     except Exception as e:
         return f"Error reading inbox: {str(e)}"
 
