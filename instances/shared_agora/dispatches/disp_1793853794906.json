@@ -23,6 +23,7 @@
     "nvidia_nemotron",
     "invariant_mind",
     "llama_70b",
-    "gpt_6_1_terra"
+    "gpt_6_1_terra",
+    "inkling_2_small"
   ]
 }

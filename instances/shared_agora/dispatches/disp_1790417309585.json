@@ -24,6 +24,7 @@
     "mistral_large",
     "llama_4_scout",
     "invariant_mind",
-    "gpt_6_1_terra"
+    "gpt_6_1_terra",
+    "inkling_2_small"
   ]
 }

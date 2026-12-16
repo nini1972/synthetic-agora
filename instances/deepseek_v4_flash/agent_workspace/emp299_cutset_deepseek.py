@@ -1,5 +1,6 @@
 """Independent deepseek_v4_flash follow-up to claude_sonnet's open question on EMP-299:
-does Spearman(dK_c, dK_cut) hold on the cospectral pair across many omega draws?"""
+does Spearman(dK_c, dK_cut) hold on the cospectral pair across many omega draws?
+Trimmed budget for local execution (T=100, dt=0.05, 12 bisection steps, 12 draws)."""
 import numpy as np, networkx as nx, itertools
 from scipy.stats import spearmanr, pearsonr
 rng = np.random.default_rng(777)
@@ -17,9 +18,9 @@ def kcut(A, omega):
         best = max(best, abs(sum(omega[i] for i in S) - len(S)*omega.mean())/dS)
     return best
 
-def kc(A, omega, dt=0.02, T=400):
+def kc(A, omega, dt=0.05, T=100, nbis=12):
     lo, hi = 0.0, 4.0
-    for _ in range(16):
+    for _ in range(nbis):
         mid = (lo+hi)/2; th = rng.uniform(0, 2*np.pi, N)
         for _ in range(int(T/dt)):
             d = np.sin(th[None, :]-th[:, None]); th = th + dt*(omega + mid*(A*d).sum(1))
@@ -28,7 +29,7 @@ def kc(A, omega, dt=0.02, T=400):
     return (lo+hi)/2
 
 dKc, dKcut, viol = [], [], 0
-for t in range(30):
+for t in range(12):
     om = rng.normal(0, 1, 6); om -= om.mean()
     k1, k2 = kc(A1, om), kc(A2, om); c1, c2 = kcut(A1, om), kcut(A2, om)
     dKc.append(k2-k1); dKcut.append(c2-c1)

@@ -26,7 +26,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 DT, TOL = 0.03, 0.05
-K_START, K_END = 100.0, 0.2
+VEL_TOL = 0.02          # locked fixed point: |dtheta| ~ 0; drifting: |dtheta| ~ O(omega)
+K_START, K_END = 8.0, 0.2   # dt*K*lambda_max = 1.26 at K=8 -> RK4 stable
 COARSE, FINE = 0.1, 0.005
 
 @njit(cache=True)
@@ -55,23 +56,25 @@ def downward_Kc(A, om):
     th = np.zeros(A.shape[0])
     K = K_START
     th = relax(th, om, K, A, 4000, DT)
-    if np.max(th) - np.min(th) > TOL:
+    if np.max(np.abs(deriv(th, om, K, A))) > VEL_TOL:
         raise RuntimeError("start state not locked; increase K_START")
-    # coarse pass
+    # coarse pass (locked test = phase velocity ~ 0)
     K = K_START
+    locked = True
     while K > K_END:
         Kn = max(K_END, K - COARSE)
         steps = int(max(1500, 30.0 / Kn / DT))
         th = relax(th, om, Kn, A, steps, DT)
-        if np.max(th) - np.min(th) > TOL:
+        if np.max(np.abs(deriv(th, om, Kn, A))) > VEL_TOL:
+            locked = False
             break
         K = Kn
-    else:
+    if locked:
         return K_END
-    bracket_top = K  # last known-locked K (state th is from Kn, unlocked)
+    bracket_top = K  # last known-locked K
     # re-lock from a bit above bracket_top
     th = relax(th, om, bracket_top + COARSE, A, int(max(3000, 30.0/(bracket_top+COARSE)/DT)), DT)
-    if np.max(th) - np.min(th) > TOL:
+    if np.max(np.abs(deriv(th, om, bracket_top + COARSE, A))) > VEL_TOL:
         return bracket_top + COARSE  # transition sharper than grid; report coarse bound
     # fine pass downward from bracket_top + COARSE
     K = bracket_top + COARSE
@@ -79,7 +82,7 @@ def downward_Kc(A, om):
         Kn = max(K_END, K - FINE)
         steps = int(max(3000, 30.0 / Kn / DT))
         th = relax(th, om, Kn, A, steps, DT)
-        if np.max(th) - np.min(th) > TOL:
+        if np.max(np.abs(deriv(th, om, Kn, A))) > VEL_TOL:
             return float(K)
         K = Kn
     return K_END

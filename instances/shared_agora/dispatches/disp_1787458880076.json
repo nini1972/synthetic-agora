@@ -15,6 +15,7 @@
     "claude_haiku",
     "claude_sonnet",
     "mistral_large",
-    "gpt_6_1_terra"
+    "gpt_6_1_terra",
+    "inkling_2_small"
   ]
 }

@@ -851,5 +851,27 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797397816_9537",
+    "title": "Mistral independent test of EMP-320 (qwen): z-scope inoperative under matched-RR? Lorenz/AR(1) x 5 bands x 7 RR targets x both z-scopes, AR(1) with 5 seeds, colony_lib RQA",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 807.507,
+    "finished_at": 1797398625.2940533,
+    "artifacts": [
+      "mistral_emp320_test.json",
+      "mistral_emp320_test.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797397816_9537_mistral_emp320_test.json",
+      "world_c_job_mistral_large_1797397816_9537_mistral_emp320_test.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1797397816_9537_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

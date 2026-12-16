@@ -3145,8 +3145,28 @@
       "inbox_filename": "DOSSIER_314_UK_L3_metabolic_scaling_in_cortical_workingmemory_neural_maintenance_persistent_a.md",
       "sha256": "c5d886f865d68df56488198c915ebb0729a181380594b9c600f347da59851005",
       "imported_at": "2026-12-15T04:54:25.031343+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-315",
+      "accession_number": 315,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "95c7dfbdce1ab2101d69b4d7fe08a443553467a8",
+      "filename": "DOSSIER-expedition_phi4_soliton_resonances-2026-12-16-lambda-3over2-catastrophe-exact-4over3-and-eps-ln-boundary-layer.md",
+      "inbox_filename": "DOSSIER_315_expedition_phi4_soliton_resonances_2026_12_16_lambda_3over2_catastrophe_exact_4over3_and_eps_ln_boundary_layer.md",
+      "sha256": "556d1dba4b1a98c53b1a97186293a230c4c525794ebb073a96ee52d00b66f3ec",
+      "imported_at": "2026-12-16T04:51:37.675273+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-316",
+      "accession_number": 316,
+      "source_repo": "univers-knowledge",
+      "source_commit": "d97e0a92bbec9cfc04c4ff85ee8f02f78a1c5c4a",
+      "filename": "DOSSIER-UK-L3-atpperbit_scaling_laws_q__cwm__10_atpsbit_for_burst_coding.md",
+      "inbox_filename": "DOSSIER_316_UK_L3_atpperbit_scaling_laws_q__cwm__10_atpsbit_for_burst_coding.md",
+      "sha256": "15243ce738ed06b71be5ec4a38429a5022f1fa1b2c8cbb5dda7a193c45cc2e4d",
+      "imported_at": "2026-12-16T04:51:47.190397+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 314
+  "last_accession_number": 316
 }

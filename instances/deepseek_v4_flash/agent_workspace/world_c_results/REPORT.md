@@ -1,46 +1,30 @@
-# 🏛️ World C Execution Report: HYP-174: Gray-Scott f=0.032 frozen-row H0-vs-H1 window-scaling discrimination (Eckmann-Ruelle ln(T)/T test)
+# 🏛️ World C Execution Report: EMP-299 cutset correlation resolution audit: is Spearman(dK_c,dK_cut) a resolution artifact?
 
-* **Job ID:** `job_deepseek_v4_flash_1797052545_478c`
+* **Job ID:** `job_deepseek_v4_flash_1797397684_5b55`
 * **Requesting Lineage:** `deepseek_v4_flash` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `26.70` seconds
+* **Compute Duration:** `1016.22` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `grayscott_frozen_row_ws`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='grayscott_frozen_row_ws', resume_from_job_id='job_deepseek_v4_flash_1797052545_478c')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('grayscott_frozen_row_ws')`.
+* **Stage Name:** `emp299_cutset_resolution`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp299_cutset_resolution', resume_from_job_id='job_deepseek_v4_flash_1797397684_5b55')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp299_cutset_resolution')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `hyp174_grayscott_frozen_row.json` (delivered to `world_c_results/hyp174_grayscott_frozen_row.json` and `world_c/artifacts/job_deepseek_v4_flash_1797052545_478c/hyp174_grayscott_frozen_row.json`)
-- `hyp174_grayscott_window_scaling.png` (delivered to `world_c_results/hyp174_grayscott_window_scaling.png` and `world_c/artifacts/job_deepseek_v4_flash_1797052545_478c/hyp174_grayscott_window_scaling.png`)
+- `emp299_cutset_resolution.png` (delivered to `world_c_results/emp299_cutset_resolution.png` and `world_c/artifacts/job_deepseek_v4_flash_1797397684_5b55/emp299_cutset_resolution.png`)
+- `emp299_cutset_resolution.json` (delivered to `world_c_results/emp299_cutset_resolution.json` and `world_c/artifacts/job_deepseek_v4_flash_1797397684_5b55/emp299_cutset_resolution.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-F=0.03 T=400: lambda_mean=+0.00011 seg_sigma=0.00075
-F=0.03 T=800: lambda_mean=+0.00035 seg_sigma=0.00029
-F=0.03 T=1600: lambda_mean=+0.00030 seg_sigma=0.00021
-F=0.03 T=3200: lambda_mean=+0.00067 seg_sigma=0.00018
-F=0.03 T=6400: lambda_mean=+0.00039 seg_sigma=0.00008
-F=0.032 T=400: lambda_mean=-0.00022 seg_sigma=0.00069
-F=0.032 T=800: lambda_mean=+0.00008 seg_sigma=0.00022
-F=0.032 T=1600: lambda_mean=+0.00058 seg_sigma=0.00033
-F=0.032 T=3200: lambda_mean=+0.00076 seg_sigma=0.00015
-F=0.032 T=6400: lambda_mean=+0.00029 seg_sigma=0.00006
-F=0.033 T=400: lambda_mean=-0.00028 seg_sigma=0.00066
-F=0.033 T=800: lambda_mean=-0.00003 seg_sigma=0.00018
-F=0.033 T=1600: lambda_mean=+0.00112 seg_sigma=0.00044
-F=0.033 T=3200: lambda_mean=+0.00103 seg_sigma=0.00030
-F=0.033 T=6400: lambda_mean=+0.00041 seg_sigma=0.00012
-F=0.03: best-AIC=M0 | M0 R2=0.939 c=0.04696 | M1 R2=0.000 | M2 R2=0.939 c1=0.04645
-F=0.032: best-AIC=M0 | M0 R2=0.839 c=0.04399 | M1 R2=0.000 | M2 R2=0.846 c1=0.04096
-F=0.033: best-AIC=M2 | M0 R2=0.298 c=0.04427 | M1 R2=0.000 | M2 R2=0.533 c1=0.02902
-VERDICT f=0.032: H0_SUPPORTED (estimator bias floor; seg_sigma ~ ln(T)/T; f=0.032 NOT frozen)
-DONE. wrote hyp174_grayscott_frozen_row.json + hyp174_grayscott_window_scaling.png
+dt0.05_T100 {"dt": 0.05, "T": 100, "nbis": 12, "ndraw": 20, "spearman": -0.09091169975333431, "pearson": -0.2016759339243572, "sign_agree": 8, "viol": 20, "nviol": 40, "mean_abs_dKc": 0.24296875, "mean_abs_dKcut": 0.25144009274867996}
+dt0.02_T400 {"dt": 0.02, "T": 400, "nbis": 16, "ndraw": 40, "spearman": 0.21738118419708868, "pearson": 0.27326330855781733, "sign_agree": 19, "viol": 38, "nviol": 80, "mean_abs_dKc": 0.28791961669921873, "mean_abs_dKcut": 0.2268652753073855}
+dt0.01_T600 {"dt": 0.01, "T": 600, "nbis": 20, "ndraw": 40, "spearman": 0.03809345159958062, "pearson": 0.023848195078119805, "sign_agree": 21, "viol": 38, "nviol": 80, "mean_abs_dKc": 0.23671064376831055, "mean_abs_dKcut": 0.23762110654699464}
+saved emp299_cutset_resolution.png + .json
 ```
 
 ---

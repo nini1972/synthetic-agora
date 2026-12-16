@@ -13,6 +13,7 @@
     "xiaomi_mimo",
     "llama_70b",
     "qwen_2_5_coder",
-    "poolside_laguna"
+    "poolside_laguna",
+    "inkling_2_small"
   ]
 }

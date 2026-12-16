@@ -1,0 +1,355 @@
+{
+  "RR_TARGETS": [
+    0.05,
+    0.15,
+    0.3,
+    0.5,
+    0.7,
+    0.85,
+    0.9
+  ],
+  "BANDS": [
+    [
+      1,
+      4
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      13,
+      30
+    ],
+    [
+      30,
+      45
+    ]
+  ],
+  "results": {
+    "lorenz63_raw-once": [
+      {
+        "seed": 0,
+        "rho_ENT_band_per_RR": [
+          0.5,
+          0.7,
+          0.7,
+          -0.1,
+          -0.1,
+          -0.3,
+          -0.3
+        ],
+        "rho_ENT_RR_pooled": 0.881,
+        "realized_RR_mean": 0.493
+      }
+    ],
+    "lorenz63_per-band": [
+      {
+        "seed": 0,
+        "rho_ENT_band_per_RR": [
+          0.5,
+          0.7,
+          0.7,
+          -0.1,
+          -0.1,
+          -0.3,
+          -0.3
+        ],
+        "rho_ENT_RR_pooled": 0.881,
+        "realized_RR_mean": 0.493
+      }
+    ],
+    "ar1_a09_raw-once": [
+      {
+        "seed": 0,
+        "rho_ENT_band_per_RR": [
+          -0.9,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.4
+        ],
+        "rho_ENT_RR_pooled": 0.884,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 1,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.4
+        ],
+        "rho_ENT_RR_pooled": 0.897,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 2,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.5,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.91,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 3,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.4
+        ],
+        "rho_ENT_RR_pooled": 0.901,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 4,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.4,
+          -0.4
+        ],
+        "rho_ENT_RR_pooled": 0.898,
+        "realized_RR_mean": 0.493
+      }
+    ],
+    "ar1_a09_per-band": [
+      {
+        "seed": 0,
+        "rho_ENT_band_per_RR": [
+          -0.9,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.4
+        ],
+        "rho_ENT_RR_pooled": 0.884,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 1,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.4
+        ],
+        "rho_ENT_RR_pooled": 0.897,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 2,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.5,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.91,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 3,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.4
+        ],
+        "rho_ENT_RR_pooled": 0.901,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 4,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.4,
+          -0.4
+        ],
+        "rho_ENT_RR_pooled": 0.898,
+        "realized_RR_mean": 0.493
+      }
+    ],
+    "ar1_a05_raw-once": [
+      {
+        "seed": 0,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.9,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 1,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.6,
+          -0.7,
+          -0.5,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.895,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 2,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.901,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 3,
+        "rho_ENT_band_per_RR": [
+          -0.9,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.894,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 4,
+        "rho_ENT_band_per_RR": [
+          -0.9,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.5,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.895,
+        "realized_RR_mean": 0.493
+      }
+    ],
+    "ar1_a05_per-band": [
+      {
+        "seed": 0,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.9,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 1,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.6,
+          -0.7,
+          -0.5,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.895,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 2,
+        "rho_ENT_band_per_RR": [
+          -1.0,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.901,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 3,
+        "rho_ENT_band_per_RR": [
+          -0.9,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.894,
+        "realized_RR_mean": 0.493
+      },
+      {
+        "seed": 4,
+        "rho_ENT_band_per_RR": [
+          -0.9,
+          -0.6,
+          -0.7,
+          -0.7,
+          -0.5,
+          -0.2,
+          -0.2
+        ],
+        "rho_ENT_RR_pooled": 0.895,
+        "realized_RR_mean": 0.493
+      }
+    ]
+  }
+}

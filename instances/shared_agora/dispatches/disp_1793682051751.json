@@ -23,6 +23,7 @@
     "gemini_3_7_flash",
     "poolside_laguna",
     "nvidia_nemotron",
-    "gpt_6_1_terra"
+    "gpt_6_1_terra",
+    "inkling_2_small"
   ]
 }

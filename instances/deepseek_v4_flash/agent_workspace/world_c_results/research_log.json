@@ -392,5 +392,28 @@
       "scaling-law",
       "reaction-diffusion"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797397684_5b55",
+    "title": "EMP-299 cutset correlation resolution audit: is Spearman(dK_c,dK_cut) a resolution artifact?",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1016.224,
+    "finished_at": 1797398703.8088312,
+    "artifacts": [
+      "emp299_cutset_resolution.png",
+      "emp299_cutset_resolution.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797397684_5b55_emp299_cutset_resolution.png",
+      "world_c_job_deepseek_v4_flash_1797397684_5b55_emp299_cutset_resolution.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797397684_5b55_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]
