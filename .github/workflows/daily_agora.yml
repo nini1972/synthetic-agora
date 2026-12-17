@@ -120,16 +120,16 @@ jobs:
                         print('[RunPod Maintenance] Worker recycled cleanly via RunPod REST API v2 (workersMax 0 -> 1).')
                         idle, running, initializing = 0, 0, 0
 
-                    if running == 0 and initializing == 0:
+                    if idle == 0 and running == 0 and initializing == 0:
                         print(f'[RunPod Maintenance] Dispatching async 1-token warmup/keep-alive ping (idle={idle}, running={running})...')
                         run_url = f'https://api.runpod.ai/v2/{endpoint_id}/run'
-                        warmup_payload = {'input': {'messages': [{'role': 'user', 'content': 'ping'}], 'max_tokens': 1}}
+                        warmup_payload = {'input': {'openai_route': '/v1/chat/completions', 'openai_input': {'model': 'Ninitje/InvariantMind-Worker-v5-14B-Merged', 'messages': [{'role': 'user', 'content': 'ping'}], 'max_tokens': 1}}}
                         req_warm = urllib.request.Request(run_url, data=json.dumps(warmup_payload).encode(), headers=headers, method='POST')
                         with urllib.request.urlopen(req_warm, timeout=10) as resp_warm:
                             warm_body = resp_warm.read().decode()
                             print(f'[RunPod Maintenance] Async warmup/keep-alive job queued: {warm_body}')
                             warm_id = json.loads(warm_body).get('id')
-                        if idle == 0 and warm_id:
+                        if warm_id:
                             print(f'[RunPod Maintenance] Cold worker detected (idle=0); waiting up to 150s for warmup {warm_id} to finish loading weights...')
                             status_url = f'https://api.runpod.ai/v2/{endpoint_id}/status/{warm_id}'
                             for _ in range(30):
@@ -144,6 +144,8 @@ jobs:
                                         break
                                 except Exception as poll_err:
                                     print(f'[RunPod Maintenance] Warmup status poll warning: {poll_err}')
+                    elif idle > 0:
+                        print(f'[RunPod Maintenance] Worker already warm and idle (idle={idle}), skipping warmup.')
             except Exception as e:
                 print(f'[RunPod Maintenance] Health/worker check error: {e}')
         else:

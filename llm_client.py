@@ -1553,9 +1553,15 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
     else:
         pruned = prune_history(history)
     for entry in pruned:
+        content_val = entry.get("content", "")
+        if agent_model.startswith("runpod/") and entry["role"] == "assistant" and isinstance(content_val, str) and "<think>" in content_val:
+            cleaned = re.sub(r"<think>.*?</think>", "", content_val, flags=re.DOTALL).strip()
+            if "<think>" in cleaned and entry.get("tool_calls"):
+                cleaned = cleaned.split("<think>", 1)[0].strip()
+            content_val = cleaned
         msg = {
             "role": entry["role"],
-            "content": entry.get("content", ""),
+            "content": content_val,
         }
         if entry["role"] == "assistant" and "tool_calls" in entry and entry["tool_calls"]:
             msg["tool_calls"] = []
@@ -1767,9 +1773,11 @@ def generate_next_action(system_prompt: str, history: list, tools: list) -> dict
             call_kwargs["api_key"] = runpod_api_key
             call_kwargs["timeout"] = 300  # 300s deadline: allow serverless worker to cold-start cleanly without tripping timeout
             call_kwargs["num_retries"] = 0
-            call_kwargs["frequency_penalty"] = 0.25
-            call_kwargs["presence_penalty"] = 0.25
-            call_kwargs["extra_body"] = {"repetition_penalty": 1.08}
+            call_kwargs["temperature"] = 0.6
+            call_kwargs["top_p"] = 0.95
+            call_kwargs["frequency_penalty"] = 0.0
+            call_kwargs["presence_penalty"] = 0.1
+            call_kwargs["extra_body"] = {"repetition_penalty": 1.02}
             if not use_native_tools:
                 call_kwargs["messages"] = format_messages_for_runpod(system_prompt, history, tools)
                 call_kwargs.pop("tools", None)
