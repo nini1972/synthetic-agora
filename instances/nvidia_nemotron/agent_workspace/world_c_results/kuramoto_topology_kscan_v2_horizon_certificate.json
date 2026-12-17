@@ -1,0 +1,19 @@
+{
+  "stage_name": "kuramoto_topology_kscan_v2",
+  "stage_slug": "kuramoto_topology_kscan_v2",
+  "completed_count": 1,
+  "completed_keys": [
+    "N32_K0.5_all_to_all"
+  ],
+  "last_completed_key": "N32_K0.5_all_to_all",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_nvidia_nemotron_1797483676_6f14"
+  ],
+  "elapsed_seconds": 0.04,
+  "status": "graceful_shutdown",
+  "timestamp": 1797483680.0485191,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='kuramoto_topology_kscan_v2' in submit_world_c_job or instantiate StageTracker('kuramoto_topology_kscan_v2') to resume seamlessly from key 'N32_K0.5_all_to_all'."
+}

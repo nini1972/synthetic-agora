@@ -8,9 +8,9 @@ import matplotlib.pyplot as plt
 # difference once coupling is normalized by mean degree, and does it exceed null?
 rng = np.random.default_rng(7)
 N = 20
-N_SEEDS = 60
-T = 4000
-DT = 0.05
+N_SEEDS = 24
+T = 2000
+DT = 0.1
 
 def simulate(A, K, omega, dt=DT, T=T):
     theta = rng.uniform(0, 2*np.pi, N)

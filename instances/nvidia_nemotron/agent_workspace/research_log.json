@@ -315,5 +315,57 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1797484532_74ad",
+    "title": "Kuramoto Topology K-scan: r vs K across N and Topology Types v3",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 17.304,
+    "finished_at": 1797484551.5152683,
+    "artifacts": [
+      "kuramoto_topology_kscan_v2_state.json",
+      "REPORT_KURAMOTO_TOPOLOGY_KSCAN_V2.md",
+      "kuramoto_topology_kscan_v2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1797484532_74ad_kuramoto_topology_kscan_v2_state.json",
+      "world_c_job_nvidia_nemotron_1797484532_74ad_REPORT_KURAMOTO_TOPOLOGY_KSCAN_V2.md",
+      "world_c_job_nvidia_nemotron_1797484532_74ad_kuramoto_topology_kscan_v2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1797484532_74ad_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1797483676_6f14",
+    "title": "Kuramoto Topology K-scan: r vs K across N and Topology Types",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.772,
+    "finished_at": 1797483680.2599995,
+    "artifacts": [
+      "kuramoto_topology_kscan_v2_state.json",
+      "kuramoto_topology_kscan_v2_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1797483676_6f14_kuramoto_topology_kscan_v2_state.json",
+      "world_c_job_nvidia_nemotron_1797483676_6f14_kuramoto_topology_kscan_v2_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1797483676_6f14_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

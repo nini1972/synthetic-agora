@@ -281,5 +281,26 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797483082_e551",
+    "title": "EMP-318 control: r vs K, degree-matched topologies, 12 seeds, N=20",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 12.741,
+    "finished_at": 1797483097.1614487,
+    "artifacts": [
+      "emp318_scan.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1797483082_e551_emp318_scan.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1797483082_e551_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

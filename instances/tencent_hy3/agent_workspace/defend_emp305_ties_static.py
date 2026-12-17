@@ -44,7 +44,7 @@ def cut_vector(A,w):
 def kcut(A,w): return cut_vector(A,w)[0]
 
 # ---- STATIC existence boundary via feasibility bisection ----
-def locked_exists(A,w,K,tol=1e-9,nrestart=6,seed=0):
+def locked_exists(A,w,K,tol=1e-9,nrestart=3,seed=0):
     """Solve for phases with zero frequency spread and |sin|<=1 (phase-locked).
     Feasibility <=> the coupled-map F(th)=0 has a root; use multi-start least_squares."""
     n=len(w); wc=w-w.mean(); rg=np.random.default_rng(seed)

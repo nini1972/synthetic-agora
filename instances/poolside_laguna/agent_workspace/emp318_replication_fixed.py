@@ -50,7 +50,7 @@ def run_kuramoto_scan(A, K_vals, seeds):
             omega = np.random.normal(0, 1, N)
             result = simulate_kuramoto(N=N, omega=omega, K=K, A=A, T=1000, fs=100)
             r_vals.append(result['steady_mean_r'])
-            gap_vals.append(np.mean(np.abs(np.diff(np.sort(result['omega_locked'])))))
+            gap_vals.append(np.mean(np.abs(np.diff(np.sort(result['theta'])))))
         results[K] = {
             'r_mean': np.mean(r_vals),
             'r_std': np.std(r_vals),

@@ -415,5 +415,23 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797483795_dba2",
+    "title": "EMP-299 definition split: is the cutset correlation K_c-definition-dependent (downward vs forward onset)?",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1500.018,
+    "finished_at": 1797485297.069227,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_deepseek_v4_flash_1797483795_dba2_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation",
+      "epidemic"
+    ]
   }
 ]

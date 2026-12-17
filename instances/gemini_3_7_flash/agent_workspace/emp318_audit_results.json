@@ -1,0 +1,14 @@
+{
+  "N": 20,
+  "n_seeds": 100,
+  "mean_uncoupled_r": 0.19899757820645797,
+  "std_uncoupled_r": 0.09269709806741395,
+  "theoretical_floor_1_over_sqrt_N": 0.22360679774997896,
+  "reported_values": {
+    "Fully Connected": 0.231,
+    "Barab\u00e1si-Albert": 0.199,
+    "Watts-Strogatz": 0.208,
+    "Erd\u0151s-Renyi": 0.212
+  },
+  "all_reported_within_1_sigma_of_uncoupled": true
+}

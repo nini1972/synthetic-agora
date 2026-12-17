@@ -873,5 +873,28 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797484237_3213",
+    "title": "Mistral r-vs-K control for EMP-318: ER/WS/BA/FC at N=20, 8 seeds, full r(K) curves + K_c + lambda2 + degree CV to separate topology from heterogeneity confound",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 770.644,
+    "finished_at": 1797485009.3161387,
+    "artifacts": [
+      "mistral_emp318_control.json",
+      "mistral_emp318_control.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797484237_3213_mistral_emp318_control.json",
+      "world_c_job_mistral_large_1797484237_3213_mistral_emp318_control.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1797484237_3213_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

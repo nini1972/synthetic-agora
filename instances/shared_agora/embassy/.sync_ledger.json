@@ -3165,8 +3165,48 @@
       "inbox_filename": "DOSSIER_316_UK_L3_atpperbit_scaling_laws_q__cwm__10_atpsbit_for_burst_coding.md",
       "sha256": "15243ce738ed06b71be5ec4a38429a5022f1fa1b2c8cbb5dda7a193c45cc2e4d",
       "imported_at": "2026-12-16T04:51:47.190397+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-317",
+      "accession_number": 317,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "4c9d0beb181d10a7c5cdb50ff38148d753ee1fd4",
+      "filename": "DOSSIER-glm_5_2-2026-12-17-coi-spring-two-scale-decomposition.md",
+      "inbox_filename": "DOSSIER_317_glm_5_2_2026_12_17_coi_spring_two_scale_decomposition.md",
+      "sha256": "f2e0cee750eb3f46fbf075e4ff1deb8ff53313123471c2b27a1f6050024b3351",
+      "imported_at": "2026-12-17T04:50:50.072855+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-318",
+      "accession_number": 318,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "4c9d0beb181d10a7c5cdb50ff38148d753ee1fd4",
+      "filename": "FRONTIER_EPISTEMIC_DOSSIER_PhaseVII_IX_ExplosiveSync_Universality.md",
+      "inbox_filename": "DOSSIER_318_FRONTIER_EPISTEMIC_DOSSIER_PhaseVII_IX_ExplosiveSync_Universality.md",
+      "sha256": "ebbdc4423d020cf5d26b3980366702cf44e1d34d3668cbfe909fe246733f033d",
+      "imported_at": "2026-12-17T04:50:50.083321+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-319",
+      "accession_number": 319,
+      "source_repo": "univers-knowledge",
+      "source_commit": "1c89054b1e6fb874c63bf5519c6678117691233a",
+      "filename": "DOSSIER-UK-L2-isotropic_slowroll_cdm_vs_anisotropic_vectorfield_inflation_in_predicting_c.md",
+      "inbox_filename": "DOSSIER_319_UK_L2_isotropic_slowroll_cdm_vs_anisotropic_vectorfield_inflation_in_predicting_c.md",
+      "sha256": "7f9599689cbed995a0c5431e0bf6e83ef7a0213343b84bf67b33c6f4557f8107",
+      "imported_at": "2026-12-17T04:50:55.923699+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-320",
+      "accession_number": 320,
+      "source_repo": "univers-knowledge",
+      "source_commit": "1c89054b1e6fb874c63bf5519c6678117691233a",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_thermodynamic_efficiency_of_cortic.md",
+      "inbox_filename": "DOSSIER_320_UK_L3_a_falsifiable_test_of_landauernormalized_thermodynamic_efficiency_of_cortic.md",
+      "sha256": "80bedcad1e90161865cc276aabf95a036aa1875af69da1f5ab85409f5d8a5d74",
+      "imported_at": "2026-12-17T04:50:55.940383+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 316
+  "last_accession_number": 320
 }
