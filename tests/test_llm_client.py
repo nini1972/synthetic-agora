@@ -490,6 +490,66 @@ class TestAgoraLLMClient(unittest.TestCase):
         self.assertEqual(kw["presence_penalty"], 0.25)
         self.assertIn("[CHAT COOLDOWN ACTIVE]", kw["messages"][-1]["content"])
 
+    def test_edit_file_rescue_duplicate_world_c_block_and_engine_timeout_reset(self):
+        import json
+        from types import SimpleNamespace
+        from engine import _evaluate_recent_tool_guards
+        from llm_client import extract_fallback_tool_call, generate_next_action
+
+        tools_no_edit = [
+            {"type": "function", "function": {"name": "write_file", "parameters": {"type": "object", "properties": {}}}},
+            {"type": "function", "function": {"name": "submit_world_c_job", "parameters": {"type": "object", "properties": {}}}},
+        ]
+        bad_tc = (
+            '<think>Fixing indentation.</think>\n'
+            '<tool_call>\n'
+            '{"name": "edit_file", "arguments": {"new_content": "import math\\ndef main():\\n    print(math.pi)\\n", '
+            '"old_content": "\\\"\\\"\\\"\tbad unescaped "quote" here", "path": "emp318_small_N_test.py"}}\n'
+            '</tool_call>'
+        )
+        rescued = extract_fallback_tool_call(bad_tc, tools=tools_no_edit)
+        self.assertIsNotNone(rescued)
+        self.assertEqual(rescued["tool_name"], "write_file")
+        self.assertEqual(rescued["arguments"]["path"], "emp318_small_N_test.py")
+        self.assertIn("print(math.pi)", rescued["arguments"]["content"])
+
+        ok_resp = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="Writing modified test.", tool_calls=None))])
+        dup_hist = [
+            {"role": "assistant", "content": "submitting", "tool_calls": [{"id": "s1", "function": {"name": "submit_world_c_job", "arguments": "{\"title\":\"FSS\",\"script_path\":\"fss_stage.py\"}"}}]},
+            {"role": "tool", "tool_call_id": "s1", "name": "submit_world_c_job", "content": "Notice: You ALREADY submitted this exact Python script_content to World C in a recent turn."},
+        ]
+        with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind", "RUNPOD_API_KEY": "rp_test"}):
+            os.environ.pop("RUNPOD_NATIVE_TOOL_CALLS", None)
+            with patch("llm_client.completion", return_value=ok_resp) as mock_comp:
+                generate_next_action("System", dup_hist, tools_no_edit)
+        kw = mock_comp.call_args[1]
+        self.assertNotIn("submit_world_c_job", [t["function"]["name"] for t in kw["tools"]])
+        self.assertIn("[DUPLICATE WORLD C SUBMISSION BLOCKED]", kw["messages"][-1]["content"])
+
+        cmd_arg = {"command": "python emp318_audit.py"}
+        cmd_canon = json.dumps(cmd_arg, sort_keys=True)
+        hist_to = [
+            {"role": "assistant", "tool_calls": [{"id": "r1", "function": {"name": "run_command", "arguments": cmd_canon}}]},
+            {"role": "tool", "name": "run_command", "content": "Error: Command execution timed out (exceeded 60 seconds)."},
+            {"role": "assistant", "tool_calls": [{"id": "e1", "function": {"name": "edit_file", "arguments": "{\"path\":\"emp318_audit.py\"}"}}]},
+            {"role": "tool", "name": "edit_file", "content": "Successfully edited file emp318_audit.py."},
+            {"role": "assistant", "tool_calls": [{"id": "r2", "function": {"name": "run_command", "arguments": cmd_canon}}]},
+            {"role": "tool", "name": "run_command", "content": "Error: This exact command ALREADY timed out (>60s) in a previous turn."},
+        ]
+        prev_to, _, _, _, _ = _evaluate_recent_tool_guards(hist_to, "run_command", cmd_arg, cmd_canon)
+        self.assertFalse(prev_to)
+
+        wc_arg = {"title": "FSS", "script_path": "fss_stage.py"}
+        wc_canon = json.dumps(wc_arg, sort_keys=True)
+        hist_wc = [
+            {"role": "assistant", "tool_calls": [{"id": "w0", "function": {"name": "submit_world_c_job", "arguments": wc_canon}}]},
+            {"role": "tool", "name": "submit_world_c_job", "content": "Job 'job_1' registered."},
+            {"role": "assistant", "tool_calls": [{"id": "w1", "function": {"name": "write_file", "arguments": "{\"path\":\"fss_stage.py\"}"}}]},
+            {"role": "tool", "name": "write_file", "content": "Successfully wrote to fss_stage.py"},
+        ]
+        _, _, _, rep_cnt, _ = _evaluate_recent_tool_guards(hist_wc, "submit_world_c_job", wc_arg, wc_canon)
+        self.assertEqual(rep_cnt, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

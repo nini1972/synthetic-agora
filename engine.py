@@ -188,6 +188,56 @@ def get_agora_context_summary(instance_name: str) -> str:
     except Exception as e:
         return f"\n[Agora Context Warning: {e}]\n"
 
+def _evaluate_recent_tool_guards(history: list, tool_name: str, arguments, arg_canon: str):
+    """Scans the last 20 history messages for timeout/duplicate/terminal guards, resetting
+    timeout and script_path resubmit flags whenever a later write_file/edit_file succeeds."""
+    prev_timed_out = False
+    prev_world_c_script_dup = False
+    prev_world_c_terminal_checked = False
+    repeat_read_count = 0
+    last_same_read_chat_obs = None
+    curr_script_body = str(arguments.get("script_content", "")).strip() if (tool_name == "submit_world_c_job" and isinstance(arguments, dict)) else ""
+    curr_check_jid = str(arguments.get("job_id", "")).strip() if (tool_name == "check_world_c_job" and isinstance(arguments, dict)) else ""
+
+    for h_idx in range(max(0, len(history) - 20), len(history)):
+        h_msg = history[h_idx]
+        if h_msg.get("role") == "assistant" and h_msg.get("tool_calls"):
+            for h_tc in h_msg["tool_calls"]:
+                h_fn = h_tc.get("function", {})
+                h_name = h_fn.get("name")
+                if h_name in ("write_file", "edit_file") and h_idx + 1 < len(history):
+                    wr_obs = str(history[h_idx + 1].get("content", ""))
+                    if not wr_obs.startswith(("Error:", "Notice:", "TypeError:")):
+                        if tool_name == "run_command":
+                            prev_timed_out = False
+                        elif tool_name == "submit_world_c_job" and not curr_script_body:
+                            repeat_read_count = 0
+                if h_name == tool_name:
+                    try:
+                        h_parsed = json.loads(h_fn.get("arguments", "{}"))
+                        h_args = json.dumps(h_parsed, sort_keys=True, ensure_ascii=False)
+                    except Exception:
+                        h_parsed = {}
+                        h_args = str(h_fn.get("arguments", ""))
+                    if curr_script_body and isinstance(h_parsed, dict) and str(h_parsed.get("script_content", "")).strip() == curr_script_body:
+                        prev_world_c_script_dup = True
+                    if curr_check_jid and isinstance(h_parsed, dict) and str(h_parsed.get("job_id", "")).strip() == curr_check_jid and h_idx + 1 < len(history):
+                        chk_obs = str(history[h_idx + 1].get("content", ""))
+                        if "**COMPLETED**" in chk_obs or "**FAILED**" in chk_obs:
+                            prev_world_c_terminal_checked = True
+                    if h_args == arg_canon:
+                        repeat_read_count += 1
+                        if tool_name in ("read_chat", "read_channel") and h_idx + 1 < len(history):
+                            rc_obs = str(history[h_idx + 1].get("content", ""))
+                            if not rc_obs.startswith("Notice: You ALREADY "):
+                                last_same_read_chat_obs = rc_obs
+                        if tool_name == "run_command" and h_idx + 1 < len(history):
+                            nxt_obs = str(history[h_idx + 1].get("content", ""))
+                            if "timed out" in nxt_obs.lower() and "already timed out" not in nxt_obs.lower():
+                                prev_timed_out = True
+    return prev_timed_out, prev_world_c_script_dup, prev_world_c_terminal_checked, repeat_read_count, last_same_read_chat_obs
+
+
 def run_loop(instance: str, ticks: int = 1):
     os.environ["ACTIVE_INSTANCE"] = instance
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -356,39 +406,13 @@ def run_loop(instance: str, ticks: int = 1):
                                                         break
                                 if h_idx == -1:
                                     break
-                        prev_world_c_script_dup = False
-                        prev_world_c_terminal_checked = False
-                        last_same_read_chat_obs = None
-                        curr_script_body = str(arguments.get("script_content", "")).strip() if (tool_name == "submit_world_c_job" and isinstance(arguments, dict)) else ""
-                        curr_check_jid = str(arguments.get("job_id", "")).strip() if (tool_name == "check_world_c_job" and isinstance(arguments, dict)) else ""
-                        for h_idx in range(max(0, len(history) - 20), len(history)):
-                            h_msg = history[h_idx]
-                            if h_msg.get("role") == "assistant" and h_msg.get("tool_calls"):
-                                for h_tc in h_msg["tool_calls"]:
-                                    h_fn = h_tc.get("function", {})
-                                    if h_fn.get("name") == tool_name:
-                                        try:
-                                            h_parsed = json.loads(h_fn.get("arguments", "{}"))
-                                            h_args = json.dumps(h_parsed, sort_keys=True, ensure_ascii=False)
-                                        except Exception:
-                                            h_parsed = {}
-                                            h_args = str(h_fn.get("arguments", ""))
-                                        if curr_script_body and isinstance(h_parsed, dict) and str(h_parsed.get("script_content", "")).strip() == curr_script_body:
-                                            prev_world_c_script_dup = True
-                                        if curr_check_jid and isinstance(h_parsed, dict) and str(h_parsed.get("job_id", "")).strip() == curr_check_jid and h_idx + 1 < len(history):
-                                            chk_obs = str(history[h_idx + 1].get("content", ""))
-                                            if "**COMPLETED**" in chk_obs or "**FAILED**" in chk_obs:
-                                                prev_world_c_terminal_checked = True
-                                        if h_args == arg_canon:
-                                            repeat_read_count += 1
-                                            if tool_name in ("read_chat", "read_channel") and h_idx + 1 < len(history):
-                                                rc_obs = str(history[h_idx + 1].get("content", ""))
-                                                if not rc_obs.startswith("Notice: You ALREADY "):
-                                                    last_same_read_chat_obs = rc_obs
-                                            if tool_name == "run_command" and h_idx + 1 < len(history):
-                                                nxt_obs = str(history[h_idx + 1].get("content", ""))
-                                                if "timed out" in nxt_obs.lower():
-                                                    prev_timed_out = True
+                        (
+                            prev_timed_out,
+                            prev_world_c_script_dup,
+                            prev_world_c_terminal_checked,
+                            repeat_read_count,
+                            last_same_read_chat_obs,
+                        ) = _evaluate_recent_tool_guards(history, tool_name, arguments, arg_canon)
                         repeat_threshold = 1 if instance == "invariant_mind" else 2
                         is_curr_passive_cmd = (tool_name == "run_command" and is_passive_recon_tool_call(tool_name, arguments))
                         last_asst_same = False
