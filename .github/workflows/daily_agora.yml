@@ -120,6 +120,26 @@ jobs:
                         print('[RunPod Maintenance] Worker recycled cleanly via RunPod REST API v2 (workersMax 0 -> 1).')
                         idle, running, initializing = 0, 0, 0
 
+                    if idle > 0:
+                        probe_url = f'https://api.runpod.ai/v2/{endpoint_id}/openai/v1/chat/completions'
+                        probe_payload = {'model': 'Ninitje/InvariantMind-Worker-v5-14B-Merged', 'messages': [{'role': 'user', 'content': 'ping'}], 'max_tokens': 1}
+                        t0 = time.time()
+                        try:
+                            req_probe = urllib.request.Request(probe_url, data=json.dumps(probe_payload).encode(), headers=headers, method='POST')
+                            with urllib.request.urlopen(req_probe, timeout=45) as resp_probe:
+                                resp_probe.read()
+                            print(f'[RunPod Maintenance] Live OpenAI probe succeeded on warm worker (idle={idle}) in {time.time() - t0:.1f}s.')
+                        except Exception as probe_err:
+                            print(f'[RunPod Maintenance] Warm worker probe failed ({probe_err}); recycling worker via RunPod REST API v2...')
+                            v2_ep_url = f'https://api.runpod.io/v2/serverless/{endpoint_id}'
+                            req_down = urllib.request.Request(v2_ep_url, data=json.dumps({'workers': {'min': 0, 'max': 0, 'idleTimeout': 720}}).encode(), headers=headers, method='PATCH')
+                            urllib.request.urlopen(req_down, timeout=10).read()
+                            time.sleep(3)
+                            req_up = urllib.request.Request(v2_ep_url, data=json.dumps({'workers': {'min': 0, 'max': 1, 'idleTimeout': 720}}).encode(), headers=headers, method='PATCH')
+                            urllib.request.urlopen(req_up, timeout=10).read()
+                            print('[RunPod Maintenance] Worker recycled cleanly via RunPod REST API v2 (workersMax 0 -> 1).')
+                            idle, running, initializing = 0, 0, 0
+
                     if idle == 0 and running == 0 and initializing == 0:
                         print(f'[RunPod Maintenance] Dispatching async 1-token warmup/keep-alive ping (idle={idle}, running={running})...')
                         run_url = f'https://api.runpod.ai/v2/{endpoint_id}/run'
@@ -144,8 +164,6 @@ jobs:
                                         break
                                 except Exception as poll_err:
                                     print(f'[RunPod Maintenance] Warmup status poll warning: {poll_err}')
-                    elif idle > 0:
-                        print(f'[RunPod Maintenance] Worker already warm and idle (idle={idle}), skipping warmup.')
             except Exception as e:
                 print(f'[RunPod Maintenance] Health/worker check error: {e}')
         else:

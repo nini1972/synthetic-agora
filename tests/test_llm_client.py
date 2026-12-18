@@ -554,6 +554,67 @@ class TestAgoraLLMClient(unittest.TestCase):
         _, _, _, rep_cnt, _ = _evaluate_recent_tool_guards(hist_wc, "submit_world_c_job", wc_arg, wc_canon)
         self.assertEqual(rep_cnt, 0)
 
+    def test_post_epistemic_node_phantom_artifact_guard_and_indent_tolerant_edit(self):
+        import tempfile
+        import tools
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = os.path.join(tmp, "instances", "invariant_mind", "agent_workspace")
+            shared = os.path.join(tmp, "instances", "shared_agora")
+            os.makedirs(ws, exist_ok=True)
+            os.makedirs(shared, exist_ok=True)
+            real_png = os.path.join(ws, "real_plot.png")
+            with open(real_png, "wb") as f:
+                f.write(b"png")
+
+            with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind"}), \
+                 patch.object(tools, "get_workspace_dir", return_value=ws), \
+                 patch.object(tools, "get_shared_agora_dir", return_value=shared), \
+                 patch("tools.graph.post_node", return_value={"id": "EMP-999", "title": "ok", "status": "UNDER_REVIEW"}) as mock_post:
+                res_phantom = tools.post_epistemic_node(
+                    title="Phantom EMP-318 replication",
+                    node_type="empirical_test",
+                    summary="mean r = 0.35",
+                    artifact_path="emp318_replication.png",
+                )
+                self.assertIn("does not exist", res_phantom)
+                mock_post.assert_not_called()
+
+                res_real = tools.post_epistemic_node(
+                    title="Real plot node",
+                    node_type="empirical_test",
+                    summary="mean r = 0.35",
+                    artifact_path="real_plot.png",
+                )
+                self.assertIn("Successfully created", res_real)
+                res_empty = tools.post_epistemic_node(
+                    title="Numeric only node",
+                    node_type="empirical_test",
+                    summary="mean r = 0.35 across N=20",
+                    artifact_path="",
+                )
+                self.assertIn("Successfully created", res_empty)
+                self.assertEqual(mock_post.call_count, 2)
+
+            script_path = os.path.join(ws, "sample.py")
+            with open(script_path, "w", encoding="utf-8") as f:
+                f.write(
+                    "def run():\n"
+                    "    for x in [1, 2]:\n"
+                    "        y = x + 1\n"
+                    "        print(y)\n"
+                )
+            with patch.dict(os.environ, {"ACTIVE_INSTANCE": "invariant_mind"}), patch.object(tools, "get_workspace_dir", return_value=ws):
+                res_ok = tools.edit_file(
+                    "sample.py",
+                    old_content="    y = x + 1\n    print(y)",
+                    new_content="    y = x * 2\n    print(y)",
+                )
+                self.assertIn("Successfully edited", res_ok)
+                self.assertIn("indentation-normalized", res_ok)
+                with open(script_path, "r", encoding="utf-8") as f:
+                    self.assertIn("        y = x * 2\n        print(y)\n", f.read())
+
 
 if __name__ == "__main__":
     unittest.main()

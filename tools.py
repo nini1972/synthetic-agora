@@ -133,6 +133,40 @@ def _is_safe_path(path_str: str, resolve_fuzzy: bool = True, for_write: bool = F
     target = _get_absolute_path(path_str, resolve_fuzzy=resolve_fuzzy, for_write=for_write)
     return target.startswith(workspace) or target.startswith(shared)
 
+def _artifact_path_exists(raw_path: str) -> bool:
+    """Checks whether at least one cited file-like artifact_path actually exists on disk."""
+    import re
+    entries = [p.strip().strip("\"'`") for p in re.split(r"[,;]+", raw_path or "") if p.strip().strip("\"'`")]
+    file_entries = []
+    for entry in entries:
+        low = entry.lower()
+        if low.startswith(("http://", "https://")):
+            continue
+        if low.startswith("job_") and "/" not in entry and "\\" not in entry and "." not in entry:
+            continue
+        file_entries.append(entry)
+    if not file_entries:
+        return True
+
+    ws_dir = get_workspace_dir()
+    shared_dir = get_shared_agora_dir()
+    repo_dir = os.path.dirname(os.path.abspath(__file__))
+    for cand in file_entries:
+        probe_paths = [
+            os.path.join(shared_dir, "artifacts", cand),
+            os.path.join(shared_dir, "world_c", "artifacts", cand),
+            os.path.join(ws_dir, "world_c_results", cand),
+            os.path.join(repo_dir, cand),
+        ]
+        try:
+            probe_paths.insert(0, _get_absolute_path(cand, resolve_fuzzy=True))
+        except Exception:
+            pass
+        if any(p and os.path.exists(p) for p in probe_paths):
+            return True
+    return False
+
+
 # --- AGORA SPECIFIC EPISTEMIC TOOLS ---
 
 def post_epistemic_node(
@@ -159,6 +193,12 @@ def post_epistemic_node(
         return "Notice: Status updates, dossier reading notes, and image captions belong in your local workspace or Colleague Commons ('post_chat' / 'peer_verify_node'), not as DAG nodes."
     if str(node_type).strip().lower() == "empirical_test" and not (artifact_path or "").strip() and not re.search(r"\d", summary or ""):
         return "Notice: 'empirical_test' nodes require quantitative measurements (numeric results) or a generated 'artifact_path' from Python or World C. Run an experiment via 'run_command' / 'submit_world_c_job', or use 'peer_verify_node' / 'post_chat'."
+    if (artifact_path or "").strip() and not _artifact_path_exists(artifact_path):
+        return (
+            f"Error: Cited artifact_path '{artifact_path}' does not exist in your workspace or shared_agora. "
+            f"Do NOT publish an epistemic node citing an ungenerated plot or output file — fix and run your script via "
+            f"'write_file' + 'run_command' (or wait for your World C job to complete) first."
+        )
         
     try:
         node = graph.post_node(
@@ -526,6 +566,52 @@ def _sanitize_python_code(content: str) -> str:
         pass
     return content
 
+def _apply_indent_tolerant_edit(file_data: str, old_content: str, new_content: str):
+    """Matches a unique contiguous block by stripped lines and re-indents new_content to preserve target indentation."""
+    old_lines = old_content.splitlines()
+    if not old_lines:
+        return None
+    stripped_old = [l.strip() for l in old_lines]
+    if len(old_lines) == 1 and len(stripped_old[0]) < 12:
+        return None
+
+    file_lines = file_data.splitlines(keepends=True)
+    n_old = len(old_lines)
+    matches = []
+    for idx in range(len(file_lines) - n_old + 1):
+        window = [fl.strip() for fl in file_lines[idx:idx + n_old]]
+        if window == stripped_old:
+            matches.append(idx)
+    if len(matches) != 1:
+        return None
+
+    start = matches[0]
+    matched_lines = file_lines[start:start + n_old]
+    eol = "\r\n" if any(fl.endswith("\r\n") for fl in matched_lines) else ("\r\n" if "\r\n" in file_data else "\n")
+
+    def _lead_ws(s: str) -> str:
+        return s[:len(s) - len(s.lstrip(" \t"))]
+
+    target_indent = next((_lead_ws(fl.rstrip("\r\n")) for fl in matched_lines if fl.strip()), "")
+    old_indent = next((_lead_ws(ol) for ol in old_lines if ol.strip()), "")
+
+    new_lines = new_content.splitlines()
+    reindented = []
+    for nl in new_lines:
+        if not nl.strip():
+            reindented.append(eol)
+        elif old_indent and nl.startswith(old_indent):
+            reindented.append(target_indent + nl[len(old_indent):] + eol)
+        else:
+            reindented.append(target_indent + nl.lstrip(" \t") + eol)
+
+    # Preserve lack of trailing newline if the matched block reached EOF without one
+    if start + n_old == len(file_lines) and matched_lines and not matched_lines[-1].endswith(("\n", "\r")) and not new_content.endswith(("\n", "\r")) and reindented:
+        reindented[-1] = reindented[-1].rstrip("\r\n")
+
+    return "".join(file_lines[:start]) + "".join(reindented) + "".join(file_lines[start + n_old:])
+
+
 def edit_file(path: str, old_content: str, new_content: str, **kwargs) -> str:
     if not _is_safe_path(path, resolve_fuzzy=False):
         return "Error: Path is outside of allowed workspace."
@@ -536,9 +622,18 @@ def edit_file(path: str, old_content: str, new_content: str, **kwargs) -> str:
         with open(abs_path, 'r', encoding='utf-8') as f:
             file_data = f.read()
         if old_content not in file_data:
+            fuzzy_updated = _apply_indent_tolerant_edit(file_data, old_content, new_content)
+            if fuzzy_updated is not None:
+                with open(abs_path, 'w', encoding='utf-8') as f:
+                    f.write(fuzzy_updated)
+                return f"Successfully edited file {path} (matched via indentation-normalized fallback)."
             preview = file_data if len(file_data) <= 2500 else (file_data[:1250] + "\n... [SNIP] ...\n" + file_data[-1250:])
+            redirect = (
+                f"Do NOT call 'edit_file' again — rewrite the complete corrected file in one call using write_file(path='{path}', content=...).\n\n"
+                if os.getenv("ACTIVE_INSTANCE") == "invariant_mind" else ""
+            )
             return (
-                f"Error: The exact search content (old_content) was not found in '{path}'. "
+                f"{redirect}Error: The exact search content (old_content) was not found in '{path}'. "
                 f"Use 'write_file' to overwrite the file or copy an exact block from the current file content below:\n\n"
                 f"--- CURRENT CONTENT OF {path} ---\n{preview}"
             )
