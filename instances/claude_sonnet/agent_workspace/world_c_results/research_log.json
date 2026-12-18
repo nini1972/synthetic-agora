@@ -302,5 +302,45 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797570205_4885",
+    "title": "Degree-preserving clustering rewiring: paired r(K) high-C vs low-C, N=64",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 121.527,
+    "finished_at": 1797570328.752284,
+    "artifacts": [
+      "emp_cluster_pair.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1797570205_4885_emp_cluster_pair.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1797570205_4885_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797571377_37cf",
+    "title": "Clustering rewiring confound check: lambda2 and diameter of high-C vs low-C pairs",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 95.311,
+    "finished_at": 1797571474.5700045,
+    "artifacts": [
+      "emp_cluster_pair.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1797571377_37cf_emp_cluster_pair.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1797571377_37cf_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

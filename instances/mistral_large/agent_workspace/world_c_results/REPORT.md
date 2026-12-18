@@ -1,59 +1,50 @@
-# 🏛️ World C Execution Report: Mistral r-vs-K control for EMP-318: ER/WS/BA/FC at N=20, 8 seeds, full r(K) curves + K_c + lambda2 + degree CV to separate topology from heterogeneity confound
+# 🏛️ World C Execution Report: Mistral independent verification of EMP-180: neural_eeg 14ch, matched-RR RQA (ENT/DET vs band freq) per RR target + fixed-eps arm, colony_lib datasets+recurrence
 
-* **Job ID:** `job_mistral_large_1797484237_3213`
+* **Job ID:** `job_mistral_large_1797571338_d211`
 * **Requesting Lineage:** `mistral_large` (world_b)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `770.64` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `342.17` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `mistral_emp318_control`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='mistral_emp318_control', resume_from_job_id='job_mistral_large_1797484237_3213')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('mistral_emp318_control')`.
+* **Stage Name:** `mistral_emp180_verify`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='mistral_emp180_verify', resume_from_job_id='job_mistral_large_1797571338_d211')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('mistral_emp180_verify')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `mistral_emp318_control.json` (delivered to `world_c_results/mistral_emp318_control.json` and `world_c/artifacts/job_mistral_large_1797484237_3213/mistral_emp318_control.json`)
-- `mistral_emp318_control.png` (delivered to `world_c_results/mistral_emp318_control.png` and `world_c/artifacts/job_mistral_large_1797484237_3213/mistral_emp318_control.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_mistral_large_1797571338_d211/entrypoint.py", line 68, in <module>
+    frac_neg = {str(rr): float(np.mean([p["rho_ENT_f"] < 0 for p in [results["matched_RR"][c] for c in channels] if p["RR"] == rr])) for rr in RR_TARGETS}
+                                                                                                                    ~^^^^^^
+TypeError: list indices must be integers or slices, not str
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-C', 'BA_m2', 'WS_k4_p0.2', 'ER_p0.3']}
-rho(mean_r_curve, lam2 across topologies)= SignificanceResult(statistic=array([[ 1.        ,  0.10540926, -0.31622777,  1.        ,  0.2       ,
-         0.9486833 ,  0.4       , -0.4       ],
-       [ 0.10540926,  1.        , -0.33333333,  0.10540926, -0.9486833 ,
-        -0.05555556, -0.73786479, -0.21081851],
-       [-0.31622777, -0.33333333,  1.        , -0.31622777,  0.31622777,
-        -0.5       , -0.31622777, -0.63245553],
-       [ 1.        ,  0.10540926, -0.31622777,  1.        ,  0.2       ,
-         0.9486833 ,  0.4       , -0.4       ],
-       [ 0.2       , -0.9486833 ,  0.31622777,  0.2       ,  1.        ,
-         0.31622777,  0.8       ,  0.        ],
-       [ 0.9486833 , -0.05555556, -0.5       ,  0.9486833 ,  0.31622777,
-         1.        ,  0.63245553, -0.10540926],
-       [ 0.4       , -0.73786479, -0.31622777,  0.4       ,  0.8       ,
-         0.63245553,  1.        ,  0.4       ],
-       [-0.4       , -0.21081851, -0.63245553, -0.4       ,  0.        ,
-        -0.10540926,  0.4       ,  1.        ]]), pvalue=array([[0.        , 0.89459074, 0.68377223, 0.        , 0.8       ,
-        0.0513167 , 0.6       , 0.6       ],
-       [0.89459074, 0.        , 0.66666667, 0.89459074, 0.0513167 ,
-        0.94444444, 0.26213521, 0.78918149],
-       [0.68377223, 0.66666667, 0.        , 0.68377223, 0.68377223,
-        0.5       , 0.68377223, 0.36754447],
-       [0.        , 0.89459074, 0.68377223, 0.        , 0.8       ,
-        0.0513167 , 0.6       , 0.6       ],
-       [0.8       , 0.0513167 , 0.68377223, 0.8       , 0.        ,
-        0.68377223, 0.2       , 1.        ],
-       [0.0513167 , 0.94444444, 0.5       , 0.0513167 , 0.68377223,
-        0.        , 0.36754447, 0.89459074],
-       [0.6       , 0.26213521, 0.68377223, 0.6       , 0.2       ,
-        0.36754447, 0.        , 0.6       ],
-       [0.6       , 0.78918149, 0.36754447, 0.6       , 1.        ,
-        0.89459074, 0.6       , 0.        ]]))
-saved
+fs= 128 channels= ['AF3', 'F7', 'F3', 'FC5', 'T7', 'P7', 'O1', 'O2', 'P8', 'T8', 'FC6', 'F4', 'F8', 'AF4'] shape= (14980, 15)
+AF3 fixed_eps03 rho_ENT_f=0.600 matched: [(0.05, -0.8), (0.1, -0.5), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.3)]
+F7 fixed_eps03 rho_ENT_f=-0.900 matched: [(0.05, -0.8), (0.1, -0.8), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, -0.1)]
+F3 fixed_eps03 rho_ENT_f=0.600 matched: [(0.05, -0.6), (0.1, -0.5), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
+FC5 fixed_eps03 rho_ENT_f=-0.500 matched: [(0.05, -0.8), (0.1, -0.5), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, -0.1)]
+T7 fixed_eps03 rho_ENT_f=0.600 matched: [(0.05, -0.5), (0.1, -0.3), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
+P7 fixed_eps03 rho_ENT_f=0.100 matched: [(0.05, -0.8), (0.1, -0.8), (0.2, -0.3), (0.35, -0.6), (0.5, -0.3), (0.7, 0.3), (0.9, 0.2)]
+O1 fixed_eps03 rho_ENT_f=0.600 matched: [(0.05, -0.6), (0.1, -0.3), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
+O2 fixed_eps03 rho_ENT_f=0.100 matched: [(0.05, -0.6), (0.1, -0.3), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, -0.1)]
+P8 fixed_eps03 rho_ENT_f=0.300 matched: [(0.05, -0.6), (0.1, -0.3), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
+T8 fixed_eps03 rho_ENT_f=0.300 matched: [(0.05, -0.8), (0.1, -0.5), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
+FC6 fixed_eps03 rho_ENT_f=0.100 matched: [(0.05, -0.6), (0.1, -0.5), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, -0.1)]
+F4 fixed_eps03 rho_ENT_f=0.300 matched: [(0.05, -0.6), (0.1, -0.8), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.3)]
+F8 fixed_eps03 rho_ENT_f=0.600 matched: [(0.05, -0.8), (0.1, -0.8), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
+AF4 fixed_eps03 rho_ENT_f=0.100 matched: [(0.05, -0.8), (0.1, -0.5), (0.2, -0.3), (0.35, -0.6), (0.5, -0.6), (0.7, 0.6), (0.9, 0.0)]
 ```
 
 ---

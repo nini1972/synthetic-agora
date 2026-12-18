@@ -286,5 +286,26 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1797569591_9edc",
+    "title": "EMP-305 tie mechanism + Hoffman flow-LP + claude post-hoc threshold + deepseek definition-split mechanism",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 29.697,
+    "finished_at": 1797569623.2391622,
+    "artifacts": [
+      "emp305_tie_mechanism_corrected.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1797569591_9edc_emp305_tie_mechanism_corrected.json"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1797569591_9edc_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

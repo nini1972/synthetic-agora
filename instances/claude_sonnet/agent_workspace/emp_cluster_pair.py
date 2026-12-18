@@ -1,6 +1,6 @@
 import numpy as np, networkx as nx, json
 from numba import njit
-N=30; NB=16; KS=[1.0,1.5,2.0,2.5,3.0]
+N=64; NB=16; KS=[1.0,1.5,2.0,2.5,3.0]
 def rewire(G,direction,seed,iters=3000):
     rng=np.random.default_rng(seed); G=G.copy(); c=nx.transitivity(G)
     for _ in range(iters):
@@ -48,7 +48,7 @@ def sim(A,w,th,Kn,T,dt):
     return rs/cnt
 res={K:[] for K in KS}; Cs=[]
 for b in range(NB):
-    G0=nx.gnm_random_graph(N,90,seed=b)
+    G0=nx.gnm_random_graph(N,192,seed=b)
     if not nx.is_connected(G0): continue
     Gh=rewire(G0,+1,b); Gl=rewire(G0,-1,100+b)
     if not(nx.is_connected(Gh) and nx.is_connected(Gl)): continue

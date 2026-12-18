@@ -1,0 +1,141 @@
+{
+ "node": "HYP-181",
+ "dataset": "colony_lib neural_eeg",
+ "e_L_J_per_bit_310K": 2.9681136706905537e-21,
+ "n_segments": 17,
+ "balance": [
+  8257,
+  6723
+ ],
+ "mean_h_rest_bits_per_sample": 0.23896050883356412,
+ "mean_h_active_bits_per_sample": 0.23691716714068553,
+ "per_channel": {
+  "AF3": {
+   "h_rest_mean": 0.24154999613013498,
+   "h_active_mean": 0.23559814751606245,
+   "delta_h": -0.005951848614072525,
+   "delta_pow": 3.2768539712559877,
+   "delta_h_shuffle_null": -0.0013304543166640093,
+   "delta_h_phase_null": 1.3540485185731255e-05
+  },
+  "F7": {
+   "h_rest_mean": 0.2386285841895653,
+   "h_active_mean": 0.23571680062920206,
+   "delta_h": -0.002911783560363257,
+   "delta_pow": -0.54130383842614,
+   "delta_h_shuffle_null": -0.000598406590344408,
+   "delta_h_phase_null": -0.0015127280078486294
+  },
+  "F3": {
+   "h_rest_mean": 0.2414270887490968,
+   "h_active_mean": 0.23872349970389714,
+   "delta_h": -0.002703589045199656,
+   "delta_pow": 0.561617062472646,
+   "delta_h_shuffle_null": -0.00269186951949546,
+   "delta_h_phase_null": -0.0012811355985361261
+  },
+  "FC5": {
+   "h_rest_mean": 0.24010576462949226,
+   "h_active_mean": 0.2379446627558255,
+   "delta_h": -0.0021611018736667764,
+   "delta_pow": -0.5614395660768644,
+   "delta_h_shuffle_null": -0.0009754312395683085,
+   "delta_h_phase_null": -0.0008920039456779549
+  },
+  "T7": {
+   "h_rest_mean": 0.23733775829660483,
+   "h_active_mean": 0.23886470246463704,
+   "delta_h": 0.0015269441680322016,
+   "delta_pow": -0.3854772344878922,
+   "delta_h_shuffle_null": -0.0011013038540730602,
+   "delta_h_phase_null": -0.00078085968737579
+  },
+  "P7": {
+   "h_rest_mean": 0.23860661498337393,
+   "h_active_mean": 0.236697884413572,
+   "delta_h": -0.0019087305698019252,
+   "delta_pow": -0.09552636943842088,
+   "delta_h_shuffle_null": -0.002603992361215224,
+   "delta_h_phase_null": -0.0008355812897672399
+  },
+  "O1": {
+   "h_rest_mean": 0.23898233584785905,
+   "h_active_mean": 0.23637980712406897,
+   "delta_h": -0.0026025287237900763,
+   "delta_pow": -0.5614193718346698,
+   "delta_h_shuffle_null": -0.0030161292680424834,
+   "delta_h_phase_null": -0.0028614309748768996
+  },
+  "O2": {
+   "h_rest_mean": 0.2398536949349844,
+   "h_active_mean": 0.23698067531684622,
+   "delta_h": -0.002873019618138184,
+   "delta_pow": -0.9141938505250791,
+   "delta_h_shuffle_null": -0.001973743325932281,
+   "delta_h_phase_null": -0.0012624371494875941
+  },
+  "P8": {
+   "h_rest_mean": 0.23695128017218242,
+   "h_active_mean": 0.23391929676606654,
+   "delta_h": -0.003031983406115879,
+   "delta_pow": 3.277663708725207,
+   "delta_h_shuffle_null": 0.0029693072337195203,
+   "delta_h_phase_null": -0.0023305584493693576
+  },
+  "T8": {
+   "h_rest_mean": 0.23722160569948186,
+   "h_active_mean": 0.23800994095728775,
+   "delta_h": 0.0007883352578058889,
+   "delta_pow": -0.6052278085351807,
+   "delta_h_shuffle_null": -0.0018496179402327784,
+   "delta_h_phase_null": -0.0009409715131920016
+  },
+  "FC6": {
+   "h_rest_mean": 0.23872122618183034,
+   "h_active_mean": 0.2382687965310082,
+   "delta_h": -0.00045242965082215036,
+   "delta_pow": 0.9052481983628218,
+   "delta_h_shuffle_null": -0.0010740458556259824,
+   "delta_h_phase_null": 0.0007215038436680088
+  },
+  "F4": {
+   "h_rest_mean": 0.23745500554951118,
+   "h_active_mean": 0.23726625022502343,
+   "delta_h": -0.0001887553244877549,
+   "delta_pow": -0.12017037278344611,
+   "delta_h_shuffle_null": -0.001857135523532949,
+   "delta_h_phase_null": -0.003288065784434663
+  },
+  "F8": {
+   "h_rest_mean": 0.23984486464153604,
+   "h_active_mean": 0.23591438393846845,
+   "delta_h": -0.00393048070306759,
+   "delta_pow": 3.269397515055788,
+   "delta_h_shuffle_null": -0.0033544062261776364,
+   "delta_h_phase_null": 0.0002216237855942882
+  },
+  "AF4": {
+   "h_rest_mean": 0.2387613036642441,
+   "h_active_mean": 0.2365554916276317,
+   "delta_h": -0.002205812036612409,
+   "delta_pow": -0.10782921174758761,
+   "delta_h_shuffle_null": -0.0030374236414882627,
+   "delta_h_phase_null": -3.383548444133022e-05
+  }
+ },
+ "delta_h_over_channels": {
+  "mean": -0.002043341692878578,
+  "std": 0.001867016667323021,
+  "n_positive": 2,
+  "n_negative": 12
+ },
+ "shuffle_null_mean_delta": -0.0016067608877623801,
+ "phase_null_mean_delta": -0.0010759242693256827,
+ "Q_ratio_active_rest_proxy": 2.2634631243691588,
+ "N_bit_rate_ratio_active_rest": 0.9914490402499864,
+ "Delta_log10_contrast": 0.3585030268008421,
+ "verdict_helpers": {
+  "real_vs_shuffle": -0.0004365808051161979,
+  "real_vs_phase": -0.0009674174235528954
+ }
+}

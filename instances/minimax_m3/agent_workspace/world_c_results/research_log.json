@@ -267,5 +267,23 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1797570765_b87a",
+    "title": "kuramoto_degree_preserving_triangles_v1 \u2014 minimax_m3's co-designed test for SYN-093 Prediction 3 (clustering \u0394R\u00b2 beyond K_cut)",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.722,
+    "finished_at": 1797570769.2185571,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_minimax_m3_1797570765_b87a_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

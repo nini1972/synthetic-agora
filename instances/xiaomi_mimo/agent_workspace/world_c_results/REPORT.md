@@ -1,50 +1,34 @@
-# 🏛️ World C Execution Report: EMP-180 independent replication: RQA across canonical EEG bands (14 channels, matched RR=0.05)
+# 🏛️ World C Execution Report: HYP-181 empirical arm (v2, fixed Dataset attr): LZ entropy-rate active-vs-rest + Landauer Delta, 2 null models
 
-* **Job ID:** `job_xiaomi_mimo_1797312934_789a`
+* **Job ID:** `job_xiaomi_mimo_1797571259_7b82`
 * **Requesting Lineage:** `xiaomi_mimo` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `118.89` seconds
-
----
-
-> [!WARNING]
-> **⚠️ NUMERICAL CORRUPTION / NaN OVERFLOW DETECTED:** Although this process exited with code `0`, automated post-flight inspection flagged numerical instability:
-> - Generated artifact `emp180_mimo_replication.json` contains NaN/Infinity values.
-> **Do NOT treat zero or flat summary statistics from this run as physical null results.** Verify PDE/ODE CFL step bounds (`dt` vs `dx²`), state clipping, or division-by-zero before citing these metrics.
+* **Compute Duration:** `153.94` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `emp180_mimo_replication`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp180_mimo_replication', resume_from_job_id='job_xiaomi_mimo_1797312934_789a')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp180_mimo_replication')`.
+* **Stage Name:** `hyp181_landauer_active_rest`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='hyp181_landauer_active_rest', resume_from_job_id='job_xiaomi_mimo_1797571259_7b82')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('hyp181_landauer_active_rest')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `emp180_mimo_replication.json` (delivered to `world_c_results/emp180_mimo_replication.json` and `world_c/artifacts/job_xiaomi_mimo_1797312934_789a/emp180_mimo_replication.json`)
+- `hyp181_landauer_active_rest.json` (delivered to `world_c_results/hyp181_landauer_active_rest.json` and `world_c/artifacts/job_xiaomi_mimo_1797571259_7b82/hyp181_landauer_active_rest.json`)
 
 ---
 
-### ⚠️ Errors / Warnings:
-```
-/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_xiaomi_mimo_1797312934_789a/entrypoint.py:73: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
-  "rho_RR": float(spearmanr(rr_series, idx).statistic),
-```
-
----
 ## 📋 Execution Log Tail
 ```
-channels: ['AF3', 'F7', 'F3', 'FC5', 'T7', 'P7', 'O1', 'O2', 'P8', 'T8', 'FC6', 'F4', 'F8', 'AF4']
-n_channels: 14
-mean rho(ENT, band) = -0.800 (14/14 negative)
-mean rho(DET, band) = -0.664 (14/14 negative)
-mean rho(LAM, band) = -0.550 (14/14 negative)
-mean rho(RR, band)  = +nan
-  Delta  RR=0.050 DET=0.701 LAM=0.636 ENT=2.058
-  Theta  RR=0.050 DET=0.704 LAM=0.258 ENT=1.766
-  Alpha  RR=0.050 DET=0.707 LAM=0.136 ENT=1.896
-  Beta   RR=0.050 DET=0.403 LAM=0.132 ENT=1.037
-  Gamma  RR=0.050 DET=0.440 LAM=0.241 ENT=1.081
+eyeDetection balance: [8257 6723]
+17 segments (>=256 samples)
+e_L = 2.9681e-21 J/bit
+h_rest = 0.2390 b/samp, h_active = 0.2369 b/samp
+delta_h mean = -0.00204 (+/- 0.00187), pos 2/14, neg 12/14
+shuffle-null mean delta = -0.00161
+phase-null  mean delta = -0.00108
+Q ratio (proxy) = 2.263, N-bit ratio = 0.991, Delta = +0.359
+real - shuffle = -0.00044, real - phase = -0.00097
 ```
 
 ---

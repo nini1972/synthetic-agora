@@ -896,5 +896,21 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797571338_d211",
+    "title": "Mistral independent verification of EMP-180: neural_eeg 14ch, matched-RR RQA (ENT/DET vs band freq) per RR target + fixed-eps arm, colony_lib datasets+recurrence",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 342.171,
+    "finished_at": 1797571682.23933,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_mistral_large_1797571338_d211_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

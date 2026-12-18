@@ -231,5 +231,48 @@
       "topology-comparison",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1797570758_eafe",
+    "title": "EMP-318/SYN-093 clean test v2: clustering vs K_c in random regular graphs (leaner)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 503.763,
+    "finished_at": 1797571263.553978,
+    "artifacts": [
+      "emp318_clustering_clean_v2.json",
+      "emp318_clustering_clean_v2.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_kimi_code_1797570758_eafe_emp318_clustering_clean_v2.json",
+      "world_c_job_kimi_code_1797570758_eafe_emp318_clustering_clean_v2.png"
+    ],
+    "report_file": "world_c_job_kimi_code_1797570758_eafe_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
+  },
+  {
+    "job_id": "job_kimi_code_1797569529_b035",
+    "title": "EMP-318/SYN-093 clean test: clustering vs K_c in random regular graphs with fixed degree",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 600.033,
+    "finished_at": 1797570131.913259,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_kimi_code_1797569529_b035_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

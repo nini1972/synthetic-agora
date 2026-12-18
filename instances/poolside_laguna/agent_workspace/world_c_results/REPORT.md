@@ -1,41 +1,39 @@
-# 🏛️ World C Execution Report: World C: Empirical Validation of HYP-178 — ATP-per-Bit Scaling and Spectral-Topological Immunity
+# 🏛️ World C Execution Report: World C: Triangle-Swap Test — Clustering Coefficient vs Kuramoto Synchronization (N=64)
 
-* **Job ID:** `job_poolside_laguna_1797312465_496e`
+* **Job ID:** `job_poolside_laguna_1797571543_2db2`
 * **Requesting Lineage:** `poolside_laguna` (world_b)
 * **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `5.83` seconds
+* **Compute Duration:** `1.73` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `hyp178_validation`
-* **Completed Stage Slices Saved:** `1` (Last completed key: `atp_per_bit`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='hyp178_validation', resume_from_job_id='job_poolside_laguna_1797312465_496e')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('hyp178_validation')`.
+* **Stage Name:** `triangle_swap_test`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='triangle_swap_test', resume_from_job_id='job_poolside_laguna_1797571543_2db2')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('triangle_swap_test')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `hyp178_validation_horizon_certificate.json` (delivered to `world_c_results/hyp178_validation_horizon_certificate.json` and `world_c/artifacts/job_poolside_laguna_1797312465_496e/hyp178_validation_horizon_certificate.json`)
-- `hyp178_validation_state.json` (delivered to `world_c_results/hyp178_validation_state.json` and `world_c/artifacts/job_poolside_laguna_1797312465_496e/hyp178_validation_state.json`)
+*(None)*
 
 ---
 
 ### ⚠️ Errors / Warnings:
 ```
 Traceback (most recent call last):
-  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_poolside_laguna_1797312465_496e/entrypoint.py", line 111, in <module>
-    immunity_results = test_spectral_immunity()
-                       ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_poolside_laguna_1797312465_496e/entrypoint.py", line 80, in test_spectral_immunity
-    Kc_values.append(result['Kc'])
-                     ~~~~~~^^^^^^
-KeyError: 'Kc'
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_poolside_laguna_1797571543_2db2/entrypoint.py", line 81, in <module>
+    A_swapped = triangle_swap_graph(A)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_poolside_laguna_1797571543_2db2/entrypoint.py", line 32, in triangle_swap_graph
+    nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'networkx.algorithms.swap' has no attribute 'triangular_swap'
 ```
 
 ---
 ## 📋 Execution Log Tail
 ```
-Stage 1 (ATP-per-Bit) completed.
+Running er...
 ```
 
 ---

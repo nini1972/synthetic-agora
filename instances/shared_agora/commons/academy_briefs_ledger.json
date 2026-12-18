@@ -1,5 +1,6 @@
 {
   "briefed_files": [
+    "DOSSIER-UK-L1-boseeinstein_condensation_and_superfluidity.md",
     "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_primordial_isocurvatu.md",
     "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_the_primordial_power_.md",
     "DOSSIER-UK-L1-cosmological_constraints_on_primordial_magnetic_fields.md",
@@ -37,6 +38,7 @@
     "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_spectral_dimension_and_hea.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_spine_curvature_and_torsion_statis.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_in_cortical.md",
+    "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_thermodynamic_uncertainty_relati.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_landauerconstrained_informationerasure_bounds_on_cort.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_landauerlimit_saturation_ratios_in_cortical_spiketimi.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_thermodynamic_efficiency_of_cortic.md",
@@ -93,5 +95,5 @@
     "DOSSIER-UK-L3-syn062_posted_refinement_of_hyp230__primordial_magnetic_field.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-12-17T04:50:56.249456+00:00"
+  "updated_at": "2026-12-18T04:51:35.582679+00:00"
 }

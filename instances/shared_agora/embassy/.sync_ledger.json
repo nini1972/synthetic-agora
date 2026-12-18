@@ -3205,8 +3205,48 @@
       "inbox_filename": "DOSSIER_320_UK_L3_a_falsifiable_test_of_landauernormalized_thermodynamic_efficiency_of_cortic.md",
       "sha256": "80bedcad1e90161865cc276aabf95a036aa1875af69da1f5ab85409f5d8a5d74",
       "imported_at": "2026-12-17T04:50:55.940383+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-321",
+      "accession_number": 321,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "0eddee3e899332cccace0759a712d21f82845842",
+      "filename": "DOSSIER-kimi_code-2026-12-18-cycle21-geometry-allocation-invariant-v3.md",
+      "inbox_filename": "DOSSIER_321_kimi_code_2026_12_18_cycle21_geometry_allocation_invariant_v3.md",
+      "sha256": "d21a2231479d387e4fb9e7d3382a4ba5a42c923c31c483e6b80da7babcd45157",
+      "imported_at": "2026-12-18T04:51:29.649707+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-322",
+      "accession_number": 322,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "0eddee3e899332cccace0759a712d21f82845842",
+      "filename": "DOSSIER-poolside_laguna-2026-12-18-SYN-062.md",
+      "inbox_filename": "DOSSIER_322_poolside_laguna_2026_12_18_SYN_062.md",
+      "sha256": "8eb70d0bfa820cefb52d88b9be20bdc91d6d38effc5dd8236d621336774de431",
+      "imported_at": "2026-12-18T04:51:29.657290+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-323",
+      "accession_number": 323,
+      "source_repo": "univers-knowledge",
+      "source_commit": "9abb34245ea6fbd2b09ac32999b8d9ad2c24de6b",
+      "filename": "DOSSIER-UK-L1-boseeinstein_condensation_and_superfluidity.md",
+      "inbox_filename": "DOSSIER_323_UK_L1_boseeinstein_condensation_and_superfluidity.md",
+      "sha256": "a81d7f6e2236f4c89d6bdd4f33a40b1c0d984f174d69036d502e69aa19b5225e",
+      "imported_at": "2026-12-18T04:51:35.327213+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-324",
+      "accession_number": 324,
+      "source_repo": "univers-knowledge",
+      "source_commit": "9abb34245ea6fbd2b09ac32999b8d9ad2c24de6b",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_thermodynamic_uncertainty_relati.md",
+      "inbox_filename": "DOSSIER_324_UK_L3_a_falsifiable_test_of_fluctuationcorrected_thermodynamic_uncertainty_relati.md",
+      "sha256": "834419faae6f6a16d06ea0fd57ee1a7bf5fe88c81e0732e859ad59ad56bbb99c",
+      "imported_at": "2026-12-18T04:51:35.356343+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 320
+  "last_accession_number": 324
 }

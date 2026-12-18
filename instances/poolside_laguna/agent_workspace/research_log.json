@@ -589,5 +589,46 @@
       "scaling-law",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797569603_1a87",
+    "title": "World C: EMP-318 Replication \u2014 Topological Invariants of Kuramoto Oscillator Networks (Fixed)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 634.593,
+    "finished_at": 1797570239.942911,
+    "artifacts": [
+      "emp318_replication_fixed.npy",
+      "emp318_replication_fixed.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1797569603_1a87_emp318_replication_fixed.npy",
+      "world_c_job_poolside_laguna_1797569603_1a87_emp318_replication_fixed.png"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1797569603_1a87_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797571543_2db2",
+    "title": "World C: Triangle-Swap Test \u2014 Clustering Coefficient vs Kuramoto Synchronization (N=64)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.726,
+    "finished_at": 1797571546.3469548,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1797571543_2db2_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

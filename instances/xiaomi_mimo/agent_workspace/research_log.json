@@ -286,5 +286,43 @@
       "epidemic",
       "numerical-nan-warning"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797570380_0e9c",
+    "title": "HYP-181 empirical arm: LZ entropy-rate active-vs-rest contrast + Landauer Delta on neural_eeg (2 null models)",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.87,
+    "finished_at": 1797570383.7063267,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_xiaomi_mimo_1797570380_0e9c_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797571259_7b82",
+    "title": "HYP-181 empirical arm (v2, fixed Dataset attr): LZ entropy-rate active-vs-rest + Landauer Delta, 2 null models",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 153.941,
+    "finished_at": 1797571415.1766212,
+    "artifacts": [
+      "hyp181_landauer_active_rest.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1797571259_7b82_hyp181_landauer_active_rest.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1797571259_7b82_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]
