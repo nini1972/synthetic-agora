@@ -1,0 +1,838 @@
+{
+ "quick": false,
+ "seed": 777,
+ "spec_ok": true,
+ "seconds": 50.6,
+ "lambda_max_A": {
+  "G1": 2.5035,
+  "G2": 2.5243,
+  "d": -0.0208
+ },
+ "lambda_max_Wsym": {
+  "G1": 1.0,
+  "G2": 1.0,
+  "d": 0.0
+ },
+ "protocol_A_downward_loss_of_lock": {
+  "n_valid": 40,
+  "spearman": 0.9725,
+  "pearson": 0.9893,
+  "sign_agree": "33/40",
+  "bound_viol": "6/40",
+  "mean_abs_dKc": 0.237,
+  "mean_abs_dKcut": 0.25,
+  "rows": [
+   {
+    "draw": 0,
+    "Kc_G1": 0.6,
+    "Kc_G2": 1.0,
+    "dKc": 0.4,
+    "Kcut_G1": 0.6038,
+    "Kcut_G2": 1.0085,
+    "dKcut": 0.4047,
+    "viol": false
+   },
+   {
+    "draw": 1,
+    "Kc_G1": 1.24,
+    "Kc_G2": 0.89,
+    "dKc": -0.35,
+    "Kcut_G1": 1.2134,
+    "Kcut_G2": 0.8696,
+    "dKcut": -0.3438,
+    "viol": false
+   },
+   {
+    "draw": 2,
+    "Kc_G1": 0.7,
+    "Kc_G2": 0.81,
+    "dKc": 0.11,
+    "Kcut_G1": 0.7035,
+    "Kcut_G2": 0.7913,
+    "dKcut": 0.0878,
+    "viol": false
+   },
+   {
+    "draw": 3,
+    "Kc_G1": 1.43,
+    "Kc_G2": 1.49,
+    "dKc": 0.06,
+    "Kcut_G1": 1.427,
+    "Kcut_G2": 1.427,
+    "dKcut": 0.0,
+    "viol": false
+   },
+   {
+    "draw": 4,
+    "Kc_G1": 0.88,
+    "Kc_G2": 0.58,
+    "dKc": -0.3,
+    "Kcut_G1": 0.8506,
+    "Kcut_G2": 0.5101,
+    "dKcut": -0.3405,
+    "viol": false
+   },
+   {
+    "draw": 5,
+    "Kc_G1": 0.56,
+    "Kc_G2": 0.39,
+    "dKc": -0.17,
+    "Kcut_G1": 0.5392,
+    "Kcut_G2": 0.3595,
+    "dKcut": -0.1797,
+    "viol": false
+   },
+   {
+    "draw": 6,
+    "Kc_G1": 0.46,
+    "Kc_G2": 0.4,
+    "dKc": -0.06,
+    "Kcut_G1": 0.453,
+    "Kcut_G2": 0.3598,
+    "dKcut": -0.0932,
+    "viol": false
+   },
+   {
+    "draw": 7,
+    "Kc_G1": 1.13,
+    "Kc_G2": 1.17,
+    "dKc": 0.04,
+    "Kcut_G1": 1.0498,
+    "Kcut_G2": 1.1776,
+    "dKcut": 0.1277,
+    "viol": false
+   },
+   {
+    "draw": 8,
+    "Kc_G1": 0.6,
+    "Kc_G2": 1.12,
+    "dKc": 0.52,
+    "Kcut_G1": 0.6082,
+    "Kcut_G2": 1.1423,
+    "dKcut": 0.5341,
+    "viol": true
+   },
+   {
+    "draw": 9,
+    "Kc_G1": 1.0,
+    "Kc_G2": 1.17,
+    "dKc": 0.17,
+    "Kcut_G1": 0.8777,
+    "Kcut_G2": 1.1758,
+    "dKcut": 0.2981,
+    "viol": false
+   },
+   {
+    "draw": 10,
+    "Kc_G1": 0.39,
+    "Kc_G2": 0.73,
+    "dKc": 0.34,
+    "Kcut_G1": 0.3678,
+    "Kcut_G2": 0.7357,
+    "dKcut": 0.3678,
+    "viol": false
+   },
+   {
+    "draw": 11,
+    "Kc_G1": 0.66,
+    "Kc_G2": 1.1,
+    "dKc": 0.44,
+    "Kcut_G1": 0.6185,
+    "Kcut_G2": 1.0901,
+    "dKcut": 0.4715,
+    "viol": false
+   },
+   {
+    "draw": 12,
+    "Kc_G1": 1.02,
+    "Kc_G2": 1.0,
+    "dKc": -0.02,
+    "Kcut_G1": 1.0138,
+    "Kcut_G2": 0.9648,
+    "dKcut": -0.049,
+    "viol": false
+   },
+   {
+    "draw": 13,
+    "Kc_G1": 1.1,
+    "Kc_G2": 1.02,
+    "dKc": -0.08,
+    "Kcut_G1": 0.9868,
+    "Kcut_G2": 0.9868,
+    "dKcut": 0.0,
+    "viol": false
+   },
+   {
+    "draw": 14,
+    "Kc_G1": 0.85,
+    "Kc_G2": 0.98,
+    "dKc": 0.13,
+    "Kcut_G1": 0.7779,
+    "Kcut_G2": 0.9355,
+    "dKcut": 0.1576,
+    "viol": false
+   },
+   {
+    "draw": 15,
+    "Kc_G1": 1.17,
+    "Kc_G2": 2.19,
+    "dKc": 1.02,
+    "Kcut_G1": 1.0963,
+    "Kcut_G2": 2.1925,
+    "dKcut": 1.0963,
+    "viol": false
+   },
+   {
+    "draw": 16,
+    "Kc_G1": 1.1,
+    "Kc_G2": 1.07,
+    "dKc": -0.03,
+    "Kcut_G1": 1.0068,
+    "Kcut_G2": 1.0314,
+    "dKcut": 0.0245,
+    "viol": false
+   },
+   {
+    "draw": 17,
+    "Kc_G1": 0.69,
+    "Kc_G2": 1.05,
+    "dKc": 0.36,
+    "Kcut_G1": 0.6877,
+    "Kcut_G2": 1.0737,
+    "dKcut": 0.386,
+    "viol": true
+   },
+   {
+    "draw": 18,
+    "Kc_G1": 0.92,
+    "Kc_G2": 1.0,
+    "dKc": 0.08,
+    "Kcut_G1": 0.9208,
+    "Kcut_G2": 1.0087,
+    "dKcut": 0.0879,
+    "viol": false
+   },
+   {
+    "draw": 19,
+    "Kc_G1": 0.95,
+    "Kc_G2": 0.9,
+    "dKc": -0.05,
+    "Kcut_G1": 0.9012,
+    "Kcut_G2": 0.9012,
+    "dKcut": 0.0,
+    "viol": false
+   },
+   {
+    "draw": 20,
+    "Kc_G1": 0.84,
+    "Kc_G2": 0.79,
+    "dKc": -0.05,
+    "Kcut_G1": 0.772,
+    "Kcut_G2": 0.772,
+    "dKcut": 0.0,
+    "viol": false
+   },
+   {
+    "draw": 21,
+    "Kc_G1": 1.11,
+    "Kc_G2": 0.94,
+    "dKc": -0.17,
+    "Kcut_G1": 0.9645,
+    "Kcut_G2": 0.9133,
+    "dKcut": -0.0512,
+    "viol": false
+   },
+   {
+    "draw": 22,
+    "Kc_G1": 0.49,
+    "Kc_G2": 0.58,
+    "dKc": 0.09,
+    "Kcut_G1": 0.4618,
+    "Kcut_G2": 0.5855,
+    "dKcut": 0.1236,
+    "viol": false
+   },
+   {
+    "draw": 23,
+    "Kc_G1": 1.46,
+    "Kc_G2": 1.04,
+    "dKc": -0.42,
+    "Kcut_G1": 1.4353,
+    "Kcut_G2": 1.0082,
+    "dKcut": -0.4272,
+    "viol": false
+   },
+   {
+    "draw": 24,
+    "Kc_G1": 0.78,
+    "Kc_G2": 0.76,
+    "dKc": -0.02,
+    "Kcut_G1": 0.7382,
+    "Kcut_G2": 0.7711,
+    "dKcut": 0.0329,
+    "viol": false
+   },
+   {
+    "draw": 25,
+    "Kc_G1": 0.75,
+    "Kc_G2": 1.26,
+    "dKc": 0.51,
+    "Kcut_G1": 0.6665,
+    "Kcut_G2": 1.2813,
+    "dKcut": 0.6147,
+    "viol": true
+   },
+   {
+    "draw": 26,
+    "Kc_G1": 0.66,
+    "Kc_G2": 1.12,
+    "dKc": 0.46,
+    "Kcut_G1": 0.6089,
+    "Kcut_G2": 1.1268,
+    "dKcut": 0.5179,
+    "viol": false
+   },
+   {
+    "draw": 27,
+    "Kc_G1": 1.06,
+    "Kc_G2": 1.09,
+    "dKc": 0.03,
+    "Kcut_G1": 1.0174,
+    "Kcut_G2": 1.1119,
+    "dKcut": 0.0944,
+    "viol": true
+   },
+   {
+    "draw": 28,
+    "Kc_G1": 0.73,
+    "Kc_G2": 1.0,
+    "dKc": 0.27,
+    "Kcut_G1": 0.6379,
+    "Kcut_G2": 1.0262,
+    "dKcut": 0.3883,
+    "viol": true
+   },
+   {
+    "draw": 29,
+    "Kc_G1": 1.07,
+    "Kc_G2": 1.03,
+    "dKc": -0.04,
+    "Kcut_G1": 0.9904,
+    "Kcut_G2": 1.0017,
+    "dKcut": 0.0114,
+    "viol": false
+   },
+   {
+    "draw": 30,
+    "Kc_G1": 0.44,
+    "Kc_G2": 0.56,
+    "dKc": 0.12,
+    "Kcut_G1": 0.4436,
+    "Kcut_G2": 0.5111,
+    "dKcut": 0.0675,
+    "viol": false
+   },
+   {
+    "draw": 31,
+    "Kc_G1": 0.69,
+    "Kc_G2": 1.09,
+    "dKc": 0.4,
+    "Kcut_G1": 0.6568,
+    "Kcut_G2": 1.0983,
+    "dKcut": 0.4415,
+    "viol": false
+   },
+   {
+    "draw": 32,
+    "Kc_G1": 1.48,
+    "Kc_G2": 1.15,
+    "dKc": -0.33,
+    "Kcut_G1": 1.4632,
+    "Kcut_G2": 1.1519,
+    "dKcut": -0.3113,
+    "viol": false
+   },
+   {
+    "draw": 33,
+    "Kc_G1": 0.68,
+    "Kc_G2": 1.16,
+    "dKc": 0.48,
+    "Kcut_G1": 0.6577,
+    "Kcut_G2": 1.1358,
+    "dKcut": 0.4781,
+    "viol": false
+   },
+   {
+    "draw": 34,
+    "Kc_G1": 1.04,
+    "Kc_G2": 0.75,
+    "dKc": -0.29,
+    "Kcut_G1": 0.901,
+    "Kcut_G2": 0.6665,
+    "dKcut": -0.2345,
+    "viol": false
+   },
+   {
+    "draw": 35,
+    "Kc_G1": 0.34,
+    "Kc_G2": 0.3,
+    "dKc": -0.04,
+    "Kcut_G1": 0.3508,
+    "Kcut_G2": 0.281,
+    "dKcut": -0.0697,
+    "viol": false
+   },
+   {
+    "draw": 36,
+    "Kc_G1": 1.16,
+    "Kc_G2": 1.48,
+    "dKc": 0.32,
+    "Kcut_G1": 1.0778,
+    "Kcut_G2": 1.486,
+    "dKcut": 0.4082,
+    "viol": false
+   },
+   {
+    "draw": 37,
+    "Kc_G1": 1.18,
+    "Kc_G2": 1.11,
+    "dKc": -0.07,
+    "Kcut_G1": 1.1583,
+    "Kcut_G2": 1.1194,
+    "dKcut": -0.039,
+    "viol": false
+   },
+   {
+    "draw": 38,
+    "Kc_G1": 1.73,
+    "Kc_G2": 1.28,
+    "dKc": -0.45,
+    "Kcut_G1": 1.7168,
+    "Kcut_G2": 1.3037,
+    "dKcut": -0.4131,
+    "viol": true
+   },
+   {
+    "draw": 39,
+    "Kc_G1": 1.19,
+    "Kc_G2": 1.01,
+    "dKc": -0.18,
+    "Kcut_G1": 1.1848,
+    "Kcut_G2": 0.9587,
+    "dKcut": -0.2261,
+    "viol": false
+   }
+  ]
+ },
+ "protocol_B_forward_restart_onset": {
+  "n_valid": 40,
+  "spearman": 0.9676,
+  "pearson": 0.9859,
+  "sign_agree": "32/40",
+  "bound_viol": "7/40",
+  "mean_abs_dKc": 0.237,
+  "mean_abs_dKcut": 0.25,
+  "rows": [
+   {
+    "draw": 0,
+    "Kc_G1": 0.62,
+    "Kc_G2": 1.0,
+    "dKc": 0.38,
+    "Kcut_G1": 0.6038,
+    "Kcut_G2": 1.0085,
+    "dKcut": 0.4047,
+    "viol": false
+   },
+   {
+    "draw": 1,
+    "Kc_G1": 1.24,
+    "Kc_G2": 0.9,
+    "dKc": -0.34,
+    "Kcut_G1": 1.2134,
+    "Kcut_G2": 0.8696,
+    "dKcut": -0.3438,
+    "viol": false
+   },
+   {
+    "draw": 2,
+    "Kc_G1": 0.72,
+    "Kc_G2": 0.82,
+    "dKc": 0.1,
+    "Kcut_G1": 0.7035,
+    "Kcut_G2": 0.7913,
+    "dKcut": 0.0878,
+    "viol": false
+   },
+   {
+    "draw": 3,
+    "Kc_G1": 1.42,
+    "Kc_G2": 1.5,
+    "dKc": 0.08,
+    "Kcut_G1": 1.427,
+    "Kcut_G2": 1.427,
+    "dKcut": 0.0,
+    "viol": false
+   },
+   {
+    "draw": 4,
+    "Kc_G1": 0.88,
+    "Kc_G2": 0.6,
+    "dKc": -0.28,
+    "Kcut_G1": 0.8506,
+    "Kcut_G2": 0.5101,
+    "dKcut": -0.3405,
+    "viol": false
+   },
+   {
+    "draw": 5,
+    "Kc_G1": 0.56,
+    "Kc_G2": 0.4,
+    "dKc": -0.16,
+    "Kcut_G1": 0.5392,
+    "Kcut_G2": 0.3595,
+    "dKcut": -0.1797,
+    "viol": false
+   },
+   {
+    "draw": 6,
+    "Kc_G1": 0.46,
+    "Kc_G2": 0.4,
+    "dKc": -0.06,
+    "Kcut_G1": 0.453,
+    "Kcut_G2": 0.3598,
+    "dKcut": -0.0932,
+    "viol": false
+   },
+   {
+    "draw": 7,
+    "Kc_G1": 1.14,
+    "Kc_G2": 1.18,
+    "dKc": 0.04,
+    "Kcut_G1": 1.0498,
+    "Kcut_G2": 1.1776,
+    "dKcut": 0.1277,
+    "viol": false
+   },
+   {
+    "draw": 8,
+    "Kc_G1": 0.62,
+    "Kc_G2": 1.14,
+    "dKc": 0.52,
+    "Kcut_G1": 0.6082,
+    "Kcut_G2": 1.1423,
+    "dKcut": 0.5341,
+    "viol": false
+   },
+   {
+    "draw": 9,
+    "Kc_G1": 1.02,
+    "Kc_G2": 1.18,
+    "dKc": 0.16,
+    "Kcut_G1": 0.8777,
+    "Kcut_G2": 1.1758,
+    "dKcut": 0.2981,
+    "viol": false
+   },
+   {
+    "draw": 10,
+    "Kc_G1": 0.4,
+    "Kc_G2": 0.74,
+    "dKc": 0.34,
+    "Kcut_G1": 0.3678,
+    "Kcut_G2": 0.7357,
+    "dKcut": 0.3678,
+    "viol": false
+   },
+   {
+    "draw": 11,
+    "Kc_G1": 0.66,
+    "Kc_G2": 1.1,
+    "dKc": 0.44,
+    "Kcut_G1": 0.6185,
+    "Kcut_G2": 1.0901,
+    "dKcut": 0.4715,
+    "viol": false
+   },
+   {
+    "draw": 12,
+    "Kc_G1": 1.0,
+    "Kc_G2": 1.0,
+    "dKc": 0.0,
+    "Kcut_G1": 1.0138,
+    "Kcut_G2": 0.9648,
+    "dKcut": -0.049,
+    "viol": false
+   },
+   {
+    "draw": 13,
+    "Kc_G1": 1.1,
+    "Kc_G2": 1.04,
+    "dKc": -0.06,
+    "Kcut_G1": 0.9868,
+    "Kcut_G2": 0.9868,
+    "dKcut": 0.0,
+    "viol": false
+   },
+   {
+    "draw": 14,
+    "Kc_G1": 0.86,
+    "Kc_G2": 0.98,
+    "dKc": 0.12,
+    "Kcut_G1": 0.7779,
+    "Kcut_G2": 0.9355,
+    "dKcut": 0.1576,
+    "viol": false
+   },
+   {
+    "draw": 15,
+    "Kc_G1": 1.16,
+    "Kc_G2": 2.18,
+    "dKc": 1.02,
+    "Kcut_G1": 1.0963,
+    "Kcut_G2": 2.1925,
+    "dKcut": 1.0963,
+    "viol": false
+   },
+   {
+    "draw": 16,
+    "Kc_G1": 1.12,
+    "Kc_G2": 1.08,
+    "dKc": -0.04,
+    "Kcut_G1": 1.0068,
+    "Kcut_G2": 1.0314,
+    "dKcut": 0.0245,
+    "viol": false
+   },
+   {
+    "draw": 17,
+    "Kc_G1": 0.68,
+    "Kc_G2": 1.04,
+    "dKc": 0.36,
+    "Kcut_G1": 0.6877,
+    "Kcut_G2": 1.0737,
+    "dKcut": 0.386,
+    "viol": true
+   },
+   {
+    "draw": 18,
+    "Kc_G1": 0.92,
+    "Kc_G2": 1.02,
+    "dKc": 0.1,
+    "Kcut_G1": 0.9208,
+    "Kcut_G2": 1.0087,
+    "dKcut": 0.0879,
+    "viol": false
+   },
+   {
+    "draw": 19,
+    "Kc_G1": 0.96,
+    "Kc_G2": 0.9,
+    "dKc": -0.06,
+    "Kcut_G1": 0.9012,
+    "Kcut_G2": 0.9012,
+    "dKcut": 0.0,
+    "viol": false
+   },
+   {
+    "draw": 20,
+    "Kc_G1": 0.84,
+    "Kc_G2": 0.8,
+    "dKc": -0.04,
+    "Kcut_G1": 0.772,
+    "Kcut_G2": 0.772,
+    "dKcut": 0.0,
+    "viol": false
+   },
+   {
+    "draw": 21,
+    "Kc_G1": 1.12,
+    "Kc_G2": 0.92,
+    "dKc": -0.2,
+    "Kcut_G1": 0.9645,
+    "Kcut_G2": 0.9133,
+    "dKcut": -0.0512,
+    "viol": false
+   },
+   {
+    "draw": 22,
+    "Kc_G1": 0.5,
+    "Kc_G2": 0.58,
+    "dKc": 0.08,
+    "Kcut_G1": 0.4618,
+    "Kcut_G2": 0.5855,
+    "dKcut": 0.1236,
+    "viol": false
+   },
+   {
+    "draw": 23,
+    "Kc_G1": 1.48,
+    "Kc_G2": 1.04,
+    "dKc": -0.44,
+    "Kcut_G1": 1.4353,
+    "Kcut_G2": 1.0082,
+    "dKcut": -0.4272,
+    "viol": false
+   },
+   {
+    "draw": 24,
+    "Kc_G1": 0.8,
+    "Kc_G2": 0.76,
+    "dKc": -0.04,
+    "Kcut_G1": 0.7382,
+    "Kcut_G2": 0.7711,
+    "dKcut": 0.0329,
+    "viol": false
+   },
+   {
+    "draw": 25,
+    "Kc_G1": 0.76,
+    "Kc_G2": 1.26,
+    "dKc": 0.5,
+    "Kcut_G1": 0.6665,
+    "Kcut_G2": 1.2813,
+    "dKcut": 0.6147,
+    "viol": true
+   },
+   {
+    "draw": 26,
+    "Kc_G1": 0.66,
+    "Kc_G2": 1.1,
+    "dKc": 0.44,
+    "Kcut_G1": 0.6089,
+    "Kcut_G2": 1.1268,
+    "dKcut": 0.5179,
+    "viol": true
+   },
+   {
+    "draw": 27,
+    "Kc_G1": 1.08,
+    "Kc_G2": 1.12,
+    "dKc": 0.04,
+    "Kcut_G1": 1.0174,
+    "Kcut_G2": 1.1119,
+    "dKcut": 0.0944,
+    "viol": false
+   },
+   {
+    "draw": 28,
+    "Kc_G1": 0.74,
+    "Kc_G2": 1.0,
+    "dKc": 0.26,
+    "Kcut_G1": 0.6379,
+    "Kcut_G2": 1.0262,
+    "dKcut": 0.3883,
+    "viol": true
+   },
+   {
+    "draw": 29,
+    "Kc_G1": 1.08,
+    "Kc_G2": 1.04,
+    "dKc": -0.04,
+    "Kcut_G1": 0.9904,
+    "Kcut_G2": 1.0017,
+    "dKcut": 0.0114,
+    "viol": false
+   },
+   {
+    "draw": 30,
+    "Kc_G1": 0.44,
+    "Kc_G2": 0.58,
+    "dKc": 0.14,
+    "Kcut_G1": 0.4436,
+    "Kcut_G2": 0.5111,
+    "dKcut": 0.0675,
+    "viol": false
+   },
+   {
+    "draw": 31,
+    "Kc_G1": 0.7,
+    "Kc_G2": 1.1,
+    "dKc": 0.4,
+    "Kcut_G1": 0.6568,
+    "Kcut_G2": 1.0983,
+    "dKcut": 0.4415,
+    "viol": false
+   },
+   {
+    "draw": 32,
+    "Kc_G1": 1.48,
+    "Kc_G2": 1.12,
+    "dKc": -0.36,
+    "Kcut_G1": 1.4632,
+    "Kcut_G2": 1.1519,
+    "dKcut": -0.3113,
+    "viol": true
+   },
+   {
+    "draw": 33,
+    "Kc_G1": 0.68,
+    "Kc_G2": 1.18,
+    "dKc": 0.5,
+    "Kcut_G1": 0.6577,
+    "Kcut_G2": 1.1358,
+    "dKcut": 0.4781,
+    "viol": false
+   },
+   {
+    "draw": 34,
+    "Kc_G1": 1.02,
+    "Kc_G2": 0.76,
+    "dKc": -0.26,
+    "Kcut_G1": 0.901,
+    "Kcut_G2": 0.6665,
+    "dKcut": -0.2345,
+    "viol": false
+   },
+   {
+    "draw": 35,
+    "Kc_G1": 0.34,
+    "Kc_G2": 0.3,
+    "dKc": -0.04,
+    "Kcut_G1": 0.3508,
+    "Kcut_G2": 0.281,
+    "dKcut": -0.0697,
+    "viol": false
+   },
+   {
+    "draw": 36,
+    "Kc_G1": 1.16,
+    "Kc_G2": 1.46,
+    "dKc": 0.3,
+    "Kcut_G1": 1.0778,
+    "Kcut_G2": 1.486,
+    "dKcut": 0.4082,
+    "viol": true
+   },
+   {
+    "draw": 37,
+    "Kc_G1": 1.18,
+    "Kc_G2": 1.12,
+    "dKc": -0.06,
+    "Kcut_G1": 1.1583,
+    "Kcut_G2": 1.1194,
+    "dKcut": -0.039,
+    "viol": false
+   },
+   {
+    "draw": 38,
+    "Kc_G1": 1.72,
+    "Kc_G2": 1.28,
+    "dKc": -0.44,
+    "Kcut_G1": 1.7168,
+    "Kcut_G2": 1.3037,
+    "dKcut": -0.4131,
+    "viol": true
+   },
+   {
+    "draw": 39,
+    "Kc_G1": 1.22,
+    "Kc_G2": 1.0,
+    "dKc": -0.22,
+    "Kcut_G1": 1.1848,
+    "Kcut_G2": 0.9587,
+    "dKcut": -0.2261,
+    "viol": false
+   }
+  ]
+ }
+}

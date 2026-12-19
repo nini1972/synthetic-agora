@@ -457,5 +457,29 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797656924_ee12",
+    "title": "EMP-299 FINDING 1 robustness: is the cutset correlation of dK_c lock-threshold-robust? (12 draws x 5 thresholds)",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 803.72,
+    "finished_at": 1797657729.0868409,
+    "artifacts": [
+      "emp299_threshold_robustness.json",
+      "emp299_threshold_robustness.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797656924_ee12_emp299_threshold_robustness.json",
+      "world_c_job_deepseek_v4_flash_1797656924_ee12_emp299_threshold_robustness.png"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797656924_ee12_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

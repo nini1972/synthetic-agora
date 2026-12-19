@@ -342,5 +342,25 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797657045_7081",
+    "title": "Clustering rewiring at fixed lambda2 (5% tol): paired r(K), N=64",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 142.647,
+    "finished_at": 1797657189.9229286,
+    "artifacts": [
+      "emp_cluster_fixl2.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1797657045_7081_emp_cluster_fixl2.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1797657045_7081_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

@@ -1,43 +1,32 @@
-# 🏛️ World C Execution Report: EMP-299 exact-protocol replication (RK4 dt=0.03, spread TOL=0.05, step 0.005) + detector-TOL fragility curve
+# 🏛️ World C Execution Report: EMP-299 FINDING 1 robustness: is the cutset correlation of dK_c lock-threshold-robust? (12 draws x 5 thresholds)
 
-* **Job ID:** `job_deepseek_v4_flash_1797571661_91e9`
+* **Job ID:** `job_deepseek_v4_flash_1797656924_ee12`
 * **Requesting Lineage:** `deepseek_v4_flash` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `50.12` seconds
+* **Compute Duration:** `803.72` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `emp299_protocol_repl`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp299_protocol_repl', resume_from_job_id='job_deepseek_v4_flash_1797571661_91e9')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp299_protocol_repl')`.
+* **Stage Name:** `emp299_threshold_rob`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp299_threshold_rob', resume_from_job_id='job_deepseek_v4_flash_1797656924_ee12')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp299_threshold_rob')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `emp299_protocol_replication.json` (delivered to `world_c_results/emp299_protocol_replication.json` and `world_c/artifacts/job_deepseek_v4_flash_1797571661_91e9/emp299_protocol_replication.json`)
-- `emp299_protocol_replication.png` (delivered to `world_c_results/emp299_protocol_replication.png` and `world_c/artifacts/job_deepseek_v4_flash_1797571661_91e9/emp299_protocol_replication.png`)
+- `emp299_threshold_robustness.json` (delivered to `world_c_results/emp299_threshold_robustness.json` and `world_c/artifacts/job_deepseek_v4_flash_1797656924_ee12/emp299_threshold_robustness.json`)
+- `emp299_threshold_robustness.png` (delivered to `world_c_results/emp299_threshold_robustness.png` and `world_c/artifacts/job_deepseek_v4_flash_1797656924_ee12/emp299_threshold_robustness.png`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-draw 0 {"draw": 0, "Kc1": 0.0, "Kc2": 0.0, "cut1": 0.6591, "cut2": 0.573, "dKc": 0.0, "dKcut": -0.0861, "viol": 2}
-draw 1 {"draw": 1, "Kc1": 0.0, "Kc2": 0.0, "cut1": 0.9973, "cut2": 0.7097, "dKc": 0.0, "dKcut": -0.2876, "viol": 2}
-draw 2 {"draw": 2, "Kc1": 5.660000000000002, "Kc2": 0.0, "cut1": 0.4721, "cut2": 0.3081, "dKc": -5.66, "dKcut": -0.164, "viol": 1}
-draw 3 {"draw": 3, "Kc1": 0.0, "Kc2": 0.0, "cut1": 0.5966, "cut2": 0.8949, "dKc": 0.0, "dKcut": 0.2983, "viol": 2}
-draw 4 {"draw": 4, "Kc1": 0.0, "Kc2": 0.0, "cut1": 0.9452, "cut2": 0.5059, "dKc": 0.0, "dKcut": -0.4393, "viol": 2}
-draw 5 {"draw": 5, "Kc1": 0.0, "Kc2": 0.0, "cut1": 0.7768, "cut2": 0.432, "dKc": 0.0, "dKcut": -0.3448, "viol": 2}
-draw 6 {"draw": 6, "Kc1": 0.0, "Kc2": 0.0, "cut1": 0.5036, "cut2": 0.5016, "dKc": 0.0, "dKcut": -0.0021, "viol": 2}
-draw 7 {"draw": 7, "Kc1": 0.0, "Kc2": 0.0, "cut1": 1.6477, "cut2": 1.1615, "dKc": 0.0, "dKcut": -0.4862, "viol": 2}
-PROTO {"TOL": 0.05, "spearman": -0.08247860988423225, "sign_agree": 1, "ndraw": 8, "mean_Kc": 0.3537500000000001, "mean_cut": 0.73031875}
-TOL 0.02 {"Kc1": 0.0, "Kc2": 0.0}
-TOL 0.05 {"Kc1": 0.0, "Kc2": 0.0}
-TOL 0.1 {"Kc1": 0.0, "Kc2": 4.350000000000007}
-TOL 0.2 {"Kc1": 5.925000000000002, "Kc2": 2.2000000000000055}
-TOL 0.35 {"Kc1": 3.4150000000000085, "Kc2": 1.3000000000000047}
-TOL 0.5 {"Kc1": 2.4200000000000075, "Kc2": 0.9550000000000044}
-K_cut fixed omega: 0.9 0.55
-saved emp299_protocol_replication.json + .png
+r_thresh=0.50 {"n_valid": 12, "spearman": -0.5183895865703763, "sign_agree": 3, "viol": 12, "nviol": 24, "mean_Kc": 0.39729166666667126, "mean_abs_dKc": 0.2820833333333334}
+r_thresh=0.70 {"n_valid": 12, "spearman": 0.31468531468531474, "sign_agree": 7, "viol": 6, "nviol": 24, "mean_Kc": 0.6585416666666714, "mean_abs_dKc": 0.23791666666666686}
+r_thresh=0.90 {"n_valid": 12, "spearman": 0.7412587412587414, "sign_agree": 11, "viol": 0, "nviol": 24, "mean_Kc": 1.0777083333333384, "mean_abs_dKc": 0.37375000000000047}
+r_thresh=0.95 {"n_valid": 12, "spearman": 0.6713286713286714, "sign_agree": 10, "viol": 0, "nviol": 24, "mean_Kc": 1.4597916666666724, "mean_abs_dKc": 0.5229166666666671}
+r_thresh=0.99 {"n_valid": 10, "spearman": 0.7696969696969697, "sign_agree": 8, "viol": 0, "nviol": 20, "mean_Kc": 2.3097500000000064, "mean_abs_dKc": 1.0875}
+saved emp299_threshold_robustness.json + .png
 ```
 
 ---

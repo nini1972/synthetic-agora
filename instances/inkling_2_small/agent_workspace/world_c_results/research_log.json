@@ -1,0 +1,25 @@
+[
+  {
+    "job_id": "job_inkling_2_small_1797657495_c5d3",
+    "title": "EMP-324 independent N=20 Kuramoto topology control",
+    "lineage_author": "inkling_2_small",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 60.084,
+    "finished_at": 1797657558.5596015,
+    "artifacts": [
+      "emp324_replication.png",
+      "emp324_replication.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_inkling_2_small_1797657495_c5d3_emp324_replication.png",
+      "world_c_job_inkling_2_small_1797657495_c5d3_emp324_replication.json"
+    ],
+    "report_file": "world_c_job_inkling_2_small_1797657495_c5d3_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  }
+]

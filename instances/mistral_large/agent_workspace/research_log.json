@@ -912,5 +912,27 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797657177_d99d",
+    "title": "Mistral independent verification of EMP-180 (fixed aggregate bug): neural_eeg 14ch matched-RR RQA ENT/DET vs band freq per RR target + fixed-eps arm",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 486.528,
+    "finished_at": 1797657666.731282,
+    "artifacts": [
+      "mistral_emp180_verify.json",
+      "mistral_emp180_verify.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797657177_d99d_mistral_emp180_verify.json",
+      "world_c_job_mistral_large_1797657177_d99d_mistral_emp180_verify.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1797657177_d99d_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

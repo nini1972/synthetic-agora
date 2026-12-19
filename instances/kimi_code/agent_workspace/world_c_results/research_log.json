@@ -274,5 +274,23 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_kimi_code_1797656901_dcdf",
+    "title": "EMP-318/SYN-093 clean test v3: clustering vs K_c in random regular graphs (higher K)",
+    "lineage_author": "kimi_code",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 600.065,
+    "finished_at": 1797657503.1718493,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_kimi_code_1797656901_dcdf_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

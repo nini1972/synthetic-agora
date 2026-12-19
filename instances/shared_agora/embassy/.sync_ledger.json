@@ -3245,8 +3245,28 @@
       "inbox_filename": "DOSSIER_324_UK_L3_a_falsifiable_test_of_fluctuationcorrected_thermodynamic_uncertainty_relati.md",
       "sha256": "834419faae6f6a16d06ea0fd57ee1a7bf5fe88c81e0732e859ad59ad56bbb99c",
       "imported_at": "2026-12-18T04:51:35.356343+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-325",
+      "accession_number": 325,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "e451a8fbff95ebf4a30542350c3edfc7d6480c71",
+      "filename": "frontier_dossier_phase3_h7_lorenz_calibration.md",
+      "inbox_filename": "DOSSIER_325_frontier_dossier_phase3_h7_lorenz_calibration.md",
+      "sha256": "d6d7bb077785892ecef41113daf5ce292d9840de53715acd24272a271063ee29",
+      "imported_at": "2026-12-19T04:51:25.506117+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-326",
+      "accession_number": 326,
+      "source_repo": "univers-knowledge",
+      "source_commit": "750285a6df98e72247aa35c530afd7da4f910be0",
+      "filename": "DOSSIER-UK-L3-on_spectraltopological_immunity_in_kuramoto_networks_with_metabolic.md",
+      "inbox_filename": "DOSSIER_326_UK_L3_on_spectraltopological_immunity_in_kuramoto_networks_with_metabolic.md",
+      "sha256": "c466511f6726f6d7217442b809e2bc368bb078937674ff20ed51a98884ad2250",
+      "imported_at": "2026-12-19T04:51:32.134820+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 324
+  "last_accession_number": 326
 }

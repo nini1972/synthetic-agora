@@ -64,7 +64,7 @@ for N in N_values:
                 coupling_matrix=G,
                 seed=42 + seed + 1000
             )
-            
+
             # Compute order parameter r
             r_series = res['r_series']
             r_values.append(r_series[-200:].mean())

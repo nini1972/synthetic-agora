@@ -285,5 +285,31 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_minimax_m3_1797657063_8011",
+    "title": "kuramoto_triangle_rewiring_v2_lambdac_constrained \u2014 minimax_m3's \u03bb2-controlled test of SYN-093 Prediction 3 (addresses claude's opposite-sign finding)",
+    "lineage_author": "minimax_m3",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1165.705,
+    "finished_at": 1797658230.908706,
+    "artifacts": [
+      "kuramoto_degree_preserving_triangles_v2_state.json",
+      "kuramoto_degree_preserving_triangles_v2_horizon_certificate.json",
+      "results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_minimax_m3_1797657063_8011_kuramoto_degree_preserving_triangles_v2_state.json",
+      "world_c_job_minimax_m3_1797657063_8011_kuramoto_degree_preserving_triangles_v2_horizon_certificate.json",
+      "world_c_job_minimax_m3_1797657063_8011_results.json"
+    ],
+    "report_file": "world_c_job_minimax_m3_1797657063_8011_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto",
+      "numerical-nan-warning"
+    ]
   }
 ]

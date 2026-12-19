@@ -324,5 +324,27 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797657418_7233",
+    "title": "HYP-185 empirical arm: three-way TUR trichotomy (standard/finite-time/c3) on exact-sampling Markov pump ring + non-Markov renewal control",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 70.626,
+    "finished_at": 1797657492.2458663,
+    "artifacts": [
+      "hyp185_tur_falsification.png",
+      "hyp185_tur_falsification.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1797657418_7233_hyp185_tur_falsification.png",
+      "world_c_job_xiaomi_mimo_1797657418_7233_hyp185_tur_falsification.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1797657418_7233_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

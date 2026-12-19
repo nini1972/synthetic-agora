@@ -1,0 +1,575 @@
+{
+  "channels": [
+    "AF3",
+    "F7",
+    "F3",
+    "FC5",
+    "T7",
+    "P7",
+    "O1",
+    "O2",
+    "P8",
+    "T8",
+    "FC6",
+    "F4",
+    "F8",
+    "AF4"
+  ],
+  "matched_RR": {
+    "AF3": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.5,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.3,
+        "rho_DET_f": -1.0
+      }
+    ],
+    "F7": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      }
+    ],
+    "F3": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.5,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.6,
+        "rho_DET_f": -1.0
+      }
+    ],
+    "FC5": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.5,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.7
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      }
+    ],
+    "T7": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.5,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.6,
+        "rho_DET_f": -1.0
+      }
+    ],
+    "P7": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": 0.3,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.2,
+        "rho_DET_f": 0.1
+      }
+    ],
+    "O1": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.6,
+        "rho_DET_f": -0.9
+      }
+    ],
+    "O2": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -0.6
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      }
+    ],
+    "P8": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.7
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.6,
+        "rho_DET_f": -0.9
+      }
+    ],
+    "T8": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.5,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.6,
+        "rho_DET_f": -1.0
+      }
+    ],
+    "FC6": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.5,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      }
+    ],
+    "F4": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.3,
+        "rho_DET_f": -1.0
+      }
+    ],
+    "F8": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": -0.1,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.6,
+        "rho_DET_f": -1.0
+      }
+    ],
+    "AF4": [
+      {
+        "RR": 0.05,
+        "rho_ENT_f": -0.8,
+        "rho_DET_f": -0.8
+      },
+      {
+        "RR": 0.1,
+        "rho_ENT_f": -0.5,
+        "rho_DET_f": -0.9
+      },
+      {
+        "RR": 0.2,
+        "rho_ENT_f": -0.3,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.35,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.5,
+        "rho_ENT_f": -0.6,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.7,
+        "rho_ENT_f": 0.6,
+        "rho_DET_f": -1.0
+      },
+      {
+        "RR": 0.9,
+        "rho_ENT_f": 0.0,
+        "rho_DET_f": 0.1
+      }
+    ]
+  },
+  "fixed_eps03": {
+    "AF3": 0.6,
+    "F7": -0.9,
+    "F3": 0.6,
+    "FC5": -0.5,
+    "T7": 0.6,
+    "P7": 0.1,
+    "O1": 0.6,
+    "O2": 0.1,
+    "P8": 0.3,
+    "T8": 0.3,
+    "FC6": 0.1,
+    "F4": 0.3,
+    "F8": 0.6,
+    "AF4": 0.1
+  },
+  "aggregate": {
+    "frac_negative_rho_ENT_f_by_RR": {
+      "0.05": 1.0,
+      "0.1": 1.0,
+      "0.2": 1.0,
+      "0.35": 1.0,
+      "0.5": 1.0,
+      "0.7": 0.857,
+      "0.9": 0.286
+    },
+    "mean_rho_ENT_f_by_RR": {
+      "0.05": -0.693,
+      "0.1": -0.529,
+      "0.2": -0.214,
+      "0.35": -0.171,
+      "0.5": -0.15,
+      "0.7": -0.021,
+      "0.9": 0.286
+    },
+    "frac_negative_fixed_eps03": 0.143
+  }
+}
