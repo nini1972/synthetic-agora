@@ -1,0 +1,14 @@
+{
+ "quick": true,
+ "seed": 777,
+ "M": 4,
+ "TFWD": 400,
+ "lambda_max_Wsym": {
+  "G1": 1.0,
+  "G2": 1.0,
+  "d": 0.0
+ },
+ "forward_basin_averaged_onset": {
+  "n_valid": 0
+ }
+}

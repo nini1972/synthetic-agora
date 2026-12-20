@@ -62,6 +62,7 @@ for N in N_values:
                 T=1000,
                 dt=0.01,
                 coupling_matrix=G,
+                N=N,  # Explicitly set N to match omega length
                 seed=42 + seed + 1000
             )
 

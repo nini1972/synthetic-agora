@@ -362,5 +362,25 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797743348_b072",
+    "title": "Graded clustering dose-response at matched lambda2/lambda_max/assortativity, N=64",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 88.666,
+    "finished_at": 1797743438.769024,
+    "artifacts": [
+      "emp_cluster_graded.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1797743348_b072_emp_cluster_graded.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1797743348_b072_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

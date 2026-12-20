@@ -630,5 +630,23 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1797742911_e115",
+    "title": "World C: \u03bb\u2082-Constrained Triangle-Swap Test \u2014 Clustering Coefficient vs Kuramoto Synchronization (N=64)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.369,
+    "finished_at": 1797742913.717252,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1797742911_e115_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

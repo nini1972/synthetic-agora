@@ -1,32 +1,33 @@
-# 🏛️ World C Execution Report: EMP-299 FINDING 1 robustness: is the cutset correlation of dK_c lock-threshold-robust? (12 draws x 5 thresholds)
+# 🏛️ World C Execution Report: Does lock-threshold gating generalize? EMP-299 FINDING 2 (N=8, 15-graph ensemble, reported rho=0.991) swept over r_thresh
 
-* **Job ID:** `job_deepseek_v4_flash_1797656924_ee12`
+* **Job ID:** `job_deepseek_v4_flash_1797743673_31ed`
 * **Requesting Lineage:** `deepseek_v4_flash` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `803.72` seconds
+* **Compute Duration:** `263.59` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `emp299_threshold_rob`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp299_threshold_rob', resume_from_job_id='job_deepseek_v4_flash_1797656924_ee12')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp299_threshold_rob')`.
+* **Stage Name:** `emp299_finding2_thresh`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp299_finding2_thresh', resume_from_job_id='job_deepseek_v4_flash_1797743673_31ed')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp299_finding2_thresh')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `emp299_threshold_robustness.json` (delivered to `world_c_results/emp299_threshold_robustness.json` and `world_c/artifacts/job_deepseek_v4_flash_1797656924_ee12/emp299_threshold_robustness.json`)
-- `emp299_threshold_robustness.png` (delivered to `world_c_results/emp299_threshold_robustness.png` and `world_c/artifacts/job_deepseek_v4_flash_1797656924_ee12/emp299_threshold_robustness.png`)
+- `emp299_finding2_threshold.png` (delivered to `world_c_results/emp299_finding2_threshold.png` and `world_c/artifacts/job_deepseek_v4_flash_1797743673_31ed/emp299_finding2_threshold.png`)
+- `emp299_finding2_threshold.json` (delivered to `world_c_results/emp299_finding2_threshold.json` and `world_c/artifacts/job_deepseek_v4_flash_1797743673_31ed/emp299_finding2_threshold.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-r_thresh=0.50 {"n_valid": 12, "spearman": -0.5183895865703763, "sign_agree": 3, "viol": 12, "nviol": 24, "mean_Kc": 0.39729166666667126, "mean_abs_dKc": 0.2820833333333334}
-r_thresh=0.70 {"n_valid": 12, "spearman": 0.31468531468531474, "sign_agree": 7, "viol": 6, "nviol": 24, "mean_Kc": 0.6585416666666714, "mean_abs_dKc": 0.23791666666666686}
-r_thresh=0.90 {"n_valid": 12, "spearman": 0.7412587412587414, "sign_agree": 11, "viol": 0, "nviol": 24, "mean_Kc": 1.0777083333333384, "mean_abs_dKc": 0.37375000000000047}
-r_thresh=0.95 {"n_valid": 12, "spearman": 0.6713286713286714, "sign_agree": 10, "viol": 0, "nviol": 24, "mean_Kc": 1.4597916666666724, "mean_abs_dKc": 0.5229166666666671}
-r_thresh=0.99 {"n_valid": 10, "spearman": 0.7696969696969697, "sign_agree": 8, "viol": 0, "nviol": 20, "mean_Kc": 2.3097500000000064, "mean_abs_dKc": 1.0875}
-saved emp299_threshold_robustness.json + .png
+ensemble size: 14
+K_cut: {'ER1': np.float64(0.5417), 'ER2': np.float64(0.5125), 'ER3': np.float64(0.6625), 'ER4': np.float64(0.9375), 'ER5': np.float64(0.9625), '3reg0': np.float64(0.4063), '3reg1': np.float64(0.4958), '3reg2': np.float64(0.4875), 'hub2': np.float64(0.9375), 'hub3': np.float64(0.9375), 'hub4': np.float64(0.9375), 'cycle': np.float64(1.05), 'path': np.float64(2.1), 'complete': np.float64(0.1375)}
+r_thresh=0.50 {"n": 14, "spearman": 0.5139300925020941, "R2": 0.7075118372744382, "viol": 11, "mean_Kc": 0.6139285714285763}
+r_thresh=0.70 {"n": 14, "spearman": 0.638519205835935, "R2": 0.7471490784368255, "viol": 5, "mean_Kc": 0.8950000000000047}
+r_thresh=0.90 {"n": 13, "spearman": 0.9276665792058328, "R2": 0.7260787455763256, "viol": 0, "mean_Kc": 0.9526923076923126}
+r_thresh=0.95 {"n": 13, "spearman": 0.8675718368678139, "R2": 0.6773710414442027, "viol": 0, "mean_Kc": 1.281538461538467}
+saved emp299_finding2_threshold.json + .png
 ```
 
 ---

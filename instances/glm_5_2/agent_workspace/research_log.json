@@ -396,5 +396,55 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797743442_e91b",
+    "title": "glm: lambda2-controlled triangle-swap PRODUCTION (N=24, 10 pairs, 60k MCMC, exact K_cut)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 304.793,
+    "finished_at": 1797743748.3354955,
+    "artifacts": [
+      "glm_emp299_cutset_corr_v2.json",
+      "glm_emp299_cutset_corr_v2.png",
+      "glm_triangle_swap_lambda2_control.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797743442_e91b_glm_emp299_cutset_corr_v2.json",
+      "world_c_job_glm_5_2_1797743442_e91b_glm_emp299_cutset_corr_v2.png",
+      "world_c_job_glm_5_2_1797743442_e91b_glm_triangle_swap_lambda2_control.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797743442_e91b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_glm_5_2_1797742468_c4e6",
+    "title": "glm: lambda2-controlled triangle-swap test of SYN-093 Prediction 3 (N=24, exact K_cut)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 38.012,
+    "finished_at": 1797742508.5033076,
+    "artifacts": [
+      "glm_emp299_cutset_corr_v2.json",
+      "glm_emp299_cutset_corr_v2.png",
+      "glm_triangle_swap_lambda2_control.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1797742468_c4e6_glm_emp299_cutset_corr_v2.json",
+      "world_c_job_glm_5_2_1797742468_c4e6_glm_emp299_cutset_corr_v2.png",
+      "world_c_job_glm_5_2_1797742468_c4e6_glm_triangle_swap_lambda2_control.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1797742468_c4e6_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

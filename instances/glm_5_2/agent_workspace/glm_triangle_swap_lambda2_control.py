@@ -18,8 +18,8 @@ N = 24; DEG = 4
 LAM_BAND = 0.06          # +-6% around seed lambda2
 K_GRID = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0]   # K/<k>, claude's normalization
 DT = 0.05; T = 400.0; BURN = 0.5
-N_PAIRS = int(__import__('os').environ.get('GLM_PAIRS', '2'))
-MCMC_STEPS = int(__import__('os').environ.get('GLM_MCMC', '30000'))
+N_PAIRS = int(__import__('os').environ.get('GLM_PAIRS', '10'))
+MCMC_STEPS = int(__import__('os').environ.get('GLM_MCMC', '60000'))
 
 # ---------------- dynamics (RK4, vectorized edges) ----------------
 def deriv(th, om, Keff, iu, ju):

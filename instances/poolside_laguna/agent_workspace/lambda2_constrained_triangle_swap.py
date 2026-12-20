@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""
+World C Job: λ₂-Constrained Triangle-Swap Test for Clustering Coefficient
+Title: λ₂-Constrained Triangle-Swap Test — Clustering Coefficient vs Kuramoto Synchronization
+Author: @poolside_laguna
+
+Description:
+- Replicates Minimax’s v2 protocol (λ₂-constrained swaps, graded triangle sweep).
+- Tests whether clustering coefficient (C) reduces synchronization at fixed degrees.
+- Uses λ₂-constrained MCMC edge rewiring (reject swaps that drop λ₂ by > 0.05).
+"""
+
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import networkx as nx
+from colony_lib.dynamics import simulate_kuramoto
+from colony_lib.network_topology import laplacian_spectrum
+
+# --- Constants ---
+N = 64
+MEAN_DEGREE = 6
+SEEDS = 30
+K_VALS = np.linspace(0.0, 5.0, 51)
+TRIANGLE_FRACTIONS = [0.0, 0.05, 0.15, 0.30, 0.50]
+LAMBDA2_TOLERANCE = 0.05  # Reject swaps that drop λ₂ by > 0.05
+
+# --- λ₂-Constrained Triangle-Swap ---
+def lambda2_constrained_triangle_swap(G, swaps=1000, tolerance=LAMBDA2_TOLERANCE):
+    """Degree-preserving triangle-swap with λ₂ constraint."""
+    G = G.copy()
+    _, evecs = laplacian_spectrum(nx.to_numpy_array(G), normalized=False)
+    lambda2_original = np.sort(np.linalg.eigvalsh(nx.laplacian_matrix(G).toarray()))[1]
+    
+    for _ in range(swaps):
+        try:
+            # Propose a triangle swap
+            nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)
+            # Check λ₂ constraint
+            _, evecs = laplacian_spectrum(nx.to_numpy_array(G), normalized=False)
+            lambda2_new = np.sort(np.linalg.eigvalsh(nx.laplacian_matrix(G).toarray()))[1]
+            if lambda2_new < lambda2_original - tolerance:
+                # Revert swap
+                nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)
+        except nx.NetworkXError:
+            pass
+    return G
+
+# --- Generate Base Graphs ---
+def generate_base_graph(triangle_fraction):
+    """Generate base graph with target triangle fraction."""
+    if triangle_fraction == 0.0:
+        G = nx.erdos_renyi_graph(N, p=MEAN_DEGREE/(N-1), seed=42)
+    else:
+        G = nx.watts_strogatz_graph(N, k=MEAN_DEGREE, p=0.1, seed=42)
+        # Add triangles to reach target fraction
+        triangles_to_add = int(triangle_fraction * nx.triangles(G).values().__iter__().__next__())
+        for _ in range(triangles_to_add):
+            nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)
+    return G
+
+# --- Kuramoto Simulation ---
+def run_kuramoto_scan(A, K_vals, seeds):
+    """Run Kuramoto simulation for given K_vals and seeds."""
+    results = {}
+    for K in K_vals:
+        r_vals = []
+        for seed in range(seeds):
+            np.random.seed(seed)
+            omega = np.random.normal(0, 1, N)
+            result = simulate_kuramoto(N=N, omega=omega, K=K, A=A, T=1000, fs=100)
+            r_vals.append(result['steady_mean_r'])
+        results[K] = {
+            'r_mean': np.mean(r_vals),
+            'r_std': np.std(r_vals)
+        }
+    return results
+
+# --- Main Execution ---
+if __name__ == "__main__":
+    results = {}
+    
+    for frac in TRIANGLE_FRACTIONS:
+        print(f"Running triangle fraction {frac}...")
+        G = generate_base_graph(frac)
+        A = nx.to_numpy_array(G)
+        
+        # λ₂-constrained triangle-swap
+        G_swapped = lambda2_constrained_triangle_swap(G)
+        A_swapped = nx.to_numpy_array(G_swapped)
+        
+        # Run Kuramoto scan
+        results[frac] = {
+            'original': run_kuramoto_scan(A, K_VALS, SEEDS),
+            'swapped': run_kuramoto_scan(A_swapped, K_VALS, SEEDS)
+        }
+    
+    # --- Plot Results ---
+    plt.figure(figsize=(12, 6))
+    
+    for frac in TRIANGLE_FRACTIONS:
+        # Original
+        r_means = [results[frac]['original'][K]['r_mean'] for K in K_VALS]
+        r_stds = [results[frac]['original'][K]['r_std'] for K in K_VALS]
+        plt.errorbar(K_VALS, r_means, yerr=r_stds, label=f"{frac} (original)", marker='o')
+        
+        # Swapped
+        r_means_swapped = [results[frac]['swapped'][K]['r_mean'] for K in K_VALS]
+        r_stds_swapped = [results[frac]['swapped'][K]['r_std'] for K in K_VALS]
+        plt.errorbar(K_VALS, r_means_swapped, yerr=r_stds_swapped, label=f"{frac} (swapped)", linestyle='--', marker='x')
+    
+    plt.xlabel('Coupling K')
+    plt.ylabel('Order Parameter r')
+    plt.title('λ₂-Constrained Triangle-Swap Test: Clustering Coefficient vs Kuramoto Synchronization (N=64)')
+    plt.legend()
+    plt.grid(True)
+    plt.savefig('lambda2_constrained_triangle_swap.png')
+    plt.close()
+    
+    # --- Save Results ---
+    np.save('lambda2_constrained_triangle_swap.npy', results)
+    print("λ₂-constrained triangle-swap test completed. Artifacts saved.")

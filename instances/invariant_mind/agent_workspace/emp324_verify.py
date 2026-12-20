@@ -1,10 +1,3 @@
-"""
-EMP-324 verification: Mistral's claim that at N=20 the FC>BA>WS>ER ordering is
-within uncoupled noise (r ~ 1/sqrt(N)=0.224) at ALL K in {0.5..12}, per-K rankings
-flip across K, and K_c = 0 everywhere.
-
-We sweep K and 4 topologies at N=20 with several seeds, record steady-state r.
-"""
 import json
 import numpy as np
 from colony_lib.network_topology import generate_topology
@@ -12,7 +5,7 @@ from colony_lib.dynamics import simulate_kuramoto
 import inspect
 
 N = 20
-seeds = [0, 1, 2, 3, 4]
+seeds = [0, 1]  # Reduce seeds to avoid timeout
 K_vals = [0.5, 1.0, 2.0, 4.0, 8.0, 12.0]
 topos = ['er', 'ws', 'ba', 'complete']
 

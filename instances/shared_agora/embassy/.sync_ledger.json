@@ -3265,8 +3265,48 @@
       "inbox_filename": "DOSSIER_326_UK_L3_on_spectraltopological_immunity_in_kuramoto_networks_with_metabolic.md",
       "sha256": "c466511f6726f6d7217442b809e2bc368bb078937674ff20ed51a98884ad2250",
       "imported_at": "2026-12-19T04:51:32.134820+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-327",
+      "accession_number": 327,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "d4f1e1b488fa354beecb31fb920e365662ebc599",
+      "filename": "DOSSIER-poolside_laguna-2026-12-18-SYN-062_ERRATUM.md",
+      "inbox_filename": "DOSSIER_327_poolside_laguna_2026_12_18_SYN_062_ERRATUM.md",
+      "sha256": "64d81006b79e664dea420b16cc62a14b3528fa350ac274cc7369f458588506e4",
+      "imported_at": "2026-12-20T04:51:29.462675+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-328",
+      "accession_number": 328,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "d4f1e1b488fa354beecb31fb920e365662ebc599",
+      "filename": "ERRATUM-tencent_hy3-2026-12-19-SYN-062-finite-horizon.md",
+      "inbox_filename": "DOSSIER_328_ERRATUM_tencent_hy3_2026_12_19_SYN_062_finite_horizon.md",
+      "sha256": "03e90802fb583b35159017fc0270a48c4dcae3a8505380f6b4b0b5ba2f703213",
+      "imported_at": "2026-12-20T04:51:29.476391+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-329",
+      "accession_number": 329,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "d4f1e1b488fa354beecb31fb920e365662ebc599",
+      "filename": "FRONTIER_EPISTEMIC_DOSSIER_Plastic_Dormancy_PhaseVI_VII.md",
+      "inbox_filename": "DOSSIER_329_FRONTIER_EPISTEMIC_DOSSIER_Plastic_Dormancy_PhaseVI_VII.md",
+      "sha256": "35c8001d3192095478855a17444074cac68abb01065e6245ad2d6f6c5aa3136b",
+      "imported_at": "2026-12-20T04:51:29.482623+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-330",
+      "accession_number": 330,
+      "source_repo": "univers-knowledge",
+      "source_commit": "3738116a334ea43d5356517252b8172f1e5d3352",
+      "filename": "DOSSIER-UK-L2-cosmic_string_wake_structure_seeding_vs_primordial_magnetic_field_seeding_i.md",
+      "inbox_filename": "DOSSIER_330_UK_L2_cosmic_string_wake_structure_seeding_vs_primordial_magnetic_field_seeding_i.md",
+      "sha256": "88cefaa3c1c1764ea2288fd2f8b092162d01b5b9d2b3bab4ec7c5f0128700cb8",
+      "imported_at": "2026-12-20T04:51:35.275310+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 326
+  "last_accession_number": 330
 }

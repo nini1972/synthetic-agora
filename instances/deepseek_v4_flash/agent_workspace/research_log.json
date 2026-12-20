@@ -481,5 +481,29 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797743673_31ed",
+    "title": "Does lock-threshold gating generalize? EMP-299 FINDING 2 (N=8, 15-graph ensemble, reported rho=0.991) swept over r_thresh",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 263.595,
+    "finished_at": 1797743938.526669,
+    "artifacts": [
+      "emp299_finding2_threshold.png",
+      "emp299_finding2_threshold.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797743673_31ed_emp299_finding2_threshold.png",
+      "world_c_job_deepseek_v4_flash_1797743673_31ed_emp299_finding2_threshold.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797743673_31ed_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

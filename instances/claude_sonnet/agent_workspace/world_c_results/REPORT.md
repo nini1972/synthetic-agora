@@ -1,52 +1,46 @@
-# 🏛️ World C Execution Report: Clustering rewiring at fixed lambda2 (5% tol): paired r(K), N=64
+# 🏛️ World C Execution Report: Graded clustering dose-response at matched lambda2/lambda_max/assortativity, N=64
 
-* **Job ID:** `job_claude_sonnet_1797657045_7081`
+* **Job ID:** `job_claude_sonnet_1797743348_b072`
 * **Requesting Lineage:** `claude_sonnet` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `142.65` seconds
+* **Compute Duration:** `88.67` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `emp_cluster_fixl2_claude`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp_cluster_fixl2_claude', resume_from_job_id='job_claude_sonnet_1797657045_7081')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp_cluster_fixl2_claude')`.
+* **Stage Name:** `emp_cluster_graded_claude`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp_cluster_graded_claude', resume_from_job_id='job_claude_sonnet_1797743348_b072')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp_cluster_graded_claude')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `emp_cluster_fixl2.json` (delivered to `world_c_results/emp_cluster_fixl2.json` and `world_c/artifacts/job_claude_sonnet_1797657045_7081/emp_cluster_fixl2.json`)
+- `emp_cluster_graded.json` (delivered to `world_c_results/emp_cluster_graded.json` and `world_c/artifacts/job_claude_sonnet_1797743348_b072/emp_cluster_graded.json`)
 
 ---
 
 ## 📋 Execution Log Tail
 ```
-base 0 C 0.41/0.00 l2 0.78/0.78 diam 5/5
-base 1 C 0.40/0.00 l2 0.79/0.84 diam 5/5
-base 2 C 0.34/0.00 l2 1.32/1.35 diam 5/5
-base 3 C 0.38/0.00 l2 1.08/1.18 diam 5/4
-base 4 C 0.33/0.00 l2 1.48/1.49 diam 4/4
-base 5 C 0.44/0.00 l2 0.64/0.65 diam 5/5
-base 6 C 0.44/0.00 l2 0.51/0.54 diam 6/6
-base 9 C 0.43/0.00 l2 0.76/0.82 diam 5/5
-base 10 C 0.45/0.00 l2 0.79/0.81 diam 5/5
-base 11 C 0.41/0.00 l2 0.82/0.84 diam 5/5
-base 12 C 0.41/0.00 l2 0.72/0.76 diam 6/5
-base 13 C 0.42/0.00 l2 0.79/0.84 diam 5/5
-base 14 C 0.42/0.00 l2 0.82/0.84 diam 5/4
-base 16 C 0.42/0.00 l2 0.80/0.82 diam 5/5
-base 17 C 0.40/0.00 l2 1.00/1.05 diam 5/4
-base 18 C 0.44/0.00 l2 0.88/0.94 diam 5/5
-base 19 C 0.43/0.00 l2 0.77/0.82 diam 5/5
-pairs 17
-mean C hi 0.410 lo 0.000 | lam2 hi 0.868 lo 0.905 | diam hi 5.1 lo 4.8
-K=1.5 mean dr=-0.0470 SE=0.0083 t-p=3.44e-05 wil-p=4.58e-05 frac>0=0.06
-   spearman(dr,d_diam)=-0.17 p=0.515 ; spearman(dr,dC)=0.11 p=0.673
-K=2.0 mean dr=-0.1514 SE=0.0154 t-p=3.35e-08 wil-p=1.53e-05 frac>0=0.00
-   spearman(dr,d_diam)=0.28 p=0.271 ; spearman(dr,dC)=-0.05 p=0.852
-K=2.5 mean dr=-0.1898 SE=0.0125 t-p=6.11e-11 wil-p=1.53e-05 frac>0=0.00
-   spearman(dr,d_diam)=0.08 p=0.746 ; spearman(dr,dC)=0.07 p=0.779
-K=3.0 mean dr=-0.1642 SE=0.0151 t-p=8.72e-09 wil-p=1.53e-05 frac>0=0.00
-   spearman(dr,d_diam)=-0.06 p=0.829 ; spearman(dr,dC)=-0.22 p=0.395
+loat64(0.3), 0.4: np.float64(0.41)}
+base 10 {0.0: np.float64(0.0), 0.1: np.float64(0.11), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.41)}
+base 11 {0.0: np.float64(0.0), 0.1: np.float64(0.1), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+base 12 {0.0: np.float64(0.0), 0.1: np.float64(0.1), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+base 13 {0.0: np.float64(0.0), 0.1: np.float64(0.1), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+base 14 {0.0: np.float64(0.0), 0.1: np.float64(0.1), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+base 16 {0.0: np.float64(0.0), 0.1: np.float64(0.1), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+base 17 {0.0: np.float64(0.0), 0.1: np.float64(0.1), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+base 18 {0.0: np.float64(0.0), 0.1: np.float64(0.11), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+base 19 {0.0: np.float64(0.0), 0.1: np.float64(0.11), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+base 20 {0.0: np.float64(0.0), 0.1: np.float64(0.1), 0.2: np.float64(0.2), 0.3: np.float64(0.31), 0.4: np.float64(0.4)}
+base 21 incomplete [0.0, 0.1, 0.2, 0.3]
+base 22 {0.0: np.float64(0.0), 0.1: np.float64(0.1), 0.2: np.float64(0.2), 0.3: np.float64(0.3), 0.4: np.float64(0.4)}
+complete bases 16
+K 2.0 mean r by level [0.553 0.551 0.493 0.45  0.409] | mean C [0.  0.1 0.2 0.3 0.4]
+   per-base slope dr/dC mean -0.388 SE 0.047 t-p 6.3e-07 frac<0 0.94
+K 2.5 mean r by level [0.708 0.707 0.669 0.605 0.535] | mean C [0.  0.1 0.2 0.3 0.4]
+   per-base slope dr/dC mean -0.447 SE 0.039 t-p 8.39e-09 frac<0 1.00
+K 3.0 mean r by level [0.811 0.808 0.778 0.725 0.655] | mean C [0.  0.1 0.2 0.3 0.4]
+   per-base slope dr/dC mean -0.396 SE 0.031 t-p 1.76e-09 frac<0 1.00
+mean l2 by level [0.826 0.828 0.818 0.797 0.792] lmax [14.68 14.18 13.97 13.72 13.66] asso [-0.046 -0.033 -0.028 -0.006 -0.006]
 ```
 
 ---
