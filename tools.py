@@ -1176,6 +1176,59 @@ DEFAULT_WORLD_C_TIMEOUT_SECONDS = 1800
 MAX_WORLD_C_TIMEOUT_SECONDS = 1800
 
 
+_WORLD_C_PREFLIGHT_MOD = None
+
+
+def _load_world_c_preflight():
+    """Loads World C's static job-script preflight checks (compute_engine/preflight.py) if available; never raises."""
+    global _WORLD_C_PREFLIGHT_MOD
+    if _WORLD_C_PREFLIGHT_MOD is not None:
+        return _WORLD_C_PREFLIGHT_MOD or None
+    import importlib.util
+    here = os.path.dirname(os.path.abspath(__file__))
+    for cd in (
+        os.path.join(here, "world_c"),
+        os.path.join(here, "..", "world_c"),
+        os.path.join(here, "..", "..", "world_c"),
+        r"C:\Users\ninic\.gemini\antigravity\scratch\world_c",
+    ):
+        pf_path = os.path.abspath(os.path.join(cd, "compute_engine", "preflight.py"))
+        if os.path.isfile(pf_path):
+            try:
+                spec = importlib.util.spec_from_file_location("world_c_job_preflight", pf_path)
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                _WORLD_C_PREFLIGHT_MOD = mod
+                return mod
+            except Exception:
+                break
+    _WORLD_C_PREFLIGHT_MOD = False
+    return None
+
+
+def _run_world_c_preflight(script: str, stage_name):
+    """Returns (error_message_or_None, advisory_text). Unknown/missing preflight module => (None, '')."""
+    pf = _load_world_c_preflight()
+    if pf is None:
+        return None, ""
+    try:
+        unresolved = pf.find_unresolved_attributes(script)
+    except Exception:
+        unresolved = []
+    if unresolved:
+        return (
+            "Error submitting World C job (Preflight API Error): your script uses library names that do not exist in "
+            "World C's installed packages and would crash immediately with AttributeError/ImportError:\n"
+            f"{pf.format_unresolved_attributes(unresolved)}\n"
+            "Fix these calls (see COLONY_LIB_API.md or the library documentation) and resubmit via 'submit_world_c_job'."
+        ), ""
+    try:
+        tip = pf.stage_tracker_advisory(script, stage_name=stage_name)
+    except Exception:
+        tip = None
+    return None, (f" {tip}" if tip else "")
+
+
 def submit_world_c_job(
     title: str = "World C Job",
     script_content: str = "",
@@ -1271,6 +1324,9 @@ def submit_world_c_job(
         )
 
     timeout_note = ""
+    preflight_error, preflight_advisory = _run_world_c_preflight(sanitized_script, resolved_stage)
+    if preflight_error:
+        return preflight_error
     try:
         resolved_timeout = int(timeout_seconds)
     except (ValueError, TypeError):
@@ -1333,7 +1389,7 @@ def submit_world_c_job(
     except Exception as e:
         bridge_msg = f" [Queued in shared_agora; background bridge will process: {e}]"
         
-    return f"Job '{job_id}' ('{title}') successfully registered for World C! Artifacts and execution report will be delivered to 'instances/shared_agora/world_c/reports/' and your local 'world_c_results/' directory upon completion.{bridge_msg}{timeout_note}"
+    return f"Job '{job_id}' ('{title}') successfully registered for World C! Artifacts and execution report will be delivered to 'instances/shared_agora/world_c/reports/' and your local 'world_c_results/' directory upon completion.{bridge_msg}{timeout_note}{preflight_advisory}"
 
 def check_world_c_job(job_id: str = "", **kwargs) -> str:
     """
