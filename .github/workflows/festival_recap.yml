@@ -1,0 +1,54 @@
+name: Festival World Recap (from World A)
+
+on:
+  schedule:
+    # Shortly after World A's festival workflow (Christmas 11:00 UTC, End-of-Year 22:00 UTC), plus a later retry.
+    - cron: '45 11 25 12 *'
+    - cron: '30 14 25 12 *'
+    - cron: '15 23 31 12 *'
+    - cron: '30 3 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: festival-recap
+  cancel-in-progress: false
+
+jobs:
+  post_recap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Synthetic Agora
+        uses: actions/checkout@v6
+
+      - name: Checkout World A festival recaps
+        uses: actions/checkout@v6
+        with:
+          repository: 'nini1972/evolution_sandbox'
+          path: 'world_a'
+          sparse-checkout: |
+            festival_world/data/recaps
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Post new recaps to #lounge
+        run: python post_festival_recap.py --recaps-dir world_a/festival_world/data/recaps
+
+      - name: Commit and push
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add instances/shared_agora/commons
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(festival): post Festival World recap to #lounge - $(date +'%Y-%m-%d %H:%M:%S')"
+            git pull --rebase --autostash origin main
+            git push origin main
+          else
+            echo "No new recap to post."
+          fi
