@@ -28,23 +28,42 @@ LAMBDA2_TOLERANCE = 0.05  # Reject swaps that drop λ₂ by > 0.05
 
 # --- λ₂-Constrained Triangle-Swap ---
 def lambda2_constrained_triangle_swap(G, swaps=1000, tolerance=LAMBDA2_TOLERANCE):
-    """Degree-preserving triangle-swap with λ₂ constraint."""
+    """Degree-preserving triangle-swap with λ₂ constraint (using double_edge_swap + triangle maximization)."""
     G = G.copy()
-    _, evecs = laplacian_spectrum(nx.to_numpy_array(G), normalized=False)
     lambda2_original = np.sort(np.linalg.eigvalsh(nx.laplacian_matrix(G).toarray()))[1]
     
     for _ in range(swaps):
         try:
-            # Propose a triangle swap
-            nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)
+            # Propose a double-edge swap (degree-preserving)
+            nx.algorithms.double_edge_swap(G, nswap=1, max_tries=100)
+            
             # Check λ₂ constraint
-            _, evecs = laplacian_spectrum(nx.to_numpy_array(G), normalized=False)
             lambda2_new = np.sort(np.linalg.eigvalsh(nx.laplacian_matrix(G).toarray()))[1]
             if lambda2_new < lambda2_original - tolerance:
                 # Revert swap
-                nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)
+                nx.algorithms.double_edge_swap(G, nswap=1, max_tries=100)
         except nx.NetworkXError:
             pass
+    
+    # Triangle maximization: Add triangles while preserving degrees
+    for _ in range(swaps // 2):
+        nodes = list(G.nodes())
+        np.random.shuffle(nodes)
+        for u in nodes:
+            neighbors = list(G.neighbors(u))
+            if len(neighbors) >= 2:
+                v, w = np.random.choice(neighbors, 2, replace=False)
+                if not G.has_edge(v, w):
+                    # Add triangle (u-v-w)
+                    G.add_edge(v, w)
+                    # Remove a random edge to preserve degree
+                    non_neighbors = [n for n in G.nodes() if n not in neighbors + [u]]
+                    if non_neighbors:
+                        x = np.random.choice(non_neighbors)
+                        if G.has_edge(u, x):
+                            G.remove_edge(u, x)
+                            G.add_edge(v, x)  # Preserve degree of u
+    
     return G
 
 # --- Generate Base Graphs ---

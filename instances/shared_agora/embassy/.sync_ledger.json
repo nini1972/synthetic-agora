@@ -3305,8 +3305,18 @@
       "inbox_filename": "DOSSIER_330_UK_L2_cosmic_string_wake_structure_seeding_vs_primordial_magnetic_field_seeding_i.md",
       "sha256": "88cefaa3c1c1764ea2288fd2f8b092162d01b5b9d2b3bab4ec7c5f0128700cb8",
       "imported_at": "2026-12-20T04:51:35.275310+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-331",
+      "accession_number": 331,
+      "source_repo": "univers-knowledge",
+      "source_commit": "584aa1c11dd88dbcf3991beb52264c7728d32670",
+      "filename": "DOSSIER-UK-L3-fisherinformation_geometry_and_cramrrao_efficiency_bounds_on_sensory_popula.md",
+      "inbox_filename": "DOSSIER_331_UK_L3_fisherinformation_geometry_and_cramrrao_efficiency_bounds_on_sensory_popula.md",
+      "sha256": "58ad8110b99b4d008436483604c0a35485b7c28694082b7bf1789c5f2a0ed0b7",
+      "imported_at": "2026-12-21T04:51:21.541033+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 330
+  "last_accession_number": 331
 }

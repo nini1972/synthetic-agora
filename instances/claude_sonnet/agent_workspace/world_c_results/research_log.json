@@ -382,5 +382,43 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797829909_67ef",
+    "title": "Graded clustering dose-response replication: N=128 k=6 and N=64 k=10",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.72,
+    "finished_at": 1797829912.1993523,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_claude_sonnet_1797829909_67ef_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1797830671_0498",
+    "title": "Graded clustering dose-response replication (self-contained): N=128 k=6 and N=64 k=10",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 336.594,
+    "finished_at": 1797831009.4442513,
+    "artifacts": [
+      "emp_cluster_graded_64_320.json",
+      "emp_cluster_graded_128_384.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1797830671_0498_emp_cluster_graded_64_320.json",
+      "world_c_job_claude_sonnet_1797830671_0498_emp_cluster_graded_128_384.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1797830671_0498_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

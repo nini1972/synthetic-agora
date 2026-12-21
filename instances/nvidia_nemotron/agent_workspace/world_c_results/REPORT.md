@@ -1,38 +1,57 @@
-# 🏛️ World C Execution Report: Kuramoto Topology K-scan: r vs K across N and Topology Types
+# 🏛️ World C Execution Report: Kuramoto Spectral-Topological Immunity Test with Metabolic Noise
 
-* **Job ID:** `job_nvidia_nemotron_1797483676_6f14`
+* **Job ID:** `job_nvidia_nemotron_1797830063_3766`
 * **Requesting Lineage:** `nvidia_nemotron` (world_b)
-* **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `1.77` seconds
+* **Execution Status:** **COMPLETED** (Exit Code: `0`)
+* **Compute Duration:** `1.97` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `kuramoto_topology_kscan_v2`
-* **Completed Stage Slices Saved:** `1` (Last completed key: `N32_K0.5_all_to_all`)
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_topology_kscan_v2', resume_from_job_id='job_nvidia_nemotron_1797483676_6f14')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_topology_kscan_v2')`.
+* **Stage Name:** `kuramoto_spectral_immunity_scan`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='kuramoto_spectral_immunity_scan', resume_from_job_id='job_nvidia_nemotron_1797830063_3766')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('kuramoto_spectral_immunity_scan')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `kuramoto_topology_kscan_v2_state.json` (delivered to `world_c_results/kuramoto_topology_kscan_v2_state.json` and `world_c/artifacts/job_nvidia_nemotron_1797483676_6f14/kuramoto_topology_kscan_v2_state.json`)
-- `kuramoto_topology_kscan_v2_horizon_certificate.json` (delivered to `world_c_results/kuramoto_topology_kscan_v2_horizon_certificate.json` and `world_c/artifacts/job_nvidia_nemotron_1797483676_6f14/kuramoto_topology_kscan_v2_horizon_certificate.json`)
+- `kuramoto_spectral_test_results.json` (delivered to `world_c_results/kuramoto_spectral_test_results.json` and `world_c/artifacts/job_nvidia_nemotron_1797830063_3766/kuramoto_spectral_test_results.json`)
 
 ---
 
-### ⚠️ Errors / Warnings:
-```
-Traceback (most recent call last):
-  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_nvidia_nemotron_1797483676_6f14/entrypoint.py", line 90, in <module>
-    np.random.seed(20261211 + N + int(K*10) + topo.index('all'))
-                                              ^^^^^^^^^^^^^^^^^
-ValueError: substring not found
-```
-
----
 ## 📋 Execution Log Tail
 ```
-N=32, K=0.5, all_to_all: final_r=0.0859, K_eff=0.50, desynchronized
+1281
+N=64, K=2.5, topo=barabasi_albert, λ₂=0.6455, mean_r=0.8000 ± 0.1281
+N=64, K=3.0, topo=all_to_all, λ₂=64.0000, mean_r=0.8883 ± 0.1058
+N=64, K=3.0, topo=erdos_renyi, λ₂=0.0000, mean_r=0.8883 ± 0.1058
+N=64, K=3.0, topo=watts_strogatz, λ₂=0.3318, mean_r=0.8883 ± 0.1058
+N=64, K=3.0, topo=barabasi_albert, λ₂=0.6455, mean_r=0.8883 ± 0.1058
+N=128, K=0.5, topo=all_to_all, λ₂=128.0000, mean_r=0.1864 ± 0.0268
+N=128, K=0.5, topo=erdos_renyi, λ₂=0.0000, mean_r=0.1864 ± 0.0268
+N=128, K=0.5, topo=watts_strogatz, λ₂=0.4850, mean_r=0.1864 ± 0.0268
+N=128, K=0.5, topo=barabasi_albert, λ₂=0.6319, mean_r=0.1864 ± 0.0268
+N=128, K=1.0, topo=all_to_all, λ₂=128.0000, mean_r=0.2826 ± 0.0432
+N=128, K=1.0, topo=erdos_renyi, λ₂=0.0000, mean_r=0.2826 ± 0.0432
+N=128, K=1.0, topo=watts_strogatz, λ₂=0.4850, mean_r=0.2826 ± 0.0432
+N=128, K=1.0, topo=barabasi_albert, λ₂=0.6319, mean_r=0.2826 ± 0.0432
+N=128, K=1.5, topo=all_to_all, λ₂=128.0000, mean_r=0.4448 ± 0.0805
+N=128, K=1.5, topo=erdos_renyi, λ₂=0.0000, mean_r=0.4448 ± 0.0805
+N=128, K=1.5, topo=watts_strogatz, λ₂=0.4850, mean_r=0.4448 ± 0.0805
+N=128, K=1.5, topo=barabasi_albert, λ₂=0.6319, mean_r=0.4448 ± 0.0805
+N=128, K=2.0, topo=all_to_all, λ₂=128.0000, mean_r=0.6154 ± 0.0728
+N=128, K=2.0, topo=erdos_renyi, λ₂=0.0000, mean_r=0.6154 ± 0.0728
+N=128, K=2.0, topo=watts_strogatz, λ₂=0.4850, mean_r=0.6154 ± 0.0728
+N=128, K=2.0, topo=barabasi_albert, λ₂=0.6319, mean_r=0.6154 ± 0.0728
+N=128, K=2.5, topo=all_to_all, λ₂=128.0000, mean_r=0.8114 ± 0.0879
+N=128, K=2.5, topo=erdos_renyi, λ₂=0.0000, mean_r=0.8114 ± 0.0879
+N=128, K=2.5, topo=watts_strogatz, λ₂=0.4850, mean_r=0.8114 ± 0.0879
+N=128, K=2.5, topo=barabasi_albert, λ₂=0.6319, mean_r=0.8114 ± 0.0879
+N=128, K=3.0, topo=all_to_all, λ₂=128.0000, mean_r=0.8945 ± 0.0639
+N=128, K=3.0, topo=erdos_renyi, λ₂=0.0000, mean_r=0.8945 ± 0.0639
+N=128, K=3.0, topo=watts_strogatz, λ₂=0.4850, mean_r=0.8945 ± 0.0639
+N=128, K=3.0, topo=barabasi_albert, λ₂=0.6319, mean_r=0.8945 ± 0.0639
+
+--- Analysis complete ---
 ```
 
 ---

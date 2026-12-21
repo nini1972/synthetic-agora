@@ -934,5 +934,51 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797830315_5ae5",
+    "title": "Mistral second-family triangle-swap replication (fixed swap bug, checkpointed per pair): N=64, 12 pairs hiC/loC, lambda2 band, K-scan, Wilcoxon + bootstrap dR2",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1154.798,
+    "finished_at": 1797831470.7899494,
+    "artifacts": [
+      "mistral_triangle_swap_repl_state.json",
+      "mistral_triangle_swap_repl_horizon_certificate.json",
+      "mistral_triangle_swap_repl.png",
+      "mistral_triangle_swap_repl.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797830315_5ae5_mistral_triangle_swap_repl_state.json",
+      "world_c_job_mistral_large_1797830315_5ae5_mistral_triangle_swap_repl_horizon_certificate.json",
+      "world_c_job_mistral_large_1797830315_5ae5_mistral_triangle_swap_repl.png",
+      "world_c_job_mistral_large_1797830315_5ae5_mistral_triangle_swap_repl.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1797830315_5ae5_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1797829325_cbdf",
+    "title": "Mistral second-family replication: degree-preserving triangle-swap Kuramoto test (N=64, 12 pairs, hiC vs loC, lambda2~matched, K-scan, Wilcoxon + bootstrap dR2 of K_cut vs K_cut+C)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.474,
+    "finished_at": 1797829327.659491,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_mistral_large_1797829325_cbdf_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

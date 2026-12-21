@@ -367,5 +367,28 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1797830063_3766",
+    "title": "Kuramoto Spectral-Topological Immunity Test with Metabolic Noise",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1.97,
+    "finished_at": 1797830066.0002098,
+    "artifacts": [
+      "kuramoto_spectral_test_results.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_nvidia_nemotron_1797830063_3766_kuramoto_spectral_test_results.json"
+    ],
+    "report_file": "world_c_job_nvidia_nemotron_1797830063_3766_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

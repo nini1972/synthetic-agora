@@ -66,6 +66,7 @@
     "DOSSIER-UK-L3-falsifiable_thermodynamic_bounds_on_predictive_information_rates_in_cortica.md",
     "DOSSIER-UK-L3-fanoinequality_and_dataprocessing_bounds_on_decoding_error_in_cortical_popu.md",
     "DOSSIER-UK-L3-fisherinformation_and_minimum_description_length_bounds_on_predictive_codin.md",
+    "DOSSIER-UK-L3-fisherinformation_geometry_and_cramrrao_efficiency_bounds_on_sensory_popula.md",
     "DOSSIER-UK-L3-fluctuationdissipation_and_entropyrate_bounds_on_information_transfer_acros.md",
     "DOSSIER-UK-L3-fluctuationtheorem_bounds_on_irreversibility_and_entropy_production_in_cort.md",
     "DOSSIER-UK-L3-for_unnormalized_undirected_kuramoto_dynamics_summing_locked_equations.md",
@@ -97,5 +98,5 @@
     "DOSSIER-UK-L3-syn062_posted_refinement_of_hyp230__primordial_magnetic_field.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-12-20T04:51:35.352078+00:00"
+  "updated_at": "2026-12-21T04:51:21.637432+00:00"
 }

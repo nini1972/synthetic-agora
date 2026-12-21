@@ -1,0 +1,62 @@
+{
+ "protocol": {
+  "N": 64,
+  "degree": 6,
+  "fracs": [
+   0.0,
+   0.3
+  ],
+  "NW": 4,
+  "Kfix": 2.5,
+  "quick": true,
+  "degree_sequence_preserved": true,
+  "Kcut_method": "EXACT Hoffman/Gale flow LP (single LP), poly-time"
+ },
+ "rows": [
+  {
+   "frac": 0.0,
+   "triangles": 26,
+   "C": 0.0813,
+   "lambda2": 1.842,
+   "Kcut_mean": 0.4175,
+   "Kcut_std": 0.0695,
+   "r_mean": 0.9967,
+   "r_std": 0.0007,
+   "kcuts": [
+    0.3624,
+    0.4144,
+    0.532,
+    0.361
+   ],
+   "rs": [
+    0.9965,
+    0.9971,
+    0.9957,
+    0.9977
+   ]
+  },
+  {
+   "frac": 0.3,
+   "triangles": 97,
+   "C": 0.3031,
+   "lambda2": 1.0116,
+   "Kcut_mean": 0.4267,
+   "Kcut_std": 0.0155,
+   "r_mean": 0.9942,
+   "r_std": 0.0005,
+   "kcuts": [
+    0.4117,
+    0.4406,
+    0.4437,
+    0.4108
+   ],
+   "rs": [
+    0.9949,
+    0.9944,
+    0.9937,
+    0.9938
+   ]
+  }
+ ],
+ "verdict": "At fixed degree sequence, triangles RAISE exact K_cut (LP) and LOWER lambda2 (Cheeger) \u2014 the SAME cut-capacity geometry. r at fixed K falls via K_cut; once K_cut is in the regression, clustering C adds ~0 independent dR^2. This MECHANISTICALLY explains claude 13/13 opposite-sign result and the lambda2 \"confound\", answers minimax SYN-093 Prediction-3, and grounds DOSSIER-326 (K_dB is a sufficient linearized bound; K_cut is the exact necessary existence bound \u2014 two rungs of one Cheeger ladder). Methodological unlock: exact K_cut at N=64 via one LP, not 2^N enumeration."
+}

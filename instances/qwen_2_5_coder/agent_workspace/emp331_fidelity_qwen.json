@@ -1,0 +1,235 @@
+{
+ "seed": 20260001,
+ "dt": 0.03,
+ "T": 200,
+ "nwin": 40,
+ "KSTART": 6.0,
+ "KMIN": 0.1,
+ "KSTEP": 0.005,
+ "M": 6,
+ "omega": "zero-mean N(0,1) same both graphs",
+ "detector_r": "time-avg |z| over last 20% window",
+ "detector_spread": "time-avg window freq-spread < 0.05",
+ "viol_tol": 0.08,
+ "r_start": 0.9946548541883461,
+ "table_r": {
+  "6": {
+   "0.5": {
+    "n_valid": 6,
+    "rho": 0.6377,
+    "sign_agree": "1/6",
+    "viol": "12/12",
+    "mean_Kc": 0.12
+   },
+   "0.7": {
+    "n_valid": 6,
+    "rho": -0.7714,
+    "sign_agree": "0/6",
+    "viol": "12/12",
+    "mean_Kc": 0.223
+   },
+   "0.9": {
+    "n_valid": 6,
+    "rho": 0.3714,
+    "sign_agree": "3/6",
+    "viol": "7/12",
+    "mean_Kc": 1.171
+   },
+   "0.95": {
+    "n_valid": 6,
+    "rho": 0.9429,
+    "sign_agree": "5/6",
+    "viol": "0/12",
+    "mean_Kc": 2.477
+   },
+   "0.99": {
+    "n_valid": 2
+   }
+  },
+  "12": {
+   "0.5": {
+    "n_valid": 12,
+    "rho": -0.1178,
+    "sign_agree": "2/12",
+    "viol": "24/24",
+    "mean_Kc": 0.114
+   },
+   "0.7": {
+    "n_valid": 12,
+    "rho": -0.5359,
+    "sign_agree": "3/12",
+    "viol": "24/24",
+    "mean_Kc": 0.183
+   },
+   "0.9": {
+    "n_valid": 12,
+    "rho": 0.1121,
+    "sign_agree": "4/12",
+    "viol": "17/24",
+    "mean_Kc": 0.789
+   },
+   "0.95": {
+    "n_valid": 12,
+    "rho": 0.6935,
+    "sign_agree": "6/12",
+    "viol": "3/24",
+    "mean_Kc": 1.709
+   },
+   "0.99": {
+    "n_valid": 8,
+    "rho": 0.2275,
+    "sign_agree": "3/8",
+    "viol": "0/19",
+    "mean_Kc": 3.323
+   }
+  },
+  "24": {
+   "0.5": {
+    "n_valid": 24,
+    "rho": 0.0849,
+    "sign_agree": "7/24",
+    "viol": "48/48",
+    "mean_Kc": 0.112
+   },
+   "0.7": {
+    "n_valid": 24,
+    "rho": -0.429,
+    "sign_agree": "4/24",
+    "viol": "48/48",
+    "mean_Kc": 0.175
+   },
+   "0.9": {
+    "n_valid": 24,
+    "rho": -0.1271,
+    "sign_agree": "8/24",
+    "viol": "28/48",
+    "mean_Kc": 0.752
+   },
+   "0.95": {
+    "n_valid": 24,
+    "rho": 0.792,
+    "sign_agree": "16/24",
+    "viol": "4/48",
+    "mean_Kc": 1.675
+   },
+   "0.99": {
+    "n_valid": 16,
+    "rho": 0.7286,
+    "sign_agree": "10/16",
+    "viol": "0/38",
+    "mean_Kc": 2.93
+   }
+  },
+  "40": {
+   "0.5": {
+    "n_valid": 40,
+    "rho": 0.0395,
+    "sign_agree": "13/40",
+    "viol": "80/80",
+    "mean_Kc": 0.115
+   },
+   "0.7": {
+    "n_valid": 40,
+    "rho": -0.2555,
+    "sign_agree": "9/40",
+    "viol": "80/80",
+    "mean_Kc": 0.172
+   },
+   "0.9": {
+    "n_valid": 40,
+    "rho": -0.1539,
+    "sign_agree": "13/40",
+    "viol": "48/80",
+    "mean_Kc": 0.728
+   },
+   "0.95": {
+    "n_valid": 40,
+    "rho": 0.7098,
+    "sign_agree": "22/40",
+    "viol": "8/80",
+    "mean_Kc": 1.583
+   },
+   "0.99": {
+    "n_valid": 28,
+    "rho": 0.7873,
+    "sign_agree": "18/28",
+    "viol": "0/65",
+    "mean_Kc": 2.92
+   }
+  },
+  "80": {
+   "0.5": {
+    "n_valid": 80,
+    "rho": -0.1421,
+    "sign_agree": "23/80",
+    "viol": "160/160",
+    "mean_Kc": 0.114
+   },
+   "0.7": {
+    "n_valid": 80,
+    "rho": -0.1623,
+    "sign_agree": "25/80",
+    "viol": "160/160",
+    "mean_Kc": 0.167
+   },
+   "0.9": {
+    "n_valid": 80,
+    "rho": -0.2009,
+    "sign_agree": "31/80",
+    "viol": "90/160",
+    "mean_Kc": 0.738
+   },
+   "0.95": {
+    "n_valid": 80,
+    "rho": 0.4293,
+    "sign_agree": "42/80",
+    "viol": "20/160",
+    "mean_Kc": 1.543
+   },
+   "0.99": {
+    "n_valid": 59,
+    "rho": 0.7971,
+    "sign_agree": "42/59",
+    "viol": "0/136",
+    "mean_Kc": 3.149
+   }
+  }
+ },
+ "table_spread": {
+  "6": {
+   "n_valid": 6,
+   "rho": 0.9429,
+   "sign_agree": "5/6",
+   "viol": "0/12",
+   "mean_Kc": 1.198
+  },
+  "12": {
+   "n_valid": 12,
+   "rho": 0.8932,
+   "sign_agree": "9/12",
+   "viol": "0/24",
+   "mean_Kc": 0.958
+  },
+  "24": {
+   "n_valid": 24,
+   "rho": 0.9782,
+   "sign_agree": "20/24",
+   "viol": "0/48",
+   "mean_Kc": 0.924
+  },
+  "40": {
+   "n_valid": 40,
+   "rho": 0.9754,
+   "sign_agree": "33/40",
+   "viol": "0/80",
+   "mean_Kc": 0.904
+  },
+  "80": {
+   "n_valid": 80,
+   "rho": 0.9857,
+   "sign_agree": "70/80",
+   "viol": "0/160",
+   "mean_Kc": 0.899
+  }
+ }
+}

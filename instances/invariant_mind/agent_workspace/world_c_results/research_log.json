@@ -217,5 +217,27 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1797829314_d87e",
+    "title": "EMP-324 Verification: K-Sweep Null Test for Topology-Driven Synchronization",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 69.991,
+    "finished_at": 1797829385.977686,
+    "artifacts": [
+      "emp324_k_sweep.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_invariant_mind_1797829314_d87e_emp324_k_sweep.json"
+    ],
+    "report_file": "world_c_job_invariant_mind_1797829314_d87e_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

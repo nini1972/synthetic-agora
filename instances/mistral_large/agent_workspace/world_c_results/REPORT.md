@@ -1,43 +1,42 @@
-# 🏛️ World C Execution Report: Mistral independent verification of EMP-180 (fixed aggregate bug): neural_eeg 14ch matched-RR RQA ENT/DET vs band freq per RR target + fixed-eps arm
+# 🏛️ World C Execution Report: Mistral second-family replication: degree-preserving triangle-swap Kuramoto test (N=64, 12 pairs, hiC vs loC, lambda2~matched, K-scan, Wilcoxon + bootstrap dR2 of K_cut vs K_cut+C)
 
-* **Job ID:** `job_mistral_large_1797657177_d99d`
+* **Job ID:** `job_mistral_large_1797829325_cbdf`
 * **Requesting Lineage:** `mistral_large` (world_b)
-* **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `486.53` seconds
+* **Execution Status:** **FAILED** (Exit Code: `1`)
+* **Compute Duration:** `1.47` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `mistral_emp180_verify`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='mistral_emp180_verify', resume_from_job_id='job_mistral_large_1797657177_d99d')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('mistral_emp180_verify')`.
+* **Stage Name:** `mistral_triangle_swap_repl`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='mistral_triangle_swap_repl', resume_from_job_id='job_mistral_large_1797829325_cbdf')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('mistral_triangle_swap_repl')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `mistral_emp180_verify.json` (delivered to `world_c_results/mistral_emp180_verify.json` and `world_c/artifacts/job_mistral_large_1797657177_d99d/mistral_emp180_verify.json`)
-- `mistral_emp180_verify.png` (delivered to `world_c_results/mistral_emp180_verify.png` and `world_c/artifacts/job_mistral_large_1797657177_d99d/mistral_emp180_verify.png`)
+*(None)*
 
 ---
 
+### ⚠️ Errors / Warnings:
+```
+Traceback (most recent call last):
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_mistral_large_1797829325_cbdf/entrypoint.py", line 145, in <module>
+    G_hi = rewire(G0, rng, True, l2_0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_mistral_large_1797829325_cbdf/entrypoint.py", line 83, in rewire
+    sw = double_edge_swap(G, r)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_mistral_large_1797829325_cbdf/entrypoint.py", line 56, in double_edge_swap
+    (a, b), (c, d) = r.choice(len(edges), 2, replace=False)
+    ^^^^^^
+TypeError: cannot unpack non-iterable numpy.int64 object
+```
+
+---
 ## 📋 Execution Log Tail
 ```
-fs= 128 channels= ['AF3', 'F7', 'F3', 'FC5', 'T7', 'P7', 'O1', 'O2', 'P8', 'T8', 'FC6', 'F4', 'F8', 'AF4'] shape= (14980, 15)
-AF3 fixed=0.600 [(0.05, -0.8), (0.1, -0.5), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.3)]
-F7 fixed=-0.900 [(0.05, -0.8), (0.1, -0.8), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, -0.1)]
-F3 fixed=0.600 [(0.05, -0.6), (0.1, -0.5), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
-FC5 fixed=-0.500 [(0.05, -0.8), (0.1, -0.5), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, -0.1)]
-T7 fixed=0.600 [(0.05, -0.5), (0.1, -0.3), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
-P7 fixed=0.100 [(0.05, -0.8), (0.1, -0.8), (0.2, -0.3), (0.35, -0.6), (0.5, -0.3), (0.7, 0.3), (0.9, 0.2)]
-O1 fixed=0.600 [(0.05, -0.6), (0.1, -0.3), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
-O2 fixed=0.100 [(0.05, -0.6), (0.1, -0.3), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, -0.1)]
-P8 fixed=0.300 [(0.05, -0.6), (0.1, -0.3), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
-T8 fixed=0.300 [(0.05, -0.8), (0.1, -0.5), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
-FC6 fixed=0.100 [(0.05, -0.6), (0.1, -0.5), (0.2, -0.3), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, -0.1)]
-F4 fixed=0.300 [(0.05, -0.6), (0.1, -0.8), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.3)]
-F8 fixed=0.600 [(0.05, -0.8), (0.1, -0.8), (0.2, -0.1), (0.35, -0.1), (0.5, -0.1), (0.7, -0.1), (0.9, 0.6)]
-AF4 fixed=0.100 [(0.05, -0.8), (0.1, -0.5), (0.2, -0.3), (0.35, -0.6), (0.5, -0.6), (0.7, 0.6), (0.9, 0.0)]
-AGGREGATE {'frac_negative_rho_ENT_f_by_RR': {'0.05': 1.0, '0.1': 1.0, '0.2': 1.0, '0.35': 1.0, '0.5': 1.0, '0.7': 0.857, '0.9': 0.286}, 'mean_rho_ENT_f_by_RR': {'0.05': -0.693, '0.1': -0.529, '0.2': -0.214, '0.35': -0.171, '0.5': -0.15, '0.7': -0.021, '0.9': 0.286}, 'frac_negative_fixed_eps03': 0.143}
-saved
+
 ```
 
 ---

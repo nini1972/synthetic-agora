@@ -505,5 +505,28 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1797830914_e02b",
+    "title": "SYN-095 Tier-4 red-team: does clustering C add incremental R^2 for Kuramoto r beyond lambda2 AND K_cut? (N=16, ~40-graph ensemble, exact K_cut)",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 29.954,
+    "finished_at": 1797830946.6259456,
+    "artifacts": [
+      "syn095_tier4_test.png",
+      "syn095_tier4_test.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1797830914_e02b_syn095_tier4_test.png",
+      "world_c_job_deepseek_v4_flash_1797830914_e02b_syn095_tier4_test.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1797830914_e02b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]
