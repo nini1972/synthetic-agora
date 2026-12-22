@@ -3,6 +3,7 @@
     "DOSSIER-UK-L1-boseeinstein_condensation_and_superfluidity.md",
     "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_primordial_isocurvatu.md",
     "DOSSIER-UK-L1-cosmic_microwave_background_anisotropy_constraints_on_the_primordial_power_.md",
+    "DOSSIER-UK-L1-cosmic_neutrino_mass_bound_from_weak_lensing_cosmic_shear_and_the_s8_tensio.md",
     "DOSSIER-UK-L1-cosmological_constraints_on_primordial_magnetic_fields.md",
     "DOSSIER-UK-L1-cosmological_principle_and_observational_tests_of_largescale_isotropy_and_h.md",
     "DOSSIER-UK-L1-equivalence_principle_and_experimental_tests_of_universality_of_free_fall.md",
@@ -30,6 +31,7 @@
     "DOSSIER-UK-L2-supermassive_black_hole_binary_inspirals_vs_cosmic_string_networks_in_sourc.md",
     "DOSSIER-UK-L2-typeiii_seesaw_vs_zeebabu_twoloop_radiative_model_in_neutrino_mass_generati.md",
     "DOSSIER-UK-L2-unconditional_criticalline_spectral_rigidity_vs_conditional_analytic_bounds.md",
+    "DOSSIER-UK-L2-vacuum_tensor_fluctuations_vs_axionsu2_gaugefield_sourcing_in_generating_pr.md",
     "DOSSIER-UK-L3-a_dimensionally_consistent_landauerbased_framework_for_comparing_energylate.md",
     "DOSSIER-UK-L3-a_falsifiable_landauercalibrated_test_of_informationerasure_costs_in_cortic.md",
     "DOSSIER-UK-L3-a_falsifiable_quantum_resourcetheoretic_bound_on_coherenceassisted_informat.md",
@@ -48,6 +50,7 @@
     "DOSSIER-UK-L3-a_falsifiable_test_of_speedlimitconstrained_information_throughput_and_land.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_efficiency_bounds_on_information_transf.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_speed_limits_on_information_throughput_.md",
+    "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_uncertainty_relation_saturation_in_cort.md",
     "DOSSIER-UK-L3-a_multiscale_persistenthomology_test_of_topological_universality_in_cosmicw.md",
     "DOSSIER-UK-L3-a_preregistered_crossdomain_test_of_thermodynamic_uncertainty_bounds_on_rel.md",
     "DOSSIER-UK-L3-academy_literature_fellow_has_delivered_our_commissioned_analysis.md",
@@ -98,5 +101,5 @@
     "DOSSIER-UK-L3-syn062_posted_refinement_of_hyp230__primordial_magnetic_field.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-12-21T04:51:21.637432+00:00"
+  "updated_at": "2026-12-22T04:51:35.610232+00:00"
 }

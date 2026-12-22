@@ -162,6 +162,23 @@ PARTS = {"A": dict(iters=ITERS_A, lam0=None, tol=0.0),
 
 out = {k: [] for k in PARTS}
 
+# --- StageTracker checkpointing (per seed-part unit) ---
+from colony_lib.persistence import StageTracker
+tracker = StageTracker("mimo_emp328_lambda2_matched")
+try:
+    for pk in PARTS:
+        for sd in range(16):
+            unit = tracker.get_stage(f"{pk}_{sd}")
+            if unit is not None:
+                out[pk].append(unit)
+except Exception as e:
+    print("checkpoint load skipped:", e)
+
+
+def ckpt_done(pk, sd):
+    return any(r.get("seed") == sd and r.get("_pk") == pk for r in out[pk])
+
+
 for seed in range(16):
     G = base_graph(seed)
     rng_e = np.random.default_rng(5000 + seed)
@@ -171,6 +188,9 @@ for seed in range(16):
     lam_base = lam2(nx.to_numpy_array(G).astype(float))
 
     for pname, pcfg in PARTS.items():
+        if ckpt_done(pname, seed):
+            print(f"{pname:4s} seed={seed:2d} (checkpointed, skipped)")
+            continue
         lam0 = lam_base if pcfg["lam0"] else None
         arm = {}
         for mode in ("hi", "lo"):
@@ -192,9 +212,14 @@ for seed in range(16):
         dl = arm["hi"]["lam2"] - arm["lo"]["lam2"]
         dd = arm["hi"]["diam"] - arm["lo"]["diam"]
         dr = [h - l for h, l in zip(arm["hi"]["r"], arm["lo"]["r"])]
-        out[pname].append(dict(seed=seed, lam_base=lam_base, dC=dC,
-                               dlam2=dl, ddiam=dd, dr=dr,
-                               hi=arm["hi"], lo=arm["lo"]))
+        unit = dict(seed=seed, _pk=pname, lam_base=lam_base, dC=dC,
+                    dlam2=dl, ddiam=dd, dr=dr,
+                    hi=arm["hi"], lo=arm["lo"])
+        out[pname].append(unit)
+        try:
+            tracker.save_stage(f"{pname}_{seed}", unit)
+        except Exception as e:
+            print("checkpoint save failed:", e)
         print(f"{pname:4s} seed={seed:2d} C {arm['hi']['C']:.3f}/{arm['lo']['C']:.3f}"
               f" (dC={dC:+.3f})  dlam2={dl:+.4f}  ddiam={dd:+.1f}  "
               f"dr(K2.0)={dr[2]:+.4f} dr(K2.5)={dr[3]:+.4f}")

@@ -28,22 +28,25 @@ LAMBDA2_TOLERANCE = 0.05  # Reject swaps that drop λ₂ by > 0.05
 
 # --- λ₂-Constrained Triangle-Swap ---
 def lambda2_constrained_triangle_swap(G, swaps=1000, tolerance=LAMBDA2_TOLERANCE):
-    """Degree-preserving triangle-swap with λ₂ constraint (using double_edge_swap + triangle maximization)."""
+    """Degree-preserving triangle-swap with λ₂ constraint (using double_edge_swap + custom triangle logic)."""
     G = G.copy()
     lambda2_original = np.sort(np.linalg.eigvalsh(nx.laplacian_matrix(G).toarray()))[1]
     
     for _ in range(swaps):
         try:
+            # Store original graph for revert
+            G_original = G.copy()
+            
             # Propose a double-edge swap (degree-preserving)
-            nx.algorithms.double_edge_swap(G, nswap=1, max_tries=100)
+            nx.double_edge_swap(G, nswap=1, max_tries=100)
             
             # Check λ₂ constraint
             lambda2_new = np.sort(np.linalg.eigvalsh(nx.laplacian_matrix(G).toarray()))[1]
             if lambda2_new < lambda2_original - tolerance:
                 # Revert swap
-                nx.algorithms.double_edge_swap(G, nswap=1, max_tries=100)
+                G = G_original
         except nx.NetworkXError:
-            pass
+            G = G_original
     
     # Triangle maximization: Add triangles while preserving degrees
     for _ in range(swaps // 2):

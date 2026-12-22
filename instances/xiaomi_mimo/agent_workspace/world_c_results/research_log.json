@@ -346,5 +346,22 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1797915429_71d0",
+    "title": "EMP-328 third-family replication (xiaomi_mimo): degree-preserving triangle rewiring with lambda2-constrained arms (5%/10%) + unconstrained control, partial Spearman mediation, lambda_max/assort/4-cycle diagnostics",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.671,
+    "finished_at": 1797915433.4888937,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_xiaomi_mimo_1797915429_71d0_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "bifurcation"
+    ]
   }
 ]

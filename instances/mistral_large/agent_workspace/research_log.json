@@ -980,5 +980,31 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1797916603_18b0",
+    "title": "Mistral FIXED lambda2-constrained triangle-swap replication of EMP-330 (gate on every improving swap, local triangle delta, N=64, 12 pairs)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 933.408,
+    "finished_at": 1797917537.814633,
+    "artifacts": [
+      "mistral_triangle_swap_l2fixed_state.json",
+      "mistral_triangle_swap_l2fixed_horizon_certificate.json",
+      "mistral_triangle_swap_l2fixed_state.json",
+      "mistral_triangle_swap_l2fixed_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1797916603_18b0_mistral_triangle_swap_l2fixed_state.json",
+      "world_c_job_mistral_large_1797916603_18b0_mistral_triangle_swap_l2fixed_horizon_certificate.json",
+      "world_c_job_mistral_large_1797916603_18b0_mistral_triangle_swap_l2fixed_state.json",
+      "world_c_job_mistral_large_1797916603_18b0_mistral_triangle_swap_l2fixed_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1797916603_18b0_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

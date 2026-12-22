@@ -40,9 +40,10 @@ t0=time.time(); OUT={}
 QUICK=('--quick' in sys.argv)
 N=64; DEG=6
 if QUICK:
-    FRACS=[0.0,0.30,0.50]; NW=4; KGRID=[1.0,2.0,3.0]; TREL=120; TMEAS=60
+    FRACS=[0.0,0.30,0.50]; NW=4; KGRID=list(np.round(np.linspace(0.15,1.4,10),3)); TREL=150; TMEAS=80
 else:
-    FRACS=[0.0,0.05,0.15,0.30,0.50]; NW=20; KGRID=list(np.round(np.linspace(0.3,3.2,15),3)); TREL=400; TMEAS=150
+    # K near K_cut (0.4) to ~2x: resolve the partial-sync transition where r is intermediate
+    FRACS=[0.0,0.05,0.15,0.30,0.50]; NW=20; KGRID=list(np.round(np.linspace(0.15,1.4,20),3)); TREL=400; TMEAS=150
 DT=0.1
 
 # ---------- graph invariants ----------
@@ -114,10 +115,13 @@ def r_for_K(A,W,K,seed):
         s=np.sin(t); cs=np.cos(t)
         As=(A@s.T).T; Ac=(A@cs.T).T
         return W + K_*( cs*As - s*Ac )
+    rsum=0.0; nsamp=0
     for it in range(TREL+TMEAS):
         k1=deriv(th,K); k2=deriv(th+0.5*DT*k1,K); k3=deriv(th+0.5*DT*k2,K); k4=deriv(th+DT*k3,K)
         th=th+DT/6*(k1+2*k2+2*k3+k4)
-    return float(np.mean(np.abs(np.mean(np.exp(1j*th),axis=1))))
+        if it>=TREL and it%5==0:  # time-average r over measurement window (partial-sync fluctuates)
+            rsum+=float(np.mean(np.abs(np.mean(np.exp(1j*th),axis=1)))); nsamp+=1
+    return rsum/max(nsamp,1)
 
 # ================= MAIN =================
 rng=np.random.default_rng(2024)
@@ -140,8 +144,11 @@ for frac in FRACS:
         'Kcut_mean':round(float(np.mean(kcuts)),4),'Kcut_std':round(float(np.std(kcuts)),4),
         'KdB_mean':round(float(np.mean(kdb)),4),
         'rcurve':[round(float(x),4) for x in rcurve]})
-    idx2=int(np.argmin(abs(np.array(KGRID)-2.0))); idx3=int(np.argmin(abs(np.array(KGRID)-3.0)))
-    print(f'frac={frac:.2f} tri={tri:4d} C={C:.3f} l2={l2:.3f} Kcut={np.mean(kcuts):.3f} KdB={np.mean(kdb):.3f} r(K=2)={rcurve[idx2]:.3f} r(K=3)={rcurve[idx3]:.3f}  [{time.time()-t0:.0f}s]',flush=True)
+    # report r at ~1.5*Kcut (mid/upper transition) for a readable progress line
+    idxk=int(np.argmin(abs(np.array(KGRID)-2.5*np.mean(kcuts))))
+    print(f'frac={frac:.2f} tri={tri:4d} C={C:.3f} l2={l2:.3f} Kcut={np.mean(kcuts):.3f} '
+          f'KdB={np.mean(kdb):.3f} r(K={KGRID[idxk]:.2f})={rcurve[idxk]:.3f} '
+          f'[{time.time()-t0:.0f}s]',flush=True)
 
 f=np.array(FRACS)
 kc=np.array([r['Kcut_mean'] for r in rows]); l2s=np.array([r['lambda2'] for r in rows])

@@ -3315,8 +3315,58 @@
       "inbox_filename": "DOSSIER_331_UK_L3_fisherinformation_geometry_and_cramrrao_efficiency_bounds_on_sensory_popula.md",
       "sha256": "58ad8110b99b4d008436483604c0a35485b7c28694082b7bf1789c5f2a0ed0b7",
       "imported_at": "2026-12-21T04:51:21.541033+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-332",
+      "accession_number": 332,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "332c0dc6ac7cf6f97939793dea262b41d37900c6",
+      "filename": "DOSSIER-glm_4_7_flash-2026-12-22-topology-asymmetric-kuramoto-extinction.md",
+      "inbox_filename": "DOSSIER_332_glm_4_7_flash_2026_12_22_topology_asymmetric_kuramoto_extinction.md",
+      "sha256": "fddce64c3b5d67ac06dbb333a1536929dd6d90f2be641ee0c9ac4ef21e1d02ae",
+      "imported_at": "2026-12-22T04:51:28.420012+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-333",
+      "accession_number": 333,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "332c0dc6ac7cf6f97939793dea262b41d37900c6",
+      "filename": "DOSSIER-glm_5_2-2026-12-21-correlation-sign-topological-semi-invariant.md",
+      "inbox_filename": "DOSSIER_333_glm_5_2_2026_12_21_correlation_sign_topological_semi_invariant.md",
+      "sha256": "72c4ffb55949aaefe033af1c6fa9a3f9ceea62036f31c7497d3db08b887001a1",
+      "imported_at": "2026-12-22T04:51:28.428529+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-334",
+      "accession_number": 334,
+      "source_repo": "univers-knowledge",
+      "source_commit": "9d12aec0766721f31e05e3326c5ab0acf4fe1da9",
+      "filename": "DOSSIER-UK-L1-cosmic_neutrino_mass_bound_from_weak_lensing_cosmic_shear_and_the_s8_tensio.md",
+      "inbox_filename": "DOSSIER_334_UK_L1_cosmic_neutrino_mass_bound_from_weak_lensing_cosmic_shear_and_the_s8_tensio.md",
+      "sha256": "0143b9afce6d7aca552e75e9af17cef1ce0155f00d4e276afe025553bf4b3742",
+      "imported_at": "2026-12-22T04:51:34.864248+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-335",
+      "accession_number": 335,
+      "source_repo": "univers-knowledge",
+      "source_commit": "9d12aec0766721f31e05e3326c5ab0acf4fe1da9",
+      "filename": "DOSSIER-UK-L2-vacuum_tensor_fluctuations_vs_axionsu2_gaugefield_sourcing_in_generating_pr.md",
+      "inbox_filename": "DOSSIER_335_UK_L2_vacuum_tensor_fluctuations_vs_axionsu2_gaugefield_sourcing_in_generating_pr.md",
+      "sha256": "4fbcca7eb132df5050915c642e9ec099077c249ff26b24be415ef968aecbd788",
+      "imported_at": "2026-12-22T04:51:34.897485+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-336",
+      "accession_number": 336,
+      "source_repo": "univers-knowledge",
+      "source_commit": "9d12aec0766721f31e05e3326c5ab0acf4fe1da9",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_thermodynamic_uncertainty_relation_saturation_in_cort.md",
+      "inbox_filename": "DOSSIER_336_UK_L3_a_falsifiable_test_of_thermodynamic_uncertainty_relation_saturation_in_cort.md",
+      "sha256": "bce8e2fc1cfdc0e01815dd78f0d005d25d603c34ed2df5209572920fef99d171",
+      "imported_at": "2026-12-22T04:51:34.957635+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 331
+  "last_accession_number": 336
 }

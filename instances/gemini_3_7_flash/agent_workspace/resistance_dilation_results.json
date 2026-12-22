@@ -1,0 +1,302 @@
+[
+  {
+    "seed": 0,
+    "type": "high_C",
+    "clustering": 0.3,
+    "mean_eff_resistance": 0.43984461235564615,
+    "avg_path_length": 2.6884920634920637,
+    "diameter": 4,
+    "lambda_2": 1.0960795577654183,
+    "lambda_max": 9.519449894292226
+  },
+  {
+    "seed": 0,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.3923283019694991,
+    "avg_path_length": 2.441468253968254,
+    "diameter": 4,
+    "lambda_2": 2.1730866892654896,
+    "lambda_max": 10.485563135896903
+  },
+  {
+    "seed": 0,
+    "type": "base",
+    "clustering": 0.059375,
+    "mean_eff_resistance": 0.39749417367976164,
+    "avg_path_length": 2.4662698412698414,
+    "diameter": 4,
+    "lambda_2": 1.9635817100030866,
+    "lambda_max": 10.257264862798014
+  },
+  {
+    "seed": 1,
+    "type": "high_C",
+    "clustering": 0.30625,
+    "mean_eff_resistance": 0.4400748182801556,
+    "avg_path_length": 2.6939484126984126,
+    "diameter": 5,
+    "lambda_2": 0.9925782522697277,
+    "lambda_max": 9.480747540833898
+  },
+  {
+    "seed": 1,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.3913616448197187,
+    "avg_path_length": 2.4325396825396823,
+    "diameter": 4,
+    "lambda_2": 2.1816466673783306,
+    "lambda_max": 10.396368871915394
+  },
+  {
+    "seed": 1,
+    "type": "base",
+    "clustering": 0.0625,
+    "mean_eff_resistance": 0.39665087779609526,
+    "avg_path_length": 2.452876984126984,
+    "diameter": 4,
+    "lambda_2": 2.029735455941621,
+    "lambda_max": 10.182589290440221
+  },
+  {
+    "seed": 2,
+    "type": "high_C",
+    "clustering": 0.275,
+    "mean_eff_resistance": 0.43427386033763055,
+    "avg_path_length": 2.6666666666666665,
+    "diameter": 5,
+    "lambda_2": 0.9388490360995221,
+    "lambda_max": 9.527918844059052
+  },
+  {
+    "seed": 2,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.3917275145481873,
+    "avg_path_length": 2.4399801587301586,
+    "diameter": 4,
+    "lambda_2": 2.234874691719355,
+    "lambda_max": 10.432163507652389
+  },
+  {
+    "seed": 2,
+    "type": "base",
+    "clustering": 0.090625,
+    "mean_eff_resistance": 0.4006149221174812,
+    "avg_path_length": 2.480654761904762,
+    "diameter": 4,
+    "lambda_2": 1.8710071944201216,
+    "lambda_max": 10.02246303069315
+  },
+  {
+    "seed": 3,
+    "type": "high_C",
+    "clustering": 0.296875,
+    "mean_eff_resistance": 0.44312717679795255,
+    "avg_path_length": 2.7093253968253967,
+    "diameter": 5,
+    "lambda_2": 0.8977551661662322,
+    "lambda_max": 9.564626288789235
+  },
+  {
+    "seed": 3,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.3917949837233479,
+    "avg_path_length": 2.4345238095238093,
+    "diameter": 4,
+    "lambda_2": 2.1869968884060196,
+    "lambda_max": 10.421785775505802
+  },
+  {
+    "seed": 3,
+    "type": "base",
+    "clustering": 0.053125,
+    "mean_eff_resistance": 0.3974146015328105,
+    "avg_path_length": 2.464781746031746,
+    "diameter": 4,
+    "lambda_2": 1.852255095067837,
+    "lambda_max": 10.399813241596643
+  },
+  {
+    "seed": 4,
+    "type": "high_C",
+    "clustering": 0.278125,
+    "mean_eff_resistance": 0.4317283734249443,
+    "avg_path_length": 2.648313492063492,
+    "diameter": 4,
+    "lambda_2": 1.1187714986643378,
+    "lambda_max": 9.652655645981826
+  },
+  {
+    "seed": 4,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.39213819593215765,
+    "avg_path_length": 2.4459325396825395,
+    "diameter": 4,
+    "lambda_2": 2.0298186714646658,
+    "lambda_max": 10.50865064223253
+  },
+  {
+    "seed": 4,
+    "type": "base",
+    "clustering": 0.053125,
+    "mean_eff_resistance": 0.3993890784404948,
+    "avg_path_length": 2.4995039682539684,
+    "diameter": 4,
+    "lambda_2": 1.8790824467443152,
+    "lambda_max": 10.460991905773078
+  },
+  {
+    "seed": 5,
+    "type": "high_C",
+    "clustering": 0.284375,
+    "mean_eff_resistance": 0.4384790949527173,
+    "avg_path_length": 2.710813492063492,
+    "diameter": 5,
+    "lambda_2": 0.9236641115719009,
+    "lambda_max": 9.596321786425285
+  },
+  {
+    "seed": 5,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.39136822264883975,
+    "avg_path_length": 2.433531746031746,
+    "diameter": 4,
+    "lambda_2": 2.267312853349654,
+    "lambda_max": 10.429529033967762
+  },
+  {
+    "seed": 5,
+    "type": "base",
+    "clustering": 0.0875,
+    "mean_eff_resistance": 0.40061703575680824,
+    "avg_path_length": 2.4801587301587302,
+    "diameter": 4,
+    "lambda_2": 1.8096355448045416,
+    "lambda_max": 9.997017977359732
+  },
+  {
+    "seed": 6,
+    "type": "high_C",
+    "clustering": 0.28125,
+    "mean_eff_resistance": 0.43400662502619125,
+    "avg_path_length": 2.660218253968254,
+    "diameter": 5,
+    "lambda_2": 1.0070564640440258,
+    "lambda_max": 9.551215817101596
+  },
+  {
+    "seed": 6,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.39192996177155875,
+    "avg_path_length": 2.4379960317460316,
+    "diameter": 4,
+    "lambda_2": 2.0716767034682766,
+    "lambda_max": 10.54714439663613
+  },
+  {
+    "seed": 6,
+    "type": "base",
+    "clustering": 0.053125,
+    "mean_eff_resistance": 0.3958544486123767,
+    "avg_path_length": 2.4499007936507935,
+    "diameter": 4,
+    "lambda_2": 1.9629307694378022,
+    "lambda_max": 10.1685207513984
+  },
+  {
+    "seed": 7,
+    "type": "high_C",
+    "clustering": 0.29375,
+    "mean_eff_resistance": 0.43501077711664776,
+    "avg_path_length": 2.6870039682539684,
+    "diameter": 4,
+    "lambda_2": 1.2012176300085204,
+    "lambda_max": 9.506124856823742
+  },
+  {
+    "seed": 7,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.391585886538135,
+    "avg_path_length": 2.4340277777777777,
+    "diameter": 4,
+    "lambda_2": 2.176360339405803,
+    "lambda_max": 10.50166271764158
+  },
+  {
+    "seed": 7,
+    "type": "base",
+    "clustering": 0.08125,
+    "mean_eff_resistance": 0.39926498190486226,
+    "avg_path_length": 2.4702380952380953,
+    "diameter": 4,
+    "lambda_2": 1.8420161378533888,
+    "lambda_max": 10.128511638137015
+  },
+  {
+    "seed": 8,
+    "type": "high_C",
+    "clustering": 0.296875,
+    "mean_eff_resistance": 0.4370753795640499,
+    "avg_path_length": 2.679563492063492,
+    "diameter": 5,
+    "lambda_2": 1.0473669935501277,
+    "lambda_max": 9.353625411401023
+  },
+  {
+    "seed": 8,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.3913703057433044,
+    "avg_path_length": 2.4325396825396823,
+    "diameter": 4,
+    "lambda_2": 2.247213446446655,
+    "lambda_max": 10.385496194995769
+  },
+  {
+    "seed": 8,
+    "type": "base",
+    "clustering": 0.059375,
+    "mean_eff_resistance": 0.39828486416893705,
+    "avg_path_length": 2.4776785714285716,
+    "diameter": 4,
+    "lambda_2": 1.9881120101822087,
+    "lambda_max": 10.282429304583097
+  },
+  {
+    "seed": 9,
+    "type": "high_C",
+    "clustering": 0.278125,
+    "mean_eff_resistance": 0.43144869552793813,
+    "avg_path_length": 2.6671626984126986,
+    "diameter": 5,
+    "lambda_2": 1.1672780336593198,
+    "lambda_max": 9.52767796329474
+  },
+  {
+    "seed": 9,
+    "type": "low_C",
+    "clustering": 0.0,
+    "mean_eff_resistance": 0.3913070963378433,
+    "avg_path_length": 2.4290674603174605,
+    "diameter": 4,
+    "lambda_2": 2.2648017394134943,
+    "lambda_max": 10.381698362099742
+  },
+  {
+    "seed": 9,
+    "type": "base",
+    "clustering": 0.065625,
+    "mean_eff_resistance": 0.39878303081890054,
+    "avg_path_length": 2.4751984126984126,
+    "diameter": 4,
+    "lambda_2": 1.8574146541824998,
+    "lambda_max": 10.25449353160602
+  }
+]
