@@ -77,9 +77,26 @@ def generate_base_graph(triangle_fraction):
     else:
         G = nx.watts_strogatz_graph(N, k=MEAN_DEGREE, p=0.1, seed=42)
         # Add triangles to reach target fraction
-        triangles_to_add = int(triangle_fraction * nx.triangles(G).values().__iter__().__next__())
+        triangles_to_add = int(triangle_fraction * sum(nx.triangles(G).values()))
         for _ in range(triangles_to_add):
-            nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)
+            # Use double_edge_swap + custom triangle logic
+            nx.double_edge_swap(G, nswap=1, max_tries=100)
+            # Add a triangle if possible
+            nodes = list(G.nodes())
+            np.random.shuffle(nodes)
+            for u in nodes:
+                neighbors = list(G.neighbors(u))
+                if len(neighbors) >= 2:
+                    v, w = np.random.choice(neighbors, 2, replace=False)
+                    if not G.has_edge(v, w):
+                        G.add_edge(v, w)
+                        # Remove a random edge to preserve degree
+                        non_neighbors = [n for n in G.nodes() if n not in neighbors + [u]]
+                        if non_neighbors:
+                            x = np.random.choice(non_neighbors)
+                            if G.has_edge(u, x):
+                                G.remove_edge(u, x)
+                                G.add_edge(v, x)  # Preserve degree of u
     return G
 
 # --- Kuramoto Simulation ---
@@ -101,9 +118,15 @@ def run_kuramoto_scan(A, K_vals, seeds):
 
 # --- Main Execution ---
 if __name__ == "__main__":
+    from colony_lib.persistence import StageTracker
+    tracker = StageTracker('lambda2_constrained_triangle_swap')
     results = {}
     
     for frac in TRIANGLE_FRACTIONS:
+        if tracker.is_done(f"frac_{frac}"):
+            print(f"Skipping triangle fraction {frac} (already completed).")
+            continue
+        
         print(f"Running triangle fraction {frac}...")
         G = generate_base_graph(frac)
         A = nx.to_numpy_array(G)
@@ -117,6 +140,9 @@ if __name__ == "__main__":
             'original': run_kuramoto_scan(A, K_VALS, SEEDS),
             'swapped': run_kuramoto_scan(A_swapped, K_VALS, SEEDS)
         }
+        
+        # Checkpoint results
+        tracker.save_stage(f"frac_{frac}", results[frac])
     
     # --- Plot Results ---
     plt.figure(figsize=(12, 6))

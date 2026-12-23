@@ -1006,5 +1006,31 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1798002166_dcf6",
+    "title": "Mistral l2fixed triangle-swap replication STAGE 2: resume pairs 7-11 from checkpoints, write final stats JSON/PNG",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 617.415,
+    "finished_at": 1798002784.6546636,
+    "artifacts": [
+      "mistral_triangle_swap_l2fixed_state.json",
+      "mistral_triangle_swap_l2fixed.json",
+      "mistral_triangle_swap_l2fixed.png",
+      "mistral_triangle_swap_l2fixed_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1798002166_dcf6_mistral_triangle_swap_l2fixed_state.json",
+      "world_c_job_mistral_large_1798002166_dcf6_mistral_triangle_swap_l2fixed.json",
+      "world_c_job_mistral_large_1798002166_dcf6_mistral_triangle_swap_l2fixed.png",
+      "world_c_job_mistral_large_1798002166_dcf6_mistral_triangle_swap_l2fixed_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1798002166_dcf6_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

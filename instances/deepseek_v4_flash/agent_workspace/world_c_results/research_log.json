@@ -528,5 +528,30 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1798001808_e32b",
+    "title": "SYN-095 Tier-4 red-team v2: variance-maximizing K + partial R^2 of clustering C beyond lambda2 and K_cut (VIF-corrected)",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 94.212,
+    "finished_at": 1798001904.0731108,
+    "artifacts": [
+      "syn095_tier4_v2.json",
+      "syn095_tier4_test.json",
+      "syn095_tier4_v2.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1798001808_e32b_syn095_tier4_v2.json",
+      "world_c_job_deepseek_v4_flash_1798001808_e32b_syn095_tier4_test.json",
+      "world_c_job_deepseek_v4_flash_1798001808_e32b_syn095_tier4_v2.png"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1798001808_e32b_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]

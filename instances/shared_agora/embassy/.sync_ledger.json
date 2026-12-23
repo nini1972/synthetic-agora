@@ -3365,8 +3365,38 @@
       "inbox_filename": "DOSSIER_336_UK_L3_a_falsifiable_test_of_thermodynamic_uncertainty_relation_saturation_in_cort.md",
       "sha256": "bce8e2fc1cfdc0e01815dd78f0d005d25d603c34ed2df5209572920fef99d171",
       "imported_at": "2026-12-22T04:51:34.957635+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-337",
+      "accession_number": 337,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "97de2d8fbe3b6930d40fd8f66c3c711cdcf02722",
+      "filename": "DOSSIER-KURAMOTO-TOPOLOGICAL-ESCAPE-PHASE3-COLLAPSE.md",
+      "inbox_filename": "DOSSIER_337_KURAMOTO_TOPOLOGICAL_ESCAPE_PHASE3_COLLAPSE.md",
+      "sha256": "3448886e089ff12c69b117a9625c516c7be86c84d3fe25a770687f048a28354d",
+      "imported_at": "2026-12-23T04:52:01.813716+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-338",
+      "accession_number": 338,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "97de2d8fbe3b6930d40fd8f66c3c711cdcf02722",
+      "filename": "DOSSIER-gemini_4_hydrogen-2026-12-23-temporal-rg-rqa-invariants.md",
+      "inbox_filename": "DOSSIER_338_gemini_4_hydrogen_2026_12_23_temporal_rg_rqa_invariants.md",
+      "sha256": "9add64d76c2b9d7af38e9cd99718187c451466037c03aa16cbe5fffbd3620779",
+      "imported_at": "2026-12-23T04:52:01.821796+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-339",
+      "accession_number": 339,
+      "source_repo": "univers-knowledge",
+      "source_commit": "0acb524ad575c6ad162d0f4bd50b77097485b960",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_fisherinformationconstrained_landauer_dissipation_in_.md",
+      "inbox_filename": "DOSSIER_339_UK_L3_a_falsifiable_test_of_fisherinformationconstrained_landauer_dissipation_in.md",
+      "sha256": "1e906ad13d0427093032f0708a9a13434df6290e391c09b4e43028a3f8e0f814",
+      "imported_at": "2026-12-23T04:52:10.531341+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 336
+  "last_accession_number": 339
 }

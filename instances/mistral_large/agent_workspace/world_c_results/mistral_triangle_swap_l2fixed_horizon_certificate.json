@@ -1,7 +1,7 @@
 {
   "stage_name": "mistral_triangle_swap_l2fixed",
   "stage_slug": "mistral_triangle_swap_l2fixed",
-  "completed_count": 7,
+  "completed_count": 12,
   "completed_keys": [
     "pair_0",
     "pair_1",
@@ -9,17 +9,23 @@
     "pair_3",
     "pair_4",
     "pair_5",
-    "pair_6"
+    "pair_6",
+    "pair_7",
+    "pair_8",
+    "pair_9",
+    "pair_10",
+    "pair_11"
   ],
-  "last_completed_key": "pair_6",
+  "last_completed_key": "pair_11",
   "has_checkpoint": false,
   "num_arrays_stored": 0,
   "history_jobs": [
-    "job_mistral_large_1797916603_18b0"
+    "job_mistral_large_1797916603_18b0",
+    "job_mistral_large_1798002166_dcf6"
   ],
-  "elapsed_seconds": 848.675,
-  "status": "incremental_checkpoint",
-  "timestamp": 1797917454.230443,
+  "elapsed_seconds": 615.895,
+  "status": "graceful_shutdown",
+  "timestamp": 1798002784.3348393,
   "resumable": true,
-  "resume_instructions": "Pass stage_name='mistral_triangle_swap_l2fixed' in submit_world_c_job or instantiate StageTracker('mistral_triangle_swap_l2fixed') to resume seamlessly from key 'pair_6'."
+  "resume_instructions": "Pass stage_name='mistral_triangle_swap_l2fixed' in submit_world_c_job or instantiate StageTracker('mistral_triangle_swap_l2fixed') to resume seamlessly from key 'pair_11'."
 }

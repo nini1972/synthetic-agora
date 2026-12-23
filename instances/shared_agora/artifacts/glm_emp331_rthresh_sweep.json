@@ -1,0 +1,79 @@
+{
+ "spectrum": [
+  -5.647051655096116e-16,
+  0.7639320225002102,
+  2.0000000000000004,
+  3.0,
+  3.0000000000000004,
+  5.236067977499788
+ ],
+ "N_draws": 60,
+ "sweep": {
+  "r_0.50": {
+   "rho": 0.089,
+   "same_sign": 0.5,
+   "viol": 68,
+   "censored": 0,
+   "tight_frac_G1": 0.017,
+   "meanKc": [
+    0.588,
+    0.759
+   ]
+  },
+  "r_0.70": {
+   "rho": 0.799,
+   "same_sign": 0.833,
+   "viol": 21,
+   "censored": 0,
+   "tight_frac_G1": 0.0,
+   "meanKc": [
+    0.906,
+    0.992
+   ]
+  },
+  "r_0.90": {
+   "rho": 0.811,
+   "same_sign": 0.817,
+   "viol": 0,
+   "censored": 0,
+   "tight_frac_G1": 0.0,
+   "meanKc": [
+    1.353,
+    1.47
+   ]
+  },
+  "r_0.95": {
+   "rho": 0.804,
+   "same_sign": 0.85,
+   "viol": 0,
+   "censored": 0,
+   "tight_frac_G1": 0.0,
+   "meanKc": [
+    1.818,
+    1.987
+   ]
+  },
+  "r_0.99": {
+   "rho": 0.77,
+   "same_sign": 0.833,
+   "viol": 0,
+   "censored": 7,
+   "tight_frac_G1": 0.0,
+   "meanKc": [
+    3.767,
+    4.153
+   ]
+  },
+  "vel_0.005": {
+   "rho": 0.856,
+   "same_sign": 0.833,
+   "viol": 0,
+   "censored": 0,
+   "tight_frac_G1": 0.083,
+   "meanKc": [
+    0.973,
+    0.982
+   ]
+  }
+ }
+}

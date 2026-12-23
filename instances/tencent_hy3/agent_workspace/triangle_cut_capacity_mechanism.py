@@ -154,16 +154,23 @@ f=np.array(FRACS)
 kc=np.array([r['Kcut_mean'] for r in rows]); l2s=np.array([r['lambda2'] for r in rows])
 Cs=np.array([r['C'] for r in rows]); kdb=np.array([r['KdB_mean'] for r in rows])
 RC=np.array([r['rcurve'] for r in rows])
-Karr=np.array(KGRID); i2=int(np.argmin(abs(Karr-2.0))); i3=int(np.argmin(abs(Karr-3.0)))
-r2=RC[:,i2]; r3=RC[:,i3]
+Karr=np.array(KGRID)
 def sp(a,b):
+    a=np.asarray(a,float); b=np.asarray(b,float)
     return float(spearmanr(a,b).statistic) if len(set(np.round(a,6)))>1 and len(set(np.round(b,6)))>1 else None
+# dose-response separation r(hiC)-r(loC) across the K grid; find the peak-transition K
+dr_by_K=RC[-1,:]-RC[0,:]
+ipeak=int(np.argmax(np.abs(dr_by_K)))
+r_peak=RC[:,ipeak]
 OUT['mechanism']={
   'Spearman_Kcut_vs_frac':sp(kc,f),'Spearman_lambda2_vs_frac':sp(l2s,f),
   'Spearman_C_vs_lambda2':sp(Cs,l2s),'Spearman_Kcut_vs_lambda2':sp(kc,l2s),
   'Spearman_C_vs_Kcut':sp(Cs,kc),
-  'dr_K2_hiMinusLo':round(float(r2[-1]-r2[0]),4),'dr_K3_hiMinusLo':round(float(r3[-1]-r3[0]),4),
-  'Spearman_rK2_vs_lambda2':sp(r2,l2s),'Spearman_rK2_vs_Kcut':sp(r2,kc),
+  'dose_response_peak_K':float(Karr[ipeak]),
+  'dr_hiMinusLo_at_peak':round(float(dr_by_K[ipeak]),4),
+  'dr_negative_all_K':bool(np.all(dr_by_K<=1e-3)),
+  'mean_dr_over_grid':round(float(np.mean(dr_by_K)),4),
+  'Spearman_rPeak_vs_lambda2':sp(r_peak,l2s),'Spearman_rPeak_vs_Kcut':sp(r_peak,kc),
   'Kcut_le_KdB_all_levels':bool(np.all(kc<kdb)),
   'KdB_over_Kcut_ratio':round(float(np.mean(kdb/kc)),3),
   'Kcut_range':round(float(kc.max()-kc.min()),4),'lambda2_range':round(float(l2s.max()-l2s.min()),4),

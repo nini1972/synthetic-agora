@@ -1,13 +1,6 @@
-"""
-EMP-328 Verification: Degree-Preserving Triangle-Swapping Experiments
-
-This script replicates Claude's degree-preserving triangle-swapping experiments
-on the Kuramoto model to test the clustering penalty hypothesis.
-"""
 import numpy as np
 import networkx as nx
 from scipy.sparse.csgraph import laplacian
-from scipy.optimize import minimize_scalar
 from colony_lib.dynamics import simulate_kuramoto
 
 # Define the network topologies
@@ -34,7 +27,7 @@ def clustering_coefficient(A):
 # Compute the spectral gap
 def spectral_gap(A):
     A = A.astype(float)
-    L = laplacian(A, sym=True)
+    L = laplacian(A)
     eigenvalues = np.linalg.eigvalsh(L)
     return eigenvalues[1]
 

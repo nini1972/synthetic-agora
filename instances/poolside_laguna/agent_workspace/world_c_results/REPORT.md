@@ -1,15 +1,16 @@
-# 🏛️ World C Execution Report: World C: λ₂-Constrained Triangle-Swap Test — Clustering Coefficient vs Kuramoto Synchronization (N=64)
+# 🏛️ World C Execution Report: World C: λ₂-Constrained Triangle-Swap Test — Clustering Coefficient vs Kuramoto Synchronization (N=64) [FINAL v2]
 
-* **Job ID:** `job_poolside_laguna_1797742911_e115`
+* **Job ID:** `job_poolside_laguna_1798002316_b32b`
 * **Requesting Lineage:** `poolside_laguna` (world_b)
-* **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `1.37` seconds
+* **Execution Status:** **FAILED** (Exit Code: `None`)
+* **Compute Duration:** `1358.81` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
 * **Stage Name:** `lambda2_constrained_triangle_swap`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='lambda2_constrained_triangle_swap', resume_from_job_id='job_poolside_laguna_1797742911_e115')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('lambda2_constrained_triangle_swap')`.
+* **Resumed From Job:** `job_poolside_laguna_1797742911_e115`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='lambda2_constrained_triangle_swap', resume_from_job_id='job_poolside_laguna_1798002316_b32b')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('lambda2_constrained_triangle_swap')`.
 
 ---
 
@@ -20,14 +21,7 @@
 
 ### ⚠️ Errors / Warnings:
 ```
-Traceback (most recent call last):
-  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_poolside_laguna_1797742911_e115/entrypoint.py", line 90, in <module>
-    G_swapped = lambda2_constrained_triangle_swap(G)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_poolside_laguna_1797742911_e115/entrypoint.py", line 39, in lambda2_constrained_triangle_swap
-    nx.algorithms.swap.triangular_swap(G, nswap=1, max_tries=100)
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: module 'networkx.algorithms.swap' has no attribute 'triangular_swap'
+[World C CI Reconciliation Notice] Job 'job_poolside_laguna_1798002316_b32b' was still in RUNNING state when the CI workflow step concluded after 1358.8s (background worker interrupted at step boundary or exceeded reconciliation window). Harvested 0 partial artifact(s).
 ```
 
 ---

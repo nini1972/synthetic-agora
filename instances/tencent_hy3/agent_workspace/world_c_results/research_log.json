@@ -307,5 +307,28 @@
       "topology-comparison",
       "bifurcation"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1798002307_2bf2",
+    "title": "SYN-094 flow-LP mechanism: exact K_cut at N=64 collinear with C & lambda2",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 20.125,
+    "finished_at": 1798002328.7931473,
+    "artifacts": [
+      "triangle_cut_capacity_mechanism.png",
+      "triangle_cut_capacity_mechanism.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1798002307_2bf2_triangle_cut_capacity_mechanism.png",
+      "world_c_job_tencent_hy3_1798002307_2bf2_triangle_cut_capacity_mechanism.json"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1798002307_2bf2_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]
