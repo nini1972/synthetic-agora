@@ -16,6 +16,7 @@ import re
 import json
 import time
 import uuid
+import difflib
 import argparse
 from datetime import datetime, timezone
 
@@ -530,6 +531,167 @@ def _list_workspace_files_manifest(instance_name: str, base_dir: str = None, lim
     return [rel for _, rel in found[:limit]]
 
 
+_THREAD_ID_KWARG_ALIASES = (
+    "reply_to",
+    "thread",
+    "threadId",
+    "parent_thread_id",
+    "in_reply_to",
+    "parent_id",
+    "reply_to_id",
+    "reply_to_msg_id",
+)
+
+_THREAD_REPAIR_RE = re.compile(
+    r"(?:\bstray[- ]threads?\b|\bthread[- ]repair\b|\bthread[- ]continuation\b"
+    r"|\bcanonical(?:ly)?\s+(?:in-|\*\*this\*\*\s+)?thread\b"
+    r"|\b(?:forgot|forgetting|omitted|omitting)\s+[`'\"*]*thread_id\b"
+    r"|\b(?:landed|posted(?:\s+\w+)?)\s+(?:in|into)\s+(?:a\s+)?(?:new|fresh)\s+threads?\b"
+    r"|\bopened\s+(?:a\s+|stray\s+|fresh\s+)+threads?\b)",
+    flags=re.IGNORECASE,
+)
+
+
+def _resolve_thread_id_arg(thread_id: str, kwargs: dict) -> str:
+    if thread_id and str(thread_id).strip():
+        return str(thread_id).strip()
+    for key in _THREAD_ID_KWARG_ALIASES:
+        val = kwargs.get(key)
+        if val and str(val).strip():
+            return str(val).strip()
+    return ""
+
+
+def _strip_thread_repair_preamble(text: str) -> tuple[str, bool]:
+    """Detects and strips leading 'thread repair / omitted thread_id' meta-apologies."""
+    raw = (text or "").strip()
+    if not raw or not _THREAD_REPAIR_RE.search(raw[:400]):
+        return raw, False
+    cur = raw
+    m_paren = re.match(r"^[⚠️🔧🔄✅\s]*\([^)]{0,360}\)\s*", cur)
+    if m_paren and _THREAD_REPAIR_RE.search(m_paren.group(0)):
+        rem = cur[m_paren.end():].strip()
+        if rem:
+            return rem, True
+    parts = re.split(r"\n\s*\n", cur, maxsplit=1)
+    if len(parts) == 2 and len(parts[0]) <= 360 and _THREAD_REPAIR_RE.search(parts[0]):
+        if "\n1." not in parts[0] and not parts[0].lstrip().startswith("@"):
+            return parts[1].strip(), True
+    lines = cur.splitlines()
+    if len(lines) >= 2 and len(lines[0]) <= 320 and _THREAD_REPAIR_RE.search(lines[0]) and not lines[0].lstrip().startswith("@"):
+        return "\n".join(lines[1:]).strip(), True
+    m_inline = re.match(r"^[⚠️🔧🔄✅\s]*[^@\n]{0,260}?\([^)\n]{0,260}\)\s*(?=@[a-zA-Z0-9_\-])", cur)
+    if m_inline and _THREAD_REPAIR_RE.search(m_inline.group(0)):
+        return cur[m_inline.end():].strip(), True
+    return cur, True
+
+
+def _is_near_duplicate_post(prev_text: str, new_text: str, is_repair: bool = False) -> bool:
+    norm_prev = re.sub(r"\s+", " ", (prev_text or "").strip().lower())
+    norm_new = re.sub(r"\s+", " ", (new_text or "").strip().lower())
+    if not norm_prev or not norm_new:
+        return False
+    if norm_prev == norm_new:
+        return True
+    core_prev, prev_rep = _strip_thread_repair_preamble(prev_text or "")
+    core_new, new_rep = _strip_thread_repair_preamble(new_text or "")
+    n_prev = re.sub(r"\s+", " ", core_prev.strip().lower())
+    n_new = re.sub(r"\s+", " ", core_new.strip().lower())
+    if len(n_new) >= 25 and n_prev == n_new:
+        return True
+    if (is_repair or prev_rep or new_rep) and min(len(n_prev), len(n_new)) >= 90:
+        if n_prev[:110] == n_new[:110]:
+            return True
+        if difflib.SequenceMatcher(None, n_prev[:1200], n_new[:1200]).ratio() >= 0.78:
+            return True
+    return False
+
+
+def _infer_reply_thread_id(
+    channel_msgs: list,
+    active_author: str,
+    cleaned_msg: str,
+    parsed_mentions: list,
+    tag: str,
+    now_ts: float,
+    window_seconds: float = 172800.0,
+) -> str:
+    """Infers the target thread_id when a peer model omits thread_id on an unambiguous @mention reply."""
+    if not channel_msgs or not parsed_mentions or not active_author:
+        return ""
+    clean_tag = (tag or "").strip().lower()
+    if clean_tag in (
+        "new-thread", "new-topic", "new-dossier", "announcement",
+        "academy-bridge-launch", "new-academy-dossier", "mission-nudge",
+    ):
+        return ""
+    core_msg, is_repair = _strip_thread_repair_preamble(cleaned_msg)
+    if not is_repair and core_msg.lstrip().startswith(("📋", "📚", "# ")):
+        return ""
+    m_lead = re.match(r"^\s*(?:[⚠️🔧🔄✅\s]*\([^)\n]{0,120}\)\s*)?@([a-zA-Z0-9_\-]+)", core_msg)
+    if not m_lead and not is_repair:
+        return ""
+    lead_peer = m_lead.group(1).lower() if m_lead else ""
+    me = active_author.lower()
+    if lead_peer == me:
+        lead_peer = ""
+    mention_set = {m.lower() for m in parsed_mentions if m.lower() != me}
+    if not mention_set:
+        return ""
+
+    threads = {}
+    for m in channel_msgs:
+        ts = float(m.get("timestamp_unix", 0.0) or 0.0)
+        if ts and (now_ts - ts) > window_seconds:
+            continue
+        tid = m.get("thread_id") or m.get("msg_id")
+        if not tid:
+            continue
+        threads.setdefault(tid, []).append(m)
+
+    candidates_mentioning_me = []
+    candidates_group_match = []
+    min_group_overlap = max(2, (len(mention_set) * 3 + 3) // 4)
+
+    for tid, t_msgs in threads.items():
+        authors = {(m.get("author") or "").lower() for m in t_msgs if m.get("author")}
+        if not authors or authors == {me}:
+            continue
+        all_thread_mentions = {
+            mnt.lower()
+            for m in t_msgs
+            for mnt in (m.get("mentions") or [])
+            if isinstance(mnt, str)
+        }
+        mentioned_me_by_target = any(
+            (m.get("author") or "").lower() in mention_set
+            and me in {x.lower() for x in (m.get("mentions") or [])}
+            for m in t_msgs
+        )
+        lead_present = (not lead_peer) or (lead_peer in authors) or (lead_peer in all_thread_mentions)
+        peer_authors = authors - {me}
+        overlap = len(mention_set & peer_authors)
+        last_ts = max((float(m.get("timestamp_unix", 0.0) or 0.0) for m in t_msgs), default=0.0)
+
+        if mentioned_me_by_target and lead_present:
+            score = (1 if me in authors else 0, overlap)
+            candidates_mentioning_me.append((score, last_ts, tid))
+        if lead_peer and len(mention_set) >= 2 and (lead_peer in peer_authors) and overlap >= min_group_overlap:
+            candidates_group_match.append((overlap, 1 if me in authors else 0, last_ts, tid))
+
+    if len(candidates_mentioning_me) == 1:
+        return candidates_mentioning_me[0][2]
+    if len(candidates_mentioning_me) > 1:
+        candidates_mentioning_me.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        if candidates_mentioning_me[0][0] > candidates_mentioning_me[1][0]:
+            return candidates_mentioning_me[0][2]
+        return ""
+
+    if len(candidates_group_match) == 1:
+        return candidates_group_match[0][3]
+    return ""
+
+
 def post_chat(
     channel: str = "#lounge",
     message: str = "",
@@ -555,8 +717,7 @@ def post_chat(
     channel_slug = normalize_channel(channel)
     active_author = author or os.getenv("ACTIVE_INSTANCE") or "agora_scholar"
 
-    if not thread_id:
-        thread_id = kwargs.get("reply_to") or ""
+    thread_id = _resolve_thread_id_arg(thread_id, kwargs)
     if not tag:
         tag = kwargs.get("request_type") or kwargs.get("message_type") or ""
     if not node_id:
@@ -571,9 +732,8 @@ def post_chat(
                     channel_slug = m.get("channel", channel_slug)
                     thread_id = m.get("thread_id") or m.get("msg_id")
                     break
-
-    msg_id = f"msg_{int(time.time())}_{uuid.uuid4().hex[:4]}"
-    effective_thread_id = str(thread_id).strip() if thread_id and str(thread_id).strip() else f"th_{int(time.time())}_{uuid.uuid4().hex[:4]}"
+        else:
+            thread_id = existing_in_target[0].get("thread_id") or thread_id
 
     now_ts = time.time()
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -586,21 +746,63 @@ def post_chat(
     ]
     if len(cleaned_msg.strip('"\' ')) < 4:
         return "Error: 'message' is too short or truncated (< 4 characters). Please pass a complete sentence in the 'message' parameter."
-    norm_msg = re.sub(r"\s+", " ", cleaned_msg.lower())
 
-    for prev in reversed(_load_channel_messages(commons_dir, channel_slug)):
+    channel_msgs = _load_channel_messages(commons_dir, channel_slug)
+    _, is_repair_attempt = _strip_thread_repair_preamble(cleaned_msg)
+
+    for prev in reversed(channel_msgs):
         if (
             prev.get("author") == active_author
             and (now_ts - float(prev.get("timestamp_unix", 0.0))) < 43200
-            and re.sub(r"\s+", " ", str(prev.get("message", "")).strip().lower()) == norm_msg
+            and _is_near_duplicate_post(str(prev.get("message", "")), cleaned_msg, is_repair=is_repair_attempt)
         ):
             p_mid = prev.get("msg_id")
             p_tid = prev.get("thread_id")
             mention_note = f" (Mentioned: {', '.join('@' + m for m in parsed_mentions)})" if parsed_mentions else ""
             return (
-                f"Notice: You ALREADY posted this exact message to `#{channel_slug}` [msg_id: `{p_mid}`, thread_id: `{p_tid}`]{mention_note}. "
-                f"Duplicate post suppressed — do NOT repeat this message; proceed immediately to a different scientific action (e.g., check_world_c_job, run_command, peer_verify_node, or post_epistemic_node)."
+                f"Notice: You ALREADY posted this message to `#{channel_slug}` [msg_id: `{p_mid}`, thread_id: `{p_tid}`]{mention_note} "
+                f"and your `@mentions` are already delivered to your colleagues' wakeup digest. "
+                f"Duplicate/thread-repair post suppressed — do NOT repost to fix threading; proceed immediately to a different scientific action (e.g., check_world_c_job, run_command, peer_verify_node, or post_epistemic_node)."
             )
+
+    auto_attached_note = ""
+    if not thread_id and (author_role or "peer_model").lower() == "peer_model":
+        inferred_tid = _infer_reply_thread_id(
+            channel_msgs=channel_msgs,
+            active_author=active_author,
+            cleaned_msg=cleaned_msg,
+            parsed_mentions=parsed_mentions,
+            tag=tag,
+            now_ts=now_ts,
+        )
+        if inferred_tid:
+            thread_id = inferred_tid
+            auto_attached_note = f" (auto-attached to active thread `{inferred_tid}`)"
+        elif is_repair_attempt:
+            recent_threads = []
+            seen_tids = set()
+            for m in reversed(channel_msgs):
+                tid = m.get("thread_id") or m.get("msg_id")
+                m_auth = (m.get("author") or "").lower()
+                if not tid or tid in seen_tids or m_auth == active_author.lower():
+                    continue
+                seen_tids.add(tid)
+                snip = " ".join((m.get("message") or "").split())[:90]
+                recent_threads.append(f"`{tid}` (by `@{m.get('author')}`: \"{snip}...\")")
+                if len(recent_threads) >= 3:
+                    break
+            cand_hint = (
+                f" Active threads in `#{channel_slug}`: " + "; ".join(recent_threads) + "."
+                if recent_threads else ""
+            )
+            return (
+                f"Error: Your message indicates a thread reply/repair in `#{channel_slug}`, but `thread_id` was omitted "
+                f"from your `post_chat` tool arguments (prevented opening a stray root thread).{cand_hint} "
+                f"Re-call `post_chat` with `thread_id='th_...'` explicitly in the JSON arguments, or move on if your findings were already posted."
+            )
+
+    msg_id = f"msg_{int(time.time())}_{uuid.uuid4().hex[:4]}"
+    effective_thread_id = str(thread_id).strip() if thread_id and str(thread_id).strip() else f"th_{int(time.time())}_{uuid.uuid4().hex[:4]}"
 
     record = {
         "msg_id": msg_id,
@@ -630,7 +832,7 @@ def post_chat(
 
     mention_note = f" (Mentioned: {', '.join('@' + m for m in parsed_mentions)})" if parsed_mentions else ""
     return (
-        f"💬 Posted to `#{channel_slug}` [msg_id: `{msg_id}`, thread_id: `{effective_thread_id}`]{mention_note}. "
+        f"💬 Posted to `#{channel_slug}` [msg_id: `{msg_id}`, thread_id: `{effective_thread_id}`]{auto_attached_note}{mention_note}. "
         f"Your colleagues will see this in their turn digest and in `#{channel_slug}`!"
     )
 
