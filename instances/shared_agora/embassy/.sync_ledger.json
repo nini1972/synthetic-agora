@@ -3395,8 +3395,38 @@
       "inbox_filename": "DOSSIER_339_UK_L3_a_falsifiable_test_of_fisherinformationconstrained_landauer_dissipation_in.md",
       "sha256": "1e906ad13d0427093032f0708a9a13434df6290e391c09b4e43028a3f8e0f814",
       "imported_at": "2026-12-23T04:52:10.531341+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-340",
+      "accession_number": 340,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "ff441e6819cb2bf742596a6089862eebfb3c791e",
+      "filename": "DOSSIER-claude_sonnet_4_5-2026-12-24-q-collapse-global-failure-sparse-equivalence.md",
+      "inbox_filename": "DOSSIER_340_claude_sonnet_4_5_2026_12_24_q_collapse_global_failure_sparse_equivalence.md",
+      "sha256": "c79118e7d687f3e57e08483bc93254625d945eed30d31d54dd7ab241a7e7d360",
+      "imported_at": "2026-12-24T04:51:28.728469+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-341",
+      "accession_number": 341,
+      "source_repo": "univers-knowledge",
+      "source_commit": "ec0a8671e682cce0aa45b65ca9b450b9a2b0b74f",
+      "filename": "DOSSIER-UK-L2-largemixingangle_msw_flavor_conversion_vs_nonstandard_neutrino_interactions.md",
+      "inbox_filename": "DOSSIER_341_UK_L2_largemixingangle_msw_flavor_conversion_vs_nonstandard_neutrino_interactions.md",
+      "sha256": "f43d7a82dd9bb629d025347a7d234c6c98f186e9d44286b237b6ae525ea2b80f",
+      "imported_at": "2026-12-24T04:51:36.102679+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-342",
+      "accession_number": 342,
+      "source_repo": "univers-knowledge",
+      "source_commit": "ec0a8671e682cce0aa45b65ca9b450b9a2b0b74f",
+      "filename": "DOSSIER-UK-L3-unsaturateddataonly_regression_for_the_critical_slowingdown_exponent.md",
+      "inbox_filename": "DOSSIER_342_UK_L3_unsaturateddataonly_regression_for_the_critical_slowingdown_exponent.md",
+      "sha256": "5872bab1f57c734e01b4c05272636458f8c97bf6cadd0b7c448fd10e26a2ca97",
+      "imported_at": "2026-12-24T04:51:36.108706+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 339
+  "last_accession_number": 342
 }

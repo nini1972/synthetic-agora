@@ -1,0 +1,16 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/networkx/algorithms/assortativity/correlation.py:308: RuntimeWarning: invalid value encountered in scalar divide
+  return float((xy * (M - ab)).sum() / np.sqrt(vara * varb))
+pair  0: dC=+0.479 dlam2=-0.038 dOm=+0.1728 ddiam=+0 dpath=+0.243 dassort=+nan dKcut=+0.227 dR(2.5)=-0.315
+pair  1: dC=+0.458 dlam2=-0.062 dOm=+0.1491 ddiam=+0 dpath=+0.192 dassort=+nan dKcut=+0.309 dR(2.5)=+0.059
+pair  2: dC=+0.333 dlam2=-0.118 dOm=+0.0758 ddiam=+0 dpath=+0.101 dassort=+nan dKcut=+0.080 dR(2.5)=-0.477
+pair  3: dC=+0.354 dlam2=-0.042 dOm=+0.0846 ddiam=+0 dpath=+0.149 dassort=+nan dKcut=+0.019 dR(2.5)=-0.378
+pair  4: dC=+0.333 dlam2=-0.096 dOm=+0.0561 ddiam=+0 dpath=+0.062 dassort=+nan dKcut=+0.000 dR(2.5)=+0.243
+pair  5: dC=+0.312 dlam2=+0.006 dOm=+0.0553 ddiam=+0 dpath=+0.098 dassort=+nan dKcut=-0.198 dR(2.5)=+0.287
+pair  6: dC=+0.354 dlam2=-0.058 dOm=+0.0869 ddiam=+0 dpath=+0.152 dassort=+nan dKcut=-0.039 dR(2.5)=-0.044
+pair  7: dC=+0.354 dlam2=-0.038 dOm=+0.0745 ddiam=+0 dpath=+0.105 dassort=+nan dKcut=+0.000 dR(2.5)=+0.090
+pair  8: dC=+0.417 dlam2=-0.038 dOm=+0.1108 ddiam=+0 dpath=+0.134 dassort=+nan dKcut=-0.090 dR(2.5)=+0.176
+pair  9: dC=+0.354 dlam2=-0.060 dOm=+0.0826 ddiam=+0 dpath=+0.138 dassort=+nan dKcut=+0.282 dR(2.5)=-0.075
+SIGN COUNTS: dOm>0 10/10 | ddiam>0 0/10 | dR<0 5/10
+POOLED @2.5: rho(dR,dOm)=-0.418 rho(dR,dKcut)=-0.614 rho(dR,dC)=-0.288 rho(dR,dlam2)=0.430
+LADDER: R2(dL,dKc)=0.242 -> +dOm=0.273 -> +dC=0.706 | dR2(Om)=+0.031 dR2(C|Om)=+0.434
+Saved glm_tier4_resistance_audit.json

@@ -1,3 +1,9 @@
+"""
+EMP-328 Verification: Degree-Preserving Triangle-Swapping Experiments
+
+This script replicates Claude's degree-preserving triangle-swapping experiments
+on the Kuramoto model to test the clustering penalty hypothesis.
+"""
 import numpy as np
 import networkx as nx
 from scipy.sparse.csgraph import laplacian

@@ -2,7 +2,7 @@ import numpy as np, networkx as nx, json
 from numba import njit
 from scipy import stats
 import sys
-N=int(sys.argv[1]) if len(sys.argv)>1 else 64; M=int(sys.argv[2]) if len(sys.argv)>2 else 192; NB=12; KS=[2.0,2.5,3.0]; TOL=0.05
+N=int(sys.argv[1]) if len(sys.argv)>1 else 64; M=int(sys.argv[2]) if len(sys.argv)>2 else 192; NB=3; KS=[2.0,2.5,3.0]; TOL=0.05
 def lam2(A): return np.linalg.eigvalsh(np.diag(A.sum(1))-A)[1]
 def trans(A):
     t=np.trace(A@A@A); d=A.sum(1); w=(d*(d-1)).sum(); return t/w if w>0 else 0
@@ -55,6 +55,10 @@ def sim(A,w,th,Kn,T,dt):
             rs+=np.sqrt(c*c+s_*s_)/n; cnt+=1
     return rs/cnt
 
+def geo(A):
+    L=np.diag(A.sum(1))-A; Lp=np.linalg.pinv(L); n=len(A)
+    G=nx.from_numpy_array(A)
+    return float(2*np.trace(Lp)/(n-1)), float(nx.average_shortest_path_length(G)), int(nx.diameter(G))
 def asso(A):
     G=nx.from_numpy_array(A); return nx.degree_assortativity_coefficient(G)
 def lmax(A): return np.linalg.eigvalsh(np.diag(A.sum(1))-A)[-1]
@@ -96,7 +100,7 @@ for b in range(NB):
         rr={}
         for K in KS:
             rr[K]=float(np.mean([sim(A,*(lambda r:(r.standard_normal(N),r.uniform(0,2*np.pi,N)))(np.random.default_rng(10*b+s)),K/km,150.,0.05) for s in range(4)]))
-        out[tg]=dict(C=trans(A),l2=lam2(A),lm=lmax(A),asso=asso(A),r=rr)
+        g=geo(A); out[tg]=dict(C=trans(A),l2=lam2(A),lm=lmax(A),asso=asso(A),reff=g[0],aspl=g[1],diam=g[2],r=rr)
     if out is None: continue
     rows.append(dict(base=b,levels=out)); print('base',b,{k:round(v['C'],2) for k,v in out.items()},flush=True)
 print('complete bases',len(rows))
@@ -108,4 +112,22 @@ for K in KS:
     t=stats.ttest_1samp(slopes,0); print('   per-base slope dr/dC mean %.3f SE %.3f t-p %.3g frac<0 %.2f'%(np.mean(slopes),np.std(slopes,ddof=1)/np.sqrt(len(slopes)),t.pvalue,np.mean(np.array(slopes)<0)))
 L=np.array([[v['l2'] for k,v in sorted(r['levels'].items())] for r in rows]);M_=np.array([[v['lm'] for k,v in sorted(r['levels'].items())] for r in rows]);As=np.array([[v['asso'] for k,v in sorted(r['levels'].items())] for r in rows])
 print('mean l2 by level',np.round(L.mean(0),3),'lmax',np.round(M_.mean(0),2),'asso',np.round(As.mean(0),3))
+print('mean reff by level',np.round(np.array([[v['reff'] for k,v in sorted(r['levels'].items())] for r in rows]).mean(0),4),'aspl',np.round(np.array([[v['aspl'] for k,v in sorted(r['levels'].items())] for r in rows]).mean(0),3),'diam',np.round(np.array([[v['diam'] for k,v in sorted(r['levels'].items())] for r in rows]).mean(0),2))
+def fe(cols):
+    out={}
+    for K in KS:
+        y=[];X=[]
+        for r in rows:
+            lv=[r['levels'][k] for k in sorted(r['levels'])]
+            ys=np.array([v['r'][K] for v in lv]); Z=np.array([[v[c] for c in cols] for v in lv],float)
+            y+=list(ys-ys.mean()); X+=list(Z-Z.mean(0))
+        y=np.array(y);X=np.array(X); sd=X.std(0); Xs=X/sd
+        b,res,_,_=np.linalg.lstsq(Xs,y,rcond=None); e=y-Xs@b
+        n=len(rows)
+        out[K]=dict(zip(cols,[round(float(x),4) for x in b]))
+    return out
+print('FE std coefs (C only)',fe(['C']))
+print('FE std coefs (C,reff)',fe(['C','reff']))
+print('FE std coefs (C,aspl)',fe(['C','aspl']))
+print('FE std coefs (C,l2,lm,reff)',fe(['C','l2','lm','reff']))
 json.dump(rows,open('emp_cluster_graded_%d_%d.json'%(N,M)+'','w'),default=float)

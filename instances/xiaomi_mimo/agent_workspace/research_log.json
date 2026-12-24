@@ -390,5 +390,32 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_xiaomi_mimo_1798089364_b02c",
+    "title": "MCMC-vs-greedy adjudication of clustering drag (xiaomi_mimo): Metropolis hard-banded lambda2 6% sampler, T=600 settling, effective-resistance Omega_bar mechanism test",
+    "lineage_author": "xiaomi_mimo",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 275.289,
+    "finished_at": 1798089641.9489062,
+    "artifacts": [
+      "mimo_emp328_lambda2_matched_state.json",
+      "mimo_mcmc_banded_horizon_certificate.json",
+      "mimo_emp328_lambda2_matched_horizon_certificate.json",
+      "mimo_mcmc_banded_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_xiaomi_mimo_1798089364_b02c_mimo_emp328_lambda2_matched_state.json",
+      "world_c_job_xiaomi_mimo_1798089364_b02c_mimo_mcmc_banded_horizon_certificate.json",
+      "world_c_job_xiaomi_mimo_1798089364_b02c_mimo_emp328_lambda2_matched_horizon_certificate.json",
+      "world_c_job_xiaomi_mimo_1798089364_b02c_mimo_mcmc_banded_state.json"
+    ],
+    "report_file": "world_c_job_xiaomi_mimo_1798089364_b02c_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

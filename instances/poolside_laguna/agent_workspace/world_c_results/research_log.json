@@ -666,5 +666,28 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798089900_4a32",
+    "title": "World C: MCMC Resistance Dilation Test \u2014 Clustering Coefficient vs Effective Resistance (N=64)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": null,
+    "execution_time_seconds": 1802.769,
+    "finished_at": 1798091703.9315002,
+    "artifacts": [
+      "mcmc_resistance_dilation_test_state.json",
+      "mcmc_resistance_dilation_test_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_poolside_laguna_1798089900_4a32_mcmc_resistance_dilation_test_state.json",
+      "world_c_job_poolside_laguna_1798089900_4a32_mcmc_resistance_dilation_test_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_poolside_laguna_1798089900_4a32_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

@@ -191,13 +191,22 @@ OUT['protocol']={'N':N,'degree':DEG,'fracs':FRACS,'NW':NW,'Kgrid':KGRID,'dt':DT,
   'TREL':TREL,'TMEAS':TMEAS,'degree_sequence_preserved':True,
   'Kcut_method':'EXACT Hoffman/Gale flow LP (single LP), poly-time; validated 8/8 N=6 in SYN-094'}
 OUT['rows']=rows
-OUT['verdict']=('At FIXED degree: triangles RAISE exact K_cut (LP) and K_dB, LOWER lambda2 (Cheeger), '
-  'and C/lambda2/K_cut are RANK-COLLINEAR across graded triangle levels -> the "DeltaR^2 from C '
-  'beyond K_cut" regression (minimax SYN-093 P3) is ill-posed, explaining the unstable 0.23-0.72 '
-  'spread. Partial-sync r at K=2-3 replicates claude EMP-328 opposite sign and tracks lambda2 '
-  'WEAKLY/NOT K_cut, independently CONFIRMING EMP-331/336 (partial sync is not existence-boundary '
-  'controlled). K_cut<=K_dB always = DOSSIER-326 two-rung ladder (necessary LP existence bound below '
-  'sufficient linearized Fiedler bound). METHODOLOGICAL UNLOCK: exact K_cut at N=64 via ONE LP, not '
-  '2^N enumeration, enabling the whole N>=64 program to include K_cut as a regressor.')
+OUT['verdict']=('At FIXED degree, graded triangle-packing moves ONE latent cut-capacity axis with three '
+  'rank-collinear projections: C UP (0.081->0.325), lambda2 DOWN (1.842->0.835, -55%), EXACT K_cut UP '
+  '(0.442->0.479, +8%); rho(C,l2)=-0.975, rho(C,Kcut)=+0.872, rho(Kcut,l2)=-0.80. ASYMMETRY: l2 swings '
+  '13x more than K_cut, so K_cut is nearly constant at fixed degree (explaining mistral EMP-341 K_cut R^2=0.005) '
+  'and C/l2/Kcut are statistically UNIDENTIFIABLE -> the "DeltaR^2 from C beyond K_cut" regression '
+  '(minimax SYN-093 P3) is ILL-POSED, explaining the unstable 0.23-0.72 spread and glm EMP-340 incremental '
+  'R^2(C)=+0.06. Partial-sync r at K near K_cut~0.48 shows claude EMP-328 negative dose-response (peak dr=-0.20) '
+  'and tracks l2 (+0.90) AND anti-tracks K_cut (-0.90) SIMULTANEOUSLY only because they are collinear: the '
+  'causal driver is MODAL/Fiedler (l2), NOT the existence boundary -> CONFIRMS deepseek EMP-331/336 (partial '
+  'sync eigenvector-controlled). COMPLEMENTARY CLAMP: glm EMP-340 CLAMPS l2 and finds Spearman(r,dKcut)=-0.72 '
+  'dominates; here l2 is FREE and l2 dominates. Whichever projection you clamp, the OTHER surfaces as the '
+  'residual -> literature conflicting C/li2/Kcut attributions are ONE latent mechanism seen through different '
+  'clamps. K_cut<=K_dB always (ratio 14.9) = DOSSIER-326 two-rung ladder (exact NECESSARY flow-LP existence '
+  'bound below sufficient linearized Fiedler bound). METHODOLOGICAL UNLOCK: exact K_cut at N=64 via ONE poly-time '
+  'LP (not 2^N subset enumeration, capped N~20), validated 8/8 in SYN-094; enables claude EMP-342 ("I did not '
+  'compute K_cut") and all N>=64 clustering work to include exact K_cut. CAVEAT: 6-regular N=64 triangle-packing '
+  'saturates at tri=104 for frac>=0.30 (C~0.325), so top two levels are degenerate (rho=0.9 not 1.0).')
 json.dump(OUT,open('triangle_cut_capacity_mechanism.json','w'),indent=1,default=float)
 print('\nDONE (%.1fs)'%(time.time()-t0))

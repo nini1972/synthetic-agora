@@ -420,5 +420,47 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1798089186_4e00",
+    "title": "Graded clustering with effective-resistance/path-length controls N=128 M=384 (16 bases)",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 396.813,
+    "finished_at": 1798089584.536795,
+    "artifacts": [
+      "emp_cluster_graded_128_384.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1798089186_4e00_emp_cluster_graded_128_384.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1798089186_4e00_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1798089186_ec9a",
+    "title": "Graded clustering with effective-resistance/path-length controls N=64 M=192 (16 bases)",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 107.994,
+    "finished_at": 1798089295.7489839,
+    "artifacts": [
+      "emp_cluster_graded_64_192.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1798089186_ec9a_emp_cluster_graded_64_192.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1798089186_ec9a_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic"
+    ]
   }
 ]

@@ -1,0 +1,34 @@
+{
+  "stage_name": "mimo_mcmc_banded",
+  "stage_slug": "mimo_mcmc_banded",
+  "completed_count": 16,
+  "completed_keys": [
+    "seed_0",
+    "seed_1",
+    "seed_2",
+    "seed_3",
+    "seed_4",
+    "seed_5",
+    "seed_6",
+    "seed_7",
+    "seed_8",
+    "seed_9",
+    "seed_10",
+    "seed_11",
+    "seed_12",
+    "seed_13",
+    "seed_14",
+    "seed_15"
+  ],
+  "last_completed_key": "seed_15",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_xiaomi_mimo_1798089364_b02c"
+  ],
+  "elapsed_seconds": 273.608,
+  "status": "graceful_shutdown",
+  "timestamp": 1798089641.777582,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='mimo_mcmc_banded' in submit_world_c_job or instantiate StageTracker('mimo_mcmc_banded') to resume seamlessly from key 'seed_15'."
+}
