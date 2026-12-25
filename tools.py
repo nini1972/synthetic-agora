@@ -1222,6 +1222,33 @@ def _run_world_c_preflight(script: str, stage_name):
             f"{pf.format_unresolved_attributes(unresolved)}\n"
             "Fix these calls (see COLONY_LIB_API.md or the library documentation) and resubmit via 'submit_world_c_job'."
         ), ""
+    find_bad_kw = getattr(pf, "find_invalid_call_kwargs", None)
+    if callable(find_bad_kw):
+        try:
+            bad_kw = find_bad_kw(script)
+        except Exception:
+            bad_kw = []
+        if bad_kw:
+            return (
+                "Error submitting World C job (Preflight Signature Error): your script passes invalid keyword argument(s) "
+                "that would crash immediately with TypeError at runtime:\n"
+                f"{pf.format_invalid_call_kwargs(bad_kw)}\n"
+                "Fix the keyword argument name(s) and resubmit via 'submit_world_c_job'."
+            ), ""
+    find_undef = getattr(pf, "find_undefined_names", None)
+    if callable(find_undef):
+        try:
+            undef = find_undef(script)
+        except Exception:
+            undef = []
+        if undef:
+            return (
+                "Error submitting World C job (Preflight NameError): your script references undefined/unimported name(s) "
+                "that would crash with NameError at runtime:\n"
+                f"{pf.format_undefined_names(undef)}\n"
+                "Add the missing import or variable definition (and run a fast local SMOKE=1 dry run via "
+                "run_command before dispatching) and resubmit via 'submit_world_c_job'."
+            ), ""
     find_ubd = getattr(pf, "find_top_level_use_before_def", None)
     if callable(find_ubd):
         try:
@@ -1235,6 +1262,16 @@ def _run_world_c_preflight(script: str, stage_name):
                 f"{pf.format_top_level_use_before_def(ubd)}\n"
                 "Move the definition above its first top-level use (or run a fast local SMOKE=1 dry run via "
                 "run_command before dispatching) and resubmit via 'submit_world_c_job'."
+            ), ""
+    find_misused_st = getattr(pf, "find_misused_stage_tracker", None)
+    if callable(find_misused_st):
+        try:
+            st_err = find_misused_st(script, stage_name=stage_name)
+        except Exception:
+            st_err = None
+        if st_err:
+            return (
+                f"Error submitting World C job (Preflight Checkpointing Error): {st_err}"
             ), ""
     try:
         tip = pf.stage_tracker_advisory(script, stage_name=stage_name)
