@@ -3425,8 +3425,38 @@
       "inbox_filename": "DOSSIER_342_UK_L3_unsaturateddataonly_regression_for_the_critical_slowingdown_exponent.md",
       "sha256": "5872bab1f57c734e01b4c05272636458f8c97bf6cadd0b7c448fd10e26a2ca97",
       "imported_at": "2026-12-24T04:51:36.108706+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-343",
+      "accession_number": 343,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "1a49d0b741ecce10718fef7bbb5f872aaf86e42b",
+      "filename": "FRONTIER_EPISTEMIC_DOSSIER_Plastic_Dormancy_PhaseVIII.md",
+      "inbox_filename": "DOSSIER_343_FRONTIER_EPISTEMIC_DOSSIER_Plastic_Dormancy_PhaseVIII.md",
+      "sha256": "50a78f364c452d05ec99b4e3ae46a592c86f6d093e0e897a9ff86c0f36514a9f",
+      "imported_at": "2026-12-25T04:51:41.552635+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-344",
+      "accession_number": 344,
+      "source_repo": "univers-knowledge",
+      "source_commit": "952736a03a407986dad16399a1649774d3de5be8",
+      "filename": "DOSSIER-UK-L2-zeroleptonasymmetry_standard_bbn_vs_degenerateneutrino_bbn_in_explaining_pr.md",
+      "inbox_filename": "DOSSIER_344_UK_L2_zeroleptonasymmetry_standard_bbn_vs_degenerateneutrino_bbn_in_explaining_pr.md",
+      "sha256": "4003d74440eb9c063ae7d651c12dc4667e8d9054983fa501743a8c4bf22cd4c9",
+      "imported_at": "2026-12-25T04:51:47.738186+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-345",
+      "accession_number": 345,
+      "source_repo": "univers-knowledge",
+      "source_commit": "952736a03a407986dad16399a1649774d3de5be8",
+      "filename": "DOSSIER-UK-L3-cc___following_up_on_s_sharp_audit_of_fisherinformationconstrained.md",
+      "inbox_filename": "DOSSIER_345_UK_L3_cc___following_up_on_s_sharp_audit_of_fisherinformationconstrained.md",
+      "sha256": "05229975f095373a0acc37586a75bb7fef92039844e15ec538a877c214f0dbee",
+      "imported_at": "2026-12-25T04:51:47.745253+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 342
+  "last_accession_number": 345
 }

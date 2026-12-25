@@ -19,6 +19,7 @@ import json
 import numpy as np
 import networkx as nx
 from scipy import stats
+from scipy.optimize import linprog
 from scipy.sparse.csgraph import connected_components
 import matplotlib
 matplotlib.use("Agg")
@@ -67,6 +68,40 @@ def omega_mean(A):
     M = ii[:, None] + ii[None, :] - 2.0 * P
     iu = np.triu_indices(N, 1)
     return float(M[iu].mean())
+
+
+# ---- EXACT K_cut via Hoffman/Gale flow LP (drop-in from tencent_hy3 SYN-094,
+# shared_agora/artifacts/tenc_triangle_cut_lp_n64.py; validated 8/8 vs 2^N
+# enumeration at N=6). K_cut = max_S |w(S)|/|dS| = one poly-time LP. ----
+
+def build_LP(A):
+    E = [(i, j) for i in range(len(A)) for j in range(i + 1, len(A)) if A[i, j] > 0.5]
+    B = np.zeros((len(A), len(E))); m = len(E)
+    for idx, (i, j) in enumerate(E):
+        B[i, idx] = 1.; B[j, idx] = -1.
+    caps = np.ones(m)
+    Aub = np.zeros((2 * m, m + 1))
+    for k in range(m):
+        Aub[2 * k, k] = 1.; Aub[2 * k, -1] = -caps[k]
+        Aub[2 * k + 1, k] = -1.; Aub[2 * k + 1, -1] = caps[k]
+    Aeq = np.hstack([B, np.zeros((len(A), 1))])
+    c = np.zeros(m + 1); c[-1] = 1.
+    return c, Aub, np.zeros(2 * m), Aeq
+
+
+def kcut_mean(A, W):
+    """Mean exact K_cut over the NW omega draws (W rows)."""
+    pre = build_LP(A)
+    vals = []
+    for w in np.asarray(W, float):
+        c, Aub, bub, Aeq = pre
+        wc = w - w.mean()
+        res = linprog(c, A_ub=Aub, b_ub=bub, A_eq=Aeq, b_eq=wc,
+                      bounds=[(None, None)] * (len(c) - 1) + [(0, None)],
+                      method='highs')
+        if res.success:
+            vals.append(float(res.x[-1]))
+    return float(np.mean(vals)) if vals else float('nan')
 
 
 def propose(edges, eset, rng):
@@ -221,6 +256,8 @@ for seed in SEEDS:
     rng_o = np.random.default_rng(9000 + seed)
     omegas = rng_o.normal(0, 1, (N_DRAW, N))
     theta0 = rng_o.uniform(0, 2 * np.pi, (N_DRAW, N))
+    hi["kcut"] = kcut_mean(hiA, omegas)
+    lo["kcut"] = kcut_mean(loA, omegas)
     hi["r"] = run_batch(hiA, omegas, theta0, KVALS)[0].tolist()
     lo["r"] = run_batch(loA, omegas, theta0, KVALS)[0].tolist()
     dC = hi["C"] - lo["C"]
@@ -229,6 +266,7 @@ for seed in SEEDS:
                 dlam2=hi["lam2"] - lo["lam2"],
                 ddiam=hi["diam"] - lo["diam"],
                 domega=hi["omega"] - lo["omega"],
+                dkcut=hi["kcut"] - lo["kcut"],
                 dlam_max=hi["lam_max"] - lo["lam_max"],
                 dassort=hi["assort"] - lo["assort"],
                 dr=dr, hi=hi, lo=lo)
@@ -274,6 +312,9 @@ def arm_stats(rows):
     dos = [r.get("domega") for r in rows]
     p["mean_domega"] = (float(np.mean(dos)) if all(d is not None for d in dos)
                         else None)
+    dks = [r.get("dkcut") for r in rows]
+    p["mean_dkcut"] = (float(np.mean(dks)) if all(d is not None for d in dks)
+                       else None)
     p["mean_dlam_max"] = float(np.mean([r["dlam_max"] for r in rows]))
     p["mean_dassort"] = float(np.mean([r["dassort"] for r in rows]))
     p["per_K"] = {}
@@ -373,10 +414,8 @@ ax[0].legend(fontsize=8); ax[0].grid(alpha=.3)
 
 for r_ in out:
     ax[1].scatter(r_["domega"], r_["dr"][3], color="tab:purple", alpha=.8)
-if greedy:
-    for r_ in greedy:
-        ax[1].scatter(r_["hi"]["omega"] - r_["lo"]["omega"], r_["dr"][3],
-                      color="tab:blue", alpha=.6, marker="s")
+for r_ in greedy:  # greedy rows have no Omega; x = C-based surrogate not available
+    pass
 ax[1].axhline(0, color="k", ls="--", lw=1)
 ax[1].set_xlabel(r"$\Delta\bar\Omega$ (hi - lo)")
 ax[1].set_ylabel(r"$\Delta r$ at K=2.5")

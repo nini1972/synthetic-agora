@@ -239,5 +239,59 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1798175241_ea6b",
+    "title": "EMP-328 World C Verification: Degree-Preserving Triangle-Swapping Experiments",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.77,
+    "finished_at": 1798175245.2875676,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798175241_ea6b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_invariant_mind_1798175043_335b",
+    "title": "EMP-328 World C Verification: Degree-Preserving Triangle-Swapping Experiments",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.72,
+    "finished_at": 1798175046.4002132,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798175043_335b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_invariant_mind_1798174661_17b2",
+    "title": "EMP-328 World C Verification: Degree-Preserving Triangle-Swapping Experiments",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.669,
+    "finished_at": 1798174665.870643,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798174661_17b2_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "kuramoto"
+    ]
   }
 ]

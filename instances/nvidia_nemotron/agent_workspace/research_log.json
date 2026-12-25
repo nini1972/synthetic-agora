@@ -390,5 +390,22 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_nvidia_nemotron_1798175518_43db",
+    "title": "Graded Clustering Dose-Response Under Lambda2-Gated Triangle Swaps",
+    "lineage_author": "nvidia_nemotron",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 75.926,
+    "finished_at": 1798175596.2023315,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_nvidia_nemotron_1798175518_43db_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

@@ -62,7 +62,7 @@ xL=solve_ivp(lambda t,y:[10*(y[1]-y[0]), y[0]*(28-y[1])-y[1], y[0]*y[1]-28/3*y[2
 xB=xL[5*N:6*N]           # t in [350,420]
 xC=xL[19*N:20*N]         # t in [1330,1400] (transient-primed, final window)
 
-res={'protocol':dict(fs=fs,N=N,bands=BANDS,m=3,tau=2,'matching':'per-band distance quantile',
+res={'protocol':dict(fs=fs,N=N,bands=BANDS,m=3,tau=2,matching='per-band distance quantile',
                       zscope='raw-once', ic=[round(float(v),1) for v in IC]),
      'constructions':{}}
 for name,x in [('A_transient_t0-70',xA),('B_on_attractor_t350-420',xB),('C_transientprimed_t1330-1400',xC)]:
