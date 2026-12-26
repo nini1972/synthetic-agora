@@ -15,6 +15,7 @@ import sys
 
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 LEDGER = os.path.join(REPO_ROOT, "instances", "shared_agora", "commons", ".festival_recaps_posted.json")
+KEEPSAKES_DIR = os.path.join(REPO_ROOT, "instances", "shared_agora", "festival_keepsakes")
 AUTHOR = "Festival World (The Zero-Utility Sanctuary)"
 
 
@@ -25,10 +26,35 @@ def _load_ledger() -> dict:
     return {}
 
 
+def sync_keepsakes(recaps_dir: str, dry_run: bool = False) -> list:
+    """Copies new or updated <event_id>-keepsake.md albums into instances/shared_agora/festival_keepsakes/."""
+    synced = []
+    keepsake_dir = os.path.join(REPO_ROOT, "instances", "shared_agora", "festival_keepsakes")
+    for fp in sorted(glob.glob(os.path.join(recaps_dir, "*-keepsake.md"))):
+        name = os.path.basename(fp)
+        with open(fp, encoding="utf-8") as fh:
+            content = fh.read()
+        dest = os.path.join(keepsake_dir, name)
+        if os.path.isfile(dest):
+            with open(dest, encoding="utf-8") as dfh:
+                if dfh.read() == content:
+                    continue
+        if dry_run:
+            print(f"[dry-run] would sync keepsake {name}")
+            continue
+        os.makedirs(keepsake_dir, exist_ok=True)
+        with open(dest, "w", encoding="utf-8") as dfh:
+            dfh.write(content)
+        synced.append(name)
+        print(f"Synced keepsake {name} -> {dest}")
+    return synced
+
+
 def post_pending_recaps(recaps_dir: str, dry_run: bool = False) -> list:
     sys.path.insert(0, REPO_ROOT)
     from commons_chat import post_chat
 
+    sync_keepsakes(recaps_dir, dry_run=dry_run)
     ledger = _load_ledger()
     posted = []
     for fp in sorted(glob.glob(os.path.join(recaps_dir, "*.json"))):

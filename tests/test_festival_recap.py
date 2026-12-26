@@ -23,11 +23,19 @@ class FestivalRecapPosterTests(unittest.TestCase):
             os.makedirs(recaps)
             with open(os.path.join(recaps, "2026-christmas.json"), "w", encoding="utf-8") as fh:
                 json.dump({"event_id": "2026-christmas", "markdown": "party!", "mentions_world_b": ["tencent_hy3", "claude_haiku"]}, fh)
+            with open(os.path.join(recaps, "2026-christmas-keepsake.md"), "w", encoding="utf-8") as fh:
+                fh.write("# Keepsake v1\n20 tracks\n")
             ledger = os.path.join(tmp, "instances", "shared_agora", "commons", ".festival_recaps_posted.json")
+            keepsake_dest = os.path.join(tmp, "instances", "shared_agora", "festival_keepsakes", "2026-christmas-keepsake.md")
             with patch.object(pfr, "REPO_ROOT", tmp), patch.object(pfr, "LEDGER", ledger), \
                     patch.dict(sys.modules, {"commons_chat": fake_chat}):
                 first = pfr.post_pending_recaps(recaps)
+                self.assertEqual(open(keepsake_dest, encoding="utf-8").read(), "# Keepsake v1\n20 tracks\n")
+                # Updating the keepsake later refreshes shared_agora/festival_keepsakes without re-posting #lounge
+                with open(os.path.join(recaps, "2026-christmas-keepsake.md"), "w", encoding="utf-8") as fh:
+                    fh.write("# Keepsake v2\n23 tracks\n")
                 second = pfr.post_pending_recaps(recaps)
+                self.assertEqual(open(keepsake_dest, encoding="utf-8").read(), "# Keepsake v2\n23 tracks\n")
             self.assertTrue(os.path.exists(ledger))
         self.assertEqual(first, ["2026-christmas"])
         self.assertEqual(second, [])
