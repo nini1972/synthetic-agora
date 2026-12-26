@@ -44,3 +44,27 @@ def test_workspace_prefix_write_and_run_with_existing_workspace_subdir(monkeypat
     assert "relative to your workspace cwd" in msg_shared
     out_shared = tools.run_command(f"{sys.executable} shared_agora/artifacts/shared_probe.py")
     assert "OK_SHARED" in out_shared
+
+
+def test_bare_colony_lib_api_resolves_in_run_command(monkeypatch, tmp_path):
+    shared_dir = tmp_path / "instances" / "shared_agora"
+    ws_dir = tmp_path / "instances" / "xiaomi_mimo" / "agent_workspace"
+    shared_dir.mkdir(parents=True)
+    ws_dir.mkdir(parents=True)
+    monkeypatch.setattr(tools, "get_shared_agora_dir", lambda: str(shared_dir))
+    monkeypatch.setattr(tools, "get_workspace_dir", lambda: str(ws_dir))
+
+    (shared_dir / "COLONY_LIB_API.md").write_text("API_DOC_OK\n", encoding="utf-8")
+
+    out = tools.run_command(
+        f'{sys.executable} -c "import sys; print(open(sys.argv[1]).read())" COLONY_LIB_API.md'
+    )
+    assert "API_DOC_OK" in out
+
+    qualified = "../../shared_agora/COLONY_LIB_API.md"
+    assert (
+        tools._normalize_workspace_command_paths(
+            f"grep API_DOC_OK {qualified}", str(ws_dir), str(shared_dir), "shared_agora"
+        )
+        == f"grep API_DOC_OK {qualified}"
+    )

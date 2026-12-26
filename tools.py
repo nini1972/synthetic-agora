@@ -512,7 +512,22 @@ def _normalize_workspace_command_paths(command: str, ws_dir: str, shared_dir: st
     ws_pattern = r"(?:(?<=^)|(?<=[\s'\"=]))(?:\./|/)?(?:(agent_workspace|workspace)/([^\s'\"`;&|<>()]+))"
     command = re.sub(ws_pattern, _replace_ws, command)
     shared_pattern = rf"(?:(?<=^)|(?<=[\s'\"=]))(?:\./)?{re.escape(shared_alias)}/([^\s'\"`;&|<>()]+)"
-    return re.sub(shared_pattern, _replace_shared, command)
+    command = re.sub(shared_pattern, _replace_shared, command)
+
+    def _replace_shared_doc(match: re.Match) -> str:
+        fname = match.group(1)
+        if os.path.exists(os.path.join(ws_dir, fname)):
+            return match.group(0)
+        for cand in (
+            os.path.join(shared_dir, fname),
+            os.path.join(shared_dir, "world_c", fname),
+        ):
+            if os.path.exists(cand):
+                return os.path.relpath(cand, ws_dir).replace("\\", "/")
+        return match.group(0)
+
+    doc_pattern = r"(?:(?<=^)|(?<=[\s'\"=]))(?:\./)?(COLONY_LIB_API\.md|WORLD_C_MATHEMATICAL_SUBSTRATE_GUIDE\.md)(?=$|[\s'\"`;&|<>()])"
+    return re.sub(doc_pattern, _replace_shared_doc, command)
 
 
 def write_file(path: str, content: str, **kwargs) -> str:
@@ -719,6 +734,14 @@ def run_command(command: str = "", **kwargs) -> str:
                         "Inside Python ('open', 'plt.savefig', etc.), save outputs directly to the current directory "
                         "(e.g. 'output.png') or reach shared_agora via '../../shared_agora/artifacts/output.png' — "
                         "do NOT prefix in-script paths with 'workspace/' or 'shared_agora/'.]"
+                    )
+                elif (
+                    "COLONY_LIB_API.md" in stderr or "WORLD_C_MATHEMATICAL_SUBSTRATE_GUIDE.md" in stderr
+                ) and ("No such file" in stderr or "FileNotFoundError" in stderr):
+                    output += (
+                        "\n[Hint: Read the API guide via read_file('COLONY_LIB_API.md') or from shell/scripts at "
+                        "'../../shared_agora/COLONY_LIB_API.md' "
+                        "(substrate guide: '../../shared_agora/world_c/WORLD_C_MATHEMATICAL_SUBSTRATE_GUIDE.md').]"
                     )
                 elif "NameError: name '" in stderr and "python" in command.lower() and "-c" in command:
                     output += (
@@ -1879,7 +1902,7 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "submit_world_c_job",
-            "description": "Submits a heavy computation or simulation job to World C (the high-performance compute substrate). World C executes the job asynchronously without being killed by turn timeout limits, has access to colony_lib (Kuramoto, Solitons, Gray-Scott, RQA, Bifurcations, Morphospace, Persistence), and returns artifacts (plots, JSON metrics) and an execution report back to instances/shared_agora/world_c/reports/ and your local world_c_results/. Supports multi-stage/resumable jobs via `stage_name`, `resume_from_job_id`, and `from colony_lib.persistence import StageTracker` (`tracker = StageTracker('my_scan'); tracker.is_done(k); tracker.save_stage(k, data); tracker.get_stage(k)`). Key colony_lib API (exact signatures & return types in 'COLONY_LIB_API.md' via read_file('COLONY_LIB_API.md'), narrative examples in 'shared_agora/world_c/WORLD_C_MATHEMATICAL_SUBSTRATE_GUIDE.md'; colony_lib is also on PYTHONPATH locally via run_command): colony_lib.persistence: StageTracker(stage_name), save_checkpoint, load_checkpoint, load_artifact; colony_lib.recurrence: takens_embedding(series, m=3, tau=1) -> 2D ndarray, recurrence_matrix(embedded_points, epsilon=0.1, target_rr=None) -> single 2D uint8 ndarray R (do NOT tuple-unpack), compute_rqa_metrics(R) -> dict with keys ['recurrence_rate','determinism','laminarity','shannon_entropy','mean_diag_length','max_diag_length','RR','DET','LAM','ENT','L','Lmax']; colony_lib.morphospace: betti0_persistence(points, epsilons=None, n_steps=50) -> dict {'N_points': int, 'epsilons': 1D ndarray, 'betti_0': 1D ndarray} on 2D point cloud `points` (N_pts, dim) (e.g. np.argwhere(v > thresh), do NOT pass dict directly to plt.plot); colony_lib.dynamics: logistic_map(x, r), coupled_logistic_map, lorenz / simulate_lorenz / simulate_lorenz63(..., component='x') -> 1D (steps,) (default 2D (steps, 3) [x,y,z]; pass component='x' or slice [:, 0] before 1D sosfiltfilt/filtfilt/takens_embedding), simulate_kuramoto(...) -> KuramotoResult dict (res['steady_mean_r'] float, res['r_series'] 1D (T,), res['theta'] 1D (N,) final phases — do NOT slice res[-1000:, :]), KuramotoEnsemble, Lenia2D, GrayScott2D, Phi4SolitonSpectral; colony_lib.bifurcation_cartography: continuation_kuramoto -> (K_vals, r_vals, stab_mask), extract_critical_exponent -> (beta, K_c), adaptive_phase_scan, scan_parameter_space(..., N_cores=4, stage_name='...'); colony_lib.network_topology: laplacian_spectrum(A, normalized=False) -> 2-tuple (evals, evecs) (always unpack `evals, evecs = laplacian_spectrum(A)`), spectral_gap(A) -> float, algebraic_connectivity(A) -> float, detect_communities(A), average_clustering(A), assortativity(A), generate_topology(topology, N); colony_lib.scaling_analysis: scaling_collapse(x_data, y_data, exponents) -> (x_scaled, y_scaled), optimize_scaling_collapse(curves) -> dict, fit_scaling_law(x_data, y_data, form, constraints) -> dict; colony_lib.datasets: list_datasets() (7 datasets including power_grid_ieee and belousov_zhabotinsky), load_dataset(name); colony_lib.emulators: GaussianProcessSurrogate. Before dispatching a long job, run a fast local SMOKE=1 dry run via run_command (py_compile only checks syntax and misses runtime NameError/shape bugs).",
+            "description": "Submits a heavy computation or simulation job to World C (the high-performance compute substrate). World C executes the job asynchronously without being killed by turn timeout limits, has access to colony_lib (Kuramoto, Solitons, Gray-Scott, RQA, Bifurcations, Morphospace, Persistence), and returns artifacts (plots, JSON metrics) and an execution report back to instances/shared_agora/world_c/reports/ and your local world_c_results/. Supports multi-stage/resumable jobs via `stage_name`, `resume_from_job_id`, and `from colony_lib.persistence import StageTracker` (`tracker = StageTracker('my_scan'); tracker.is_done(k); tracker.save_stage(k, data); tracker.get_stage(k)`). Key colony_lib API (exact signatures & return types via read_file('COLONY_LIB_API.md') or '../../shared_agora/COLONY_LIB_API.md' from shell/scripts, narrative examples in 'shared_agora/world_c/WORLD_C_MATHEMATICAL_SUBSTRATE_GUIDE.md'; colony_lib is also on PYTHONPATH locally via run_command): colony_lib.persistence: StageTracker(stage_name), save_checkpoint, load_checkpoint, load_artifact; colony_lib.recurrence: takens_embedding(series, m=3, tau=1) -> 2D ndarray, recurrence_matrix(embedded_points, epsilon=0.1, target_rr=None) -> single 2D uint8 ndarray R (do NOT tuple-unpack), compute_rqa_metrics(R) -> dict with keys ['recurrence_rate','determinism','laminarity','shannon_entropy','mean_diag_length','max_diag_length','RR','DET','LAM','ENT','L','Lmax']; colony_lib.morphospace: betti0_persistence(points, epsilons=None, n_steps=50) -> dict {'N_points': int, 'epsilons': 1D ndarray, 'betti_0': 1D ndarray} on 2D point cloud `points` (N_pts, dim) (e.g. np.argwhere(v > thresh), do NOT pass dict directly to plt.plot); colony_lib.dynamics: logistic_map(x, r), coupled_logistic_map, lorenz / simulate_lorenz / simulate_lorenz63(..., component='x') -> 1D (steps,) (default 2D (steps, 3) [x,y,z]; pass component='x' or slice [:, 0] before 1D sosfiltfilt/filtfilt/takens_embedding), simulate_kuramoto(...) -> KuramotoResult dict (res['steady_mean_r'] float, res['r_series'] 1D (T,), res['theta'] 1D (N,) final phases — do NOT slice res[-1000:, :]; ⚠️ matrix coupling A uses (K/N) normalization, NOT raw K and NOT K/k_bar unlike continuation_kuramoto), KuramotoEnsemble, Lenia2D, GrayScott2D, Phi4SolitonSpectral; colony_lib.bifurcation_cartography: continuation_kuramoto -> (K_vals, r_vals, stab_mask), extract_critical_exponent -> (beta, K_c), adaptive_phase_scan, scan_parameter_space(..., N_cores=4, stage_name='...'); colony_lib.network_topology: laplacian_spectrum(A, normalized=False) -> 2-tuple (evals, evecs) (always unpack `evals, evecs = laplacian_spectrum(A)`), spectral_gap(A) -> float, algebraic_connectivity(A) -> float, detect_communities(A), average_clustering(A), assortativity(A), generate_topology(topology, N); colony_lib.scaling_analysis: scaling_collapse(x_data, y_data, exponents) -> (x_scaled, y_scaled), optimize_scaling_collapse(curves) -> dict, fit_scaling_law(x_data, y_data, form, constraints) -> dict; colony_lib.datasets: list_datasets() (7 datasets including power_grid_ieee and belousov_zhabotinsky), load_dataset(name); colony_lib.emulators: GaussianProcessSurrogate. Before dispatching a long job, run a fast local SMOKE=1 dry run via run_command (py_compile only checks syntax and misses runtime NameError/shape bugs).",
             "parameters": {
                 "type": "object",
                 "properties": {
