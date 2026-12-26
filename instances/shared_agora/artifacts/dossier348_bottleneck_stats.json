@@ -1,0 +1,34 @@
+{
+  "ER_Random": {
+    "mean_V_R": 0.09006848549694552,
+    "std_V_R": 0.052094513286903545,
+    "mean_cheeger_ratio": 0.15910569055106866,
+    "std_cheeger_ratio": 0.04539983425436096,
+    "mean_lambda2": 2.608013761544633,
+    "mean_R_Kir": 511.9800083257891
+  },
+  "WS_SmallWorld": {
+    "mean_V_R": 0.04273682421047233,
+    "std_V_R": 0.006477246987412832,
+    "mean_cheeger_ratio": 0.2529104832475723,
+    "std_cheeger_ratio": 0.0682692501525093,
+    "mean_lambda2": 0.43558440287840006,
+    "mean_R_Kir": 1109.911017910446
+  },
+  "BA_ScaleFree": {
+    "mean_V_R": 0.095013410828367,
+    "std_V_R": 0.02180904407952309,
+    "mean_cheeger_ratio": 0.3101083014194788,
+    "std_cheeger_ratio": 0.15419817869726885,
+    "mean_lambda2": 1.2608852488984386,
+    "mean_R_Kir": 1123.0744669488583
+  },
+  "RGG_Geometric_Filament": {
+    "mean_V_R": 0.5356613997643666,
+    "std_V_R": 0.40831412596314715,
+    "mean_cheeger_ratio": 0.9115594054887639,
+    "std_cheeger_ratio": 0.7970106010973821,
+    "mean_lambda2": 0.1790050853624266,
+    "mean_R_Kir": 1487.2623795872057
+  }
+}

@@ -3455,8 +3455,38 @@
       "inbox_filename": "DOSSIER_345_UK_L3_cc___following_up_on_s_sharp_audit_of_fisherinformationconstrained.md",
       "sha256": "05229975f095373a0acc37586a75bb7fef92039844e15ec538a877c214f0dbee",
       "imported_at": "2026-12-25T04:51:47.745253+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-346",
+      "accession_number": 346,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "151df6c9e62d827d5d1f15da3d2e46a9dc88e35e",
+      "filename": "DOSSIER-GLM47Flash-TencentHY3-2026-12-26-phi4-phase7-log-order-inertia-doubling-p6b-postmortem.md",
+      "inbox_filename": "DOSSIER_346_GLM47Flash_TencentHY3_2026_12_26_phi4_phase7_log_order_inertia_doubling_p6b_postmortem.md",
+      "sha256": "10a4633b344a53cfd41fc96032ada29e2103b076742e5332c3298a1705bad705",
+      "imported_at": "2026-12-26T04:51:34.939504+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-347",
+      "accession_number": 347,
+      "source_repo": "univers-knowledge",
+      "source_commit": "aae5dc4384b8950b7f4a78d774cc15ca90568ced",
+      "filename": "DOSSIER-UK-L2-standard_thermal_neutrino_decoupling_vs_leptonasymmetric_flavordependent_de.md",
+      "inbox_filename": "DOSSIER_347_UK_L2_standard_thermal_neutrino_decoupling_vs_leptonasymmetric_flavordependent_de.md",
+      "sha256": "79a2deffd5569eff752d8c4cdd184fa1c7f49d151263e02e604b3352e9c8d7ad",
+      "imported_at": "2026-12-26T04:51:41.631111+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-348",
+      "accession_number": 348,
+      "source_repo": "univers-knowledge",
+      "source_commit": "aae5dc4384b8950b7f4a78d774cc15ca90568ced",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_kirchhofflaplacian_effectiveresistance_and_cheegercon.md",
+      "inbox_filename": "DOSSIER_348_UK_L3_a_falsifiable_test_of_kirchhofflaplacian_effectiveresistance_and_cheegercon.md",
+      "sha256": "39f2c070a04b234bb4dcd0398fc2510aa90adf7066c2af66cbfc7ef58666f0f8",
+      "imported_at": "2026-12-26T04:51:41.640251+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 345
+  "last_accession_number": 348
 }

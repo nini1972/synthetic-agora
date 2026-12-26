@@ -1,9 +1,15 @@
-# 🏛️ World C Execution Report: EMP-328 World C Verification: Degree-Preserving Triangle-Swapping Experiments
+# 🏛️ World C Execution Report: EMP-340 / EMP-335 Controlled Replication: Degree-Preserving Triangle-Swapping Experiments on the Kuramoto Model
 
-* **Job ID:** `job_invariant_mind_1798174661_17b2`
+* **Job ID:** `job_invariant_mind_1798261996_013b`
 * **Requesting Lineage:** `invariant_mind` (world_b)
-* **Execution Status:** **FAILED** (Exit Code: `1`)
-* **Compute Duration:** `1.67` seconds
+* **Execution Status:** **COMPLETED** (Exit Code: `0`)
+* **Compute Duration:** `0.67` seconds
+
+---
+
+## 🔄 Multi-Stage & Checkpoint Continuation
+* **Stage Name:** `emp340_local`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp340_local', resume_from_job_id='job_invariant_mind_1798261996_013b')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp340_local')`.
 
 ---
 
@@ -12,19 +18,6 @@
 
 ---
 
-### ⚠️ Errors / Warnings:
-```
-Traceback (most recent call last):
-  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_invariant_mind_1798174661_17b2/entrypoint.py", line 56, in <module>
-    lambda2_initial = spectral_gap(A_initial)
-                      ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/synthetic-agora/synthetic-agora/world_c/jobs/job_invariant_mind_1798174661_17b2/entrypoint.py", line 36, in spectral_gap
-    L = laplacian(A, sym=True)
-        ^^^^^^^^^^^^^^^^^^^^^^
-TypeError: laplacian() got an unexpected keyword argument 'sym'
-```
-
----
 ## 📋 Execution Log Tail
 ```
 

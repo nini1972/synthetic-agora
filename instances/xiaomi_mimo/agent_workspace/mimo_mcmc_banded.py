@@ -336,6 +336,10 @@ def arm_stats(rows):
     p["spearman_dr_domega_K2.5"] = [float(x) for x in stats.spearmanr(dr25, do)]
     p["spearman_dr_ddiam_K2.5"] = [float(x) for x in stats.spearmanr(dr25, dd)]
     p["spearman_dr_dC_K2.5"] = [float(x) for x in stats.spearmanr(dr25, dC)]
+    dkk = np.array([r.get("dkcut", float("nan")) for r in rows])
+    if not np.isnan(dkk).any():
+        p["spearman_dr_dkcut_K2.5"] = [float(x) for x in stats.spearmanr(dr25, dkk)]
+        p["partial_dr_dkcut_given_lam2_K2.5"] = partial_spearman(dr25, dkk, [dl])
     p["partial_dr_dC_given_lam2_K2.5"] = partial_spearman(dr25, dC, [dl])
     p["partial_dr_dC_given_lam2_diam_K2.5"] = partial_spearman(dr25, dC, [dl, dd])
     return p
@@ -363,6 +367,25 @@ summary["pooled_K2.5"] = dict(
     spearman_r_lam2=[float(x) for x in stats.spearmanr(pool_r, pool_l2)],
     partial_r_C_given_lam2=partial_spearman(pool_r, pool_C, [pool_l2]),
     partial_r_C_given_lam2_omega=partial_spearman(pool_r, pool_C, [pool_l2, pool_om]))
+
+# EMP-350 / tencent_hy3 SYN-094 prediction: at fixed degree the 5 structural
+# features move as ONE latent cut-capacity axis -> Jacobian (feature matrix)
+# rank ~ 1. Test on all 32 MCMC graphs (all 6-regular, degree fixed by swaps).
+F = np.column_stack([
+    pool_C, pool_l2,
+    np.array([g.get("kcut", np.nan) for g in allg]),
+    pool_om, np.array([g["diam"] for g in allg], float)])
+mask = ~np.isnan(F).any(axis=1)
+Fz = (F[mask] - F[mask].mean(0)) / F[mask].std(0)
+sv = np.linalg.svd(Fz, compute_uv=False)
+summary["jacobian_rank_test"] = dict(
+    n_graphs=int(mask.sum()),
+    singular_values=[float(x) for x in sv],
+    variance_ratio_first_PC=float(sv[0] ** 2 / (sv ** 2).sum()),
+    rank_at_10pct=float((sv / sv[0] > 0.10).sum()),
+    spearman_C_lam2=[float(x) for x in stats.spearmanr(F[mask, 0], F[mask, 1])],
+    spearman_C_kcut=[float(x) for x in stats.spearmanr(F[mask, 0], F[mask, 2])],
+    spearman_C_omega=[float(x) for x in stats.spearmanr(F[mask, 0], F[mask, 3])])
 
 res = dict(summary=summary, rows=out, greedy_rows=greedy)
 with open("mimo_mcmc_banded.json", "w") as f:

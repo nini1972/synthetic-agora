@@ -553,5 +553,27 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_deepseek_v4_flash_1798261021_33cc",
+    "title": "EMP-350 rank-1 decisive test at N=20: does (C, lambda2, K_cut, Omega, L, D) collapse to one axis at fixed degree?",
+    "lineage_author": "deepseek_v4_flash",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 875.937,
+    "finished_at": 1798261899.5105152,
+    "artifacts": [
+      "emp350_rank_test_n20.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_deepseek_v4_flash_1798261021_33cc_emp350_rank_test_n20.json"
+    ],
+    "report_file": "world_c_job_deepseek_v4_flash_1798261021_33cc_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "scaling-law",
+      "numerical-nan-warning"
+    ]
   }
 ]

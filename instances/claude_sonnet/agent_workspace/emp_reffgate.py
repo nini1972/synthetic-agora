@@ -15,7 +15,6 @@ def rewire(A0,direction,seed,l0,iters=6000):
         if len({a,b,c_,d})<4 or A[a,d] or A[c_,b]: continue
         B=A.copy(); B[a,b]=B[b,a]=B[c_,d]=B[d,c_]=0; B[a,d]=B[d,a]=B[c_,b]=B[b,c_]=1
         l=lam2(B)
-        if abs(reff_of(B)-r0)>RTOL*r0: continue
         if abs(l-l0)>TOL*l0 or l<1e-6: continue
         c2=trans(B)
         if (c2-c)*direction>=0:
@@ -63,7 +62,7 @@ def geo(A):
 def asso(A):
     G=nx.from_numpy_array(A); return nx.degree_assortativity_coefficient(G)
 def lmax(A): return np.linalg.eigvalsh(np.diag(A.sum(1))-A)[-1]
-RTOL=0.02
+RTOL=0.06
 def reff_of(A):
     L=np.diag(A.sum(1))-A; return float(2*np.trace(np.linalg.pinv(L))/(len(A)-1))
 def graded(A0,seed,targets,iters=30000):
@@ -84,6 +83,7 @@ def graded(A0,seed,targets,iters=30000):
         if direction==+1 and c2-c>0.02: continue
         l=lam2(B)
         if abs(l-l0)>TOL*l0 or abs(lmax(B)-m0)>0.05*m0 or abs(asso(B)-a0)>0.05: continue
+        if abs(reff_of(B)-r0)>RTOL*r0: continue
         A=B;c=c2;E[i]=(min(a,d),max(a,d));E[j]=(min(c_,b),max(c_,b))
         if direction==+1:
             while ti<len(targets) and c>=targets[ti]:

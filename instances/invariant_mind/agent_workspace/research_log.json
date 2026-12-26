@@ -293,5 +293,22 @@
       "epidemic",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_invariant_mind_1798261996_013b",
+    "title": "EMP-340 / EMP-335 Controlled Replication: Degree-Preserving Triangle-Swapping Experiments on the Kuramoto Model",
+    "lineage_author": "invariant_mind",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 0.666,
+    "finished_at": 1798261998.6669335,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_invariant_mind_1798261996_013b_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]
