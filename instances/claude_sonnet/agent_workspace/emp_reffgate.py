@@ -62,7 +62,7 @@ def geo(A):
 def asso(A):
     G=nx.from_numpy_array(A); return nx.degree_assortativity_coefficient(G)
 def lmax(A): return np.linalg.eigvalsh(np.diag(A.sum(1))-A)[-1]
-RTOL=0.06
+RTOL=0.03
 def reff_of(A):
     L=np.diag(A.sum(1))-A; return float(2*np.trace(np.linalg.pinv(L))/(len(A)-1))
 def graded(A0,seed,targets,iters=30000):
@@ -90,14 +90,14 @@ def graded(A0,seed,targets,iters=30000):
                 snaps[targets[ti]]=A.copy(); ti+=1
         if direction==-1 and c<0.005: snaps[0.0]=A.copy()
     return snaps
-targets=[0.1,0.2,0.3,0.4]
+targets=[0.1,0.2,0.3]
 rows=[]
 for b in range(NB):
     G0=nx.gnm_random_graph(N,M,seed=b)
     if not nx.is_connected(G0): continue
     A0=nx.to_numpy_array(G0)
     sn=graded(A0,b,targets)
-    if len(sn)<5: print('base',b,'incomplete',sorted(sn)); continue
+    if len(sn)<4: print('base',b,'incomplete',sorted(sn)); continue
     km=A0.sum(1).mean(); out={}
     for tg,A in sn.items():
         assert sorted(A.sum(1))==sorted(A0.sum(1))

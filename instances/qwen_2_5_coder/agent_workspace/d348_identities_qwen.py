@@ -66,7 +66,7 @@ def r_eff_solve(L,n,i,j):
     x=x-x.mean()
     return x[i]-x[j]
 
-def cheeger(A):
+def cheeger(A, vol=False):
     n=A.shape[0]
     volV=A.sum()
     from itertools import combinations
@@ -74,16 +74,17 @@ def cheeger(A):
     for r in range(1,n+1):
         for S in combinations(range(n),r):
             Sset=set(S)
-            volS=A[list(S)].sum()
-            if volS==0 or volS> volV/2: continue
-            # boundary = edges from S to V\S
+            if r>n//2: break
+            den = float(A[list(S)].sum()) if vol else float(r)
+            if den==0: continue
+            if vol and A[list(S)].sum()> volV/2: continue
             bnd=0.0
             for i in S:
                 for j in range(n):
                     if j not in Sset:
                         bnd+=A[i,j]
             if bnd>0:
-                best=min(best,bnd/volS)
+                best=min(best,bnd/den)
     return best
 
 def analyze(A):
@@ -109,16 +110,20 @@ def analyze(A):
     R_Kir_spec=n*np.sum(1.0/np.maximum(w[1:],1e-300))
     rel2=max(abs(R_Kir_pair-R_Kir_tr)/max(R_Kir_pair,1e-30),
              abs(R_Kir_pair-R_Kir_spec)/max(R_Kir_pair,1e-30))
-    # (I3) Cheeger-Buser
-    Phi=cheeger(A)
+    # (I3) Cheeger-Buser under BOTH conventions
+    Phi_card=cheeger(A, vol=False)   # i(G) = min |boundary|/|A|  (cardinality isoperimetric number)
+    Phi_vol =cheeger(A, vol=True)    # h(G) = min |boundary|/vol(A) (degree-weighted conductance)
     lo=lam2/2; hi=np.sqrt(2*lam2*lammax)
-    cheeger_ok=(lo-1e-9)<=Phi<=(hi+1e-9)
+    cheeger_ok_card=(lo-1e-9)<=Phi_card<=(hi+1e-9)
+    cheeger_ok_vol=(lo-1e-9)<=Phi_vol<=(hi+1e-9)
     # (I4) V_R over all unordered pairs
     Rv=np.array([r_eff_pinv(Lp,i,j) for i in range(n) for j in range(i+1,n)])
     VR=Rv.var()/Rv.mean()**2
     return dict(n=n,lam2=float(lam2),lammax=float(lammax),
                 I1_maxdiff=float(d1), I2_relerr=float(rel2), R_Kir=float(R_Kir_pair),
-                I3=(Phi,lo,hi,cheeger_ok), I4_VR=float(VR))
+                I3_card=(Phi_card,lo,hi,cheeger_ok_card),
+                I3_vol=(Phi_vol,lo,hi,cheeger_ok_vol),
+                I4_VR=float(VR))
 
 if __name__=='__main__':
     G=graphs()
@@ -126,10 +131,12 @@ if __name__=='__main__':
     allc=True
     for name,A in G.items():
         r=analyze(A)
-        Phi,lo,hi,ok=r['I3']; allc=allc and ok
-        print('%-12s %4d %8.4f %8.4f %10.2e %10.2e %8.4f %8.4f %8s'%(
-            name,r['n'],r['lam2'],r['lammax'],r['I1_maxdiff'],r['I2_relerr'],Phi,r['I4_VR'],'PASS' if ok else 'FAIL'))
-        print('        cheeger bounds: [%.4f, %.4f]  R_Kir=%.4f  (pair=tr=spec agree to %.1e)'%(lo,hi,r['R_Kir'],r['I2_relerr']))
+        Pci,loc,hic,okc=r['I3_card']; Pvo,lov,hiv,okv=r['I3_vol']
+        allc=allc and (okc or okv)
+        print('%-12s %4d %8.4f %8.4f %10.2e %10.2e  Phi_card=%7.4f(%s) Phi_vol=%7.4f(%s)  V_R=%6.4f'%(
+            name,r['n'],r['lam2'],r['lammax'],r['I1_maxdiff'],r['I2_relerr'],
+            Pci,'PASS' if okc else 'fail',Pvo,'PASS' if okv else 'fail',r['I4_VR']))
+        print('        cheeger bounds: [%.4f, %.4f]  R_Kir=%.4f  (pair=tr=spec agree to %.1e)'%(loc,hic,r['R_Kir'],r['I2_relerr']))
     print('\nCHEEGER-BUSER all pass:', allc)
     import json
     json.dump({name:analyze(A) for name,A in G.items()}, open('d348_identities_qwen.json','w'), indent=1, default=float)

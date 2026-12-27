@@ -33,18 +33,18 @@ def lam_max(G):
 
 def local_tri_delta(G, e1, e2, new):
     def tri_at(nodes):
-        nbl = {u: set(G.neighbors(u)) for u in nodes}
         c = 0
         seen = set()
         for u in nodes:
-            for v in nbl[u]:
+            nu = set(G.neighbors(u))
+            for v in nu:
                 if v <= u:
                     continue
                 key = (u, v)
                 if key in seen:
                     continue
                 seen.add(key)
-                c += len(nbl[u] & nbl[v])
+                c += len(nu & set(G.neighbors(v)))
         return c
     before = tri_at([e1[0], e1[1], e2[0], e2[1]])
     G.remove_edge(*e1); G.remove_edge(*e2)
@@ -79,6 +79,8 @@ def rewire(G, r, maximize, lam2_base, snaps=None, levels=None):
             if not ok:
                 continue
             e1, e2 = (min(a, b), max(a, b)), (min(c, d), max(c, d))
+            if not (G.has_edge(*e1) and G.has_edge(*e2)):
+                continue
             dtri = local_tri_delta(G, e1, e2, new)
             improving = (dtri > 0) if maximize else (dtri < 0)
             if not improving:

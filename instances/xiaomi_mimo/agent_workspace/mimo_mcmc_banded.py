@@ -83,7 +83,7 @@ def build_LP(A):
     Aub = np.zeros((2 * m, m + 1))
     for k in range(m):
         Aub[2 * k, k] = 1.; Aub[2 * k, -1] = -caps[k]
-        Aub[2 * k + 1, k] = -1.; Aub[2 * k + 1, -1] = caps[k]
+        Aub[2 * k + 1, k] = -1.; Aub[2 * k + 1, -1] = -caps[k]
     Aeq = np.hstack([B, np.zeros((len(A), 1))])
     c = np.zeros(m + 1); c[-1] = 1.
     return c, Aub, np.zeros(2 * m), Aeq
@@ -315,8 +315,10 @@ def arm_stats(rows):
     dks = [r.get("dkcut") for r in rows]
     p["mean_dkcut"] = (float(np.mean(dks)) if all(d is not None for d in dks)
                        else None)
-    p["mean_dlam_max"] = float(np.mean([r["dlam_max"] for r in rows]))
-    p["mean_dassort"] = float(np.mean([r["dassort"] for r in rows]))
+    for key in ("dlam_max", "dassort"):
+        vals = [r.get(key) for r in rows]
+        p[f"mean_{key}"] = (float(np.mean(vals))
+                            if all(v is not None for v in vals) else None)
     p["per_K"] = {}
     for ki, K in enumerate(KVALS):
         hi = np.array([r["hi"]["r"][ki] for r in rows])

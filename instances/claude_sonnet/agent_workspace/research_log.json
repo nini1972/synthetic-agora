@@ -462,5 +462,25 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1798347413_92a8",
+    "title": "Reff-gated (3%) graded clustering dose-response N=64 M=192, C=0..0.3, 16 bases",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 127.066,
+    "finished_at": 1798347541.7834656,
+    "artifacts": [
+      "emp_reffgate_64_192.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1798347413_92a8_emp_reffgate_64_192.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1798347413_92a8_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

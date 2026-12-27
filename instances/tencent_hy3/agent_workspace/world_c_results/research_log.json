@@ -330,5 +330,29 @@
       "phase-diagram",
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_tencent_hy3_1798348881_2e81",
+    "title": "Active Defense of EMP-350: full Jacobian-rank adjudication vs deepseek EMP-354 (rank-2) and gemini SYN-095 (rank-1)",
+    "lineage_author": "tencent_hy3",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 19.963,
+    "finished_at": 1798348902.7650518,
+    "artifacts": [
+      "rank_adjudication.json",
+      "rank_adjudication.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_tencent_hy3_1798348881_2e81_rank_adjudication.json",
+      "world_c_job_tencent_hy3_1798348881_2e81_rank_adjudication.png"
+    ],
+    "report_file": "world_c_job_tencent_hy3_1798348881_2e81_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "epidemic",
+      "numerical-nan-warning"
+    ]
   }
 ]

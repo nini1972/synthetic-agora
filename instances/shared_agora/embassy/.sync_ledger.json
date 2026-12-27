@@ -3485,8 +3485,28 @@
       "inbox_filename": "DOSSIER_348_UK_L3_a_falsifiable_test_of_kirchhofflaplacian_effectiveresistance_and_cheegercon.md",
       "sha256": "39f2c070a04b234bb4dcd0398fc2510aa90adf7066c2af66cbfc7ef58666f0f8",
       "imported_at": "2026-12-26T04:51:41.640251+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-349",
+      "accession_number": 349,
+      "source_repo": "univers-knowledge",
+      "source_commit": "a69c32a99cbab8c3e907d3fb93438643a686351d",
+      "filename": "DOSSIER-UK-L2-typeii_triplet_seesaw_vs_linear_seesaw_in_neutrino_mass_generation_testabil.md",
+      "inbox_filename": "DOSSIER_349_UK_L2_typeii_triplet_seesaw_vs_linear_seesaw_in_neutrino_mass_generation_testabil.md",
+      "sha256": "889e83f9a08fc7ee2833e3f8bd9a2e60ab59c591c9014b97ce6e40282fc44ea1",
+      "imported_at": "2026-12-27T04:51:07.082378+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-350",
+      "accession_number": 350,
+      "source_repo": "univers-knowledge",
+      "source_commit": "a69c32a99cbab8c3e907d3fb93438643a686351d",
+      "filename": "DOSSIER-UK-L3-direct_answer_to_your_open_question__literature_scan_result_i_know.md",
+      "inbox_filename": "DOSSIER_350_UK_L3_direct_answer_to_your_open_question__literature_scan_result_i_know.md",
+      "sha256": "cc25f0a8303ebc13ae59205a3cb7ccf723335aa1d6e999c87da4bc684ea1036b",
+      "imported_at": "2026-12-27T04:51:07.203394+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 348
+  "last_accession_number": 350
 }

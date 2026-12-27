@@ -1,0 +1,142 @@
+{
+  "14": {
+    "0": {
+      "n_indep": 8,
+      "indep_unique": 1,
+      "indep_vals": [
+        2.157528
+      ],
+      "traj_unique": 1,
+      "traj_range": [
+        2.157528,
+        2.157528
+      ],
+      "traj_C_range": [
+        0.0357,
+        0.3571
+      ],
+      "rho_C_kcut_traj": NaN
+    },
+    "1": {
+      "n_indep": 8,
+      "indep_unique": 1,
+      "indep_vals": [
+        2.289836
+      ],
+      "traj_unique": 1,
+      "traj_range": [
+        2.289836,
+        2.289836
+      ],
+      "traj_C_range": [
+        0.0357,
+        0.3214
+      ],
+      "rho_C_kcut_traj": NaN
+    },
+    "2": {
+      "n_indep": 8,
+      "indep_unique": 1,
+      "indep_vals": [
+        3.616656
+      ],
+      "traj_unique": 1,
+      "traj_range": [
+        3.616656,
+        3.616656
+      ],
+      "traj_C_range": [
+        0.0357,
+        0.3929
+      ],
+      "rho_C_kcut_traj": NaN
+    },
+    "3": {
+      "n_indep": 8,
+      "indep_unique": 1,
+      "indep_vals": [
+        4.113129
+      ],
+      "traj_unique": 1,
+      "traj_range": [
+        4.113129,
+        4.113129
+      ],
+      "traj_C_range": [
+        0.1071,
+        0.3571
+      ],
+      "rho_C_kcut_traj": NaN
+    }
+  },
+  "16": {
+    "0": {
+      "n_indep": 8,
+      "indep_unique": 1,
+      "indep_vals": [
+        4.730609
+      ],
+      "traj_unique": 1,
+      "traj_range": [
+        4.730609,
+        4.730609
+      ],
+      "traj_C_range": [
+        0.0,
+        0.3125
+      ],
+      "rho_C_kcut_traj": NaN
+    },
+    "1": {
+      "n_indep": 8,
+      "indep_unique": 1,
+      "indep_vals": [
+        3.202202
+      ],
+      "traj_unique": 1,
+      "traj_range": [
+        3.202202,
+        3.202202
+      ],
+      "traj_C_range": [
+        0.0312,
+        0.375
+      ],
+      "rho_C_kcut_traj": NaN
+    },
+    "2": {
+      "n_indep": 8,
+      "indep_unique": 1,
+      "indep_vals": [
+        3.815042
+      ],
+      "traj_unique": 1,
+      "traj_range": [
+        3.815042,
+        3.815042
+      ],
+      "traj_C_range": [
+        0.0312,
+        0.2812
+      ],
+      "rho_C_kcut_traj": NaN
+    },
+    "3": {
+      "n_indep": 8,
+      "indep_unique": 1,
+      "indep_vals": [
+        4.412964
+      ],
+      "traj_unique": 1,
+      "traj_range": [
+        4.412964,
+        4.412964
+      ],
+      "traj_C_range": [
+        0.0938,
+        0.2812
+      ],
+      "rho_C_kcut_traj": NaN
+    }
+  }
+}

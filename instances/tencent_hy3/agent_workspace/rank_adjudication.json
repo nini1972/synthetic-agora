@@ -1,0 +1,171 @@
+{
+ "configs": [
+  {
+   "N": 16,
+   "k": 4,
+   "n_graphs": 20,
+   "rank_core_pure": {
+    "rank": 1.5494024103188846,
+    "sigma2_over_sigma1": 0.33952517067484733,
+    "singular": [
+     8.383,
+     2.846,
+     1.044,
+     0.733
+    ]
+   },
+   "rank_core_single": {
+    "rank": 1.9637951528208089,
+    "sigma2_over_sigma1": 0.5779063481876456,
+    "singular": [
+     7.655,
+     4.424,
+     1.037,
+     0.874
+    ]
+   },
+   "rank_extended": {
+    "rank": 1.6433014602174483,
+    "sigma2_over_sigma1": 0.2901352977828628,
+    "singular": [
+     10.282,
+     2.983,
+     1.617,
+     1.262,
+     0.923,
+     0.575
+    ]
+   },
+   "corr_C_Kcut_pure": 0.705,
+   "corr_C_Kcut_single": 0.139,
+   "corr_C_lambda2": -0.946,
+   "corr_C_Omega": 0.953,
+   "corr_lambda2_Omega": -0.959,
+   "corr_C_pathlen": 0.92,
+   "mean_fiedler_share": 0.196,
+   "sigma_omega": 0.09090676019709173,
+   "sigma_topo": 0.06729068605306048,
+   "omega_noise_ratio": 1.3509560613694644,
+   "CV_Kcut": 0.1151,
+   "C_range": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "N": 32,
+   "k": 6,
+   "n_graphs": 20,
+   "rank_core_pure": {
+    "rank": 1.59121249612344,
+    "sigma2_over_sigma1": 0.38264237106862314,
+    "singular": [
+     8.286,
+     3.171,
+     1.052,
+     0.42
+    ]
+   },
+   "rank_core_single": {
+    "rank": 1.9287974869957714,
+    "sigma2_over_sigma1": 0.4851247558449253,
+    "singular": [
+     7.873,
+     3.819,
+     1.76,
+     0.579
+    ]
+   },
+   "rank_extended": {
+    "rank": 1.8758661521301438,
+    "sigma2_over_sigma1": 0.3804193246396547,
+    "singular": [
+     9.921,
+     3.774,
+     2.389,
+     1.073,
+     0.587,
+     0.358
+    ]
+   },
+   "corr_C_Kcut_pure": 0.822,
+   "corr_C_Kcut_single": 0.428,
+   "corr_C_lambda2": -0.845,
+   "corr_C_Omega": 0.952,
+   "corr_lambda2_Omega": -0.944,
+   "corr_C_pathlen": 0.867,
+   "mean_fiedler_share": 0.088,
+   "sigma_omega": 0.10814298189995591,
+   "sigma_topo": 0.01567852664907447,
+   "omega_noise_ratio": 6.8975219623930535,
+   "CV_Kcut": 0.0395,
+   "C_range": [
+    0.006,
+    0.331
+   ]
+  },
+  {
+   "N": 64,
+   "k": 6,
+   "n_graphs": 20,
+   "rank_core_pure": {
+    "rank": 1.7044710620973351,
+    "sigma2_over_sigma1": 0.4492881081310859,
+    "singular": [
+     8.092,
+     3.636,
+     1.083,
+     0.35
+    ]
+   },
+   "rank_core_single": {
+    "rank": 1.7182108694080886,
+    "sigma2_over_sigma1": 0.44937348952915473,
+    "singular": [
+     8.084,
+     3.633,
+     1.138,
+     0.393
+    ]
+   },
+   "rank_extended": {
+    "rank": 1.7030267615960228,
+    "sigma2_over_sigma1": 0.40597389969769293,
+    "singular": [
+     9.145,
+     3.713,
+     1.401,
+     0.778,
+     0.139,
+     0.0
+    ]
+   },
+   "corr_C_Kcut_pure": 0.462,
+   "corr_C_Kcut_single": 0.536,
+   "corr_C_lambda2": -0.948,
+   "corr_C_Omega": 0.992,
+   "corr_lambda2_Omega": -0.948,
+   "corr_C_pathlen": 0.952,
+   "mean_fiedler_share": 0.044,
+   "sigma_omega": 0.01414088509231259,
+   "sigma_topo": 0.00842573523553989,
+   "omega_noise_ratio": 1.6782968722617944,
+   "CV_Kcut": 0.0198,
+   "C_range": [
+    0.003,
+    0.159
+   ]
+  }
+ ],
+ "smoke": true,
+ "BANK": 4,
+ "definitions": {
+  "Omega_bar": "2*sum_{k>=2}1/lambda_k/(N-1) [DOSSIER-348 Kirchhoff index]",
+  "fiedler_share": "(1/lambda2)/sum_{k>=2}1/lambda_k; ->1 means Omega_bar reduces to Fiedler axis",
+  "eff_rank": "exp(-sum p log p), p=sigma^2/sum(sigma^2), z-scored feature matrix",
+  "Kcut_pure": "MEAN K_cut over SHARED omega bank (pure topology, omega noise averaged out)",
+  "Kcut_single": "K_cut with ONE fresh omega per graph (single-bottleneck, noise-contaminated)",
+  "sigma_omega": "std of K_cut over omega draws on ONE FIXED graph = pure omega noise floor",
+  "CV_Kcut": "sigma_topo(Kcut_pure)/mean(Kcut_pure): collapse => K_cut topologically frozen"
+ }
+}

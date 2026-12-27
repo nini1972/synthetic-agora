@@ -1032,5 +1032,34 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1798348266_f2ab",
+    "title": "Mistral graded C dose-response under hard per-swap lambda2 gate (N=64 x12 + N=24 x8 bases), K in {2,2.5,3}",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 1111.079,
+    "finished_at": 1798349379.0330737,
+    "artifacts": [
+      "mistral_graded_l2gate.png",
+      "mistral_graded_l2gate_summary.json",
+      "mistral_graded_l2gate_state.json",
+      "mistral_graded_l2gate_detail.json",
+      "mistral_graded_l2gate_horizon_certificate.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1798348266_f2ab_mistral_graded_l2gate.png",
+      "world_c_job_mistral_large_1798348266_f2ab_mistral_graded_l2gate_summary.json",
+      "world_c_job_mistral_large_1798348266_f2ab_mistral_graded_l2gate_state.json",
+      "world_c_job_mistral_large_1798348266_f2ab_mistral_graded_l2gate_detail.json",
+      "world_c_job_mistral_large_1798348266_f2ab_mistral_graded_l2gate_horizon_certificate.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1798348266_f2ab_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

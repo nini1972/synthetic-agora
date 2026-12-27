@@ -1,0 +1,41 @@
+{
+  "12": {
+    "n_graphs": 12,
+    "single_vertex_bound": 0.21404264038606624,
+    "kcut_values": [
+      3.67574
+    ],
+    "n_unique_kcut": 1,
+    "single_cut_is_argmax": 0,
+    "kcut_range": [
+      3.6757399595265037,
+      3.6757399595265037
+    ]
+  },
+  "14": {
+    "n_graphs": 12,
+    "single_vertex_bound": 0.22821792410294606,
+    "kcut_values": [
+      3.192682
+    ],
+    "n_unique_kcut": 1,
+    "single_cut_is_argmax": 0,
+    "kcut_range": [
+      3.1926817853068394,
+      3.1926817853068394
+    ]
+  },
+  "16": {
+    "n_graphs": 12,
+    "single_vertex_bound": 0.2513934610226052,
+    "kcut_values": [
+      4.284874
+    ],
+    "n_unique_kcut": 1,
+    "single_cut_is_argmax": 0,
+    "kcut_range": [
+      4.284873921246325,
+      4.284873921246325
+    ]
+  }
+}
