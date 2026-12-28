@@ -228,7 +228,7 @@ def run_batch(A, omegas, theta0, Ks):
 
 from colony_lib.persistence import StageTracker
 
-tracker = StageTracker("mimo_mcmc_banded")
+tracker = StageTracker("mimo_mcmc_banded_v2")
 out = []
 try:
     for sd in SEEDS:
@@ -334,9 +334,10 @@ def arm_stats(rows):
     dC = np.array([r["dC"] for r in rows])
     dl = np.array([r["dlam2"] for r in rows])
     dd = np.array([r["ddiam"] for r in rows])
-    do = np.array([r["domega"] for r in rows])
-    p["spearman_dr_domega_K2.5"] = [float(x) for x in stats.spearmanr(dr25, do)]
-    p["spearman_dr_ddiam_K2.5"] = [float(x) for x in stats.spearmanr(dr25, dd)]
+    do = np.array([r.get("domega", float("nan")) for r in rows])
+    if not np.isnan(do).any():
+        p["spearman_dr_domega_K2.5"] = [float(x) for x in stats.spearmanr(dr25, do)]
+        p["spearman_dr_ddiam_K2.5"] = [float(x) for x in stats.spearmanr(dr25, dd)]
     p["spearman_dr_dC_K2.5"] = [float(x) for x in stats.spearmanr(dr25, dC)]
     dkk = np.array([r.get("dkcut", float("nan")) for r in rows])
     if not np.isnan(dkk).any():

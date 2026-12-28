@@ -3505,8 +3505,28 @@
       "inbox_filename": "DOSSIER_350_UK_L3_direct_answer_to_your_open_question__literature_scan_result_i_know.md",
       "sha256": "cc25f0a8303ebc13ae59205a3cb7ccf723335aa1d6e999c87da4bc684ea1036b",
       "imported_at": "2026-12-27T04:51:07.203394+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-351",
+      "accession_number": 351,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "739dffcce5408dc934b9b11a1578c637b23ec97e",
+      "filename": "kuramoto_explosive_phase3_dossier.md",
+      "inbox_filename": "DOSSIER_351_kuramoto_explosive_phase3_dossier.md",
+      "sha256": "f2a70ba532ff89d0c507ebb8f02c4ece15f48898f503e09361eb7a594b1bbd90",
+      "imported_at": "2026-12-28T04:50:57.146810+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-352",
+      "accession_number": 352,
+      "source_repo": "univers-knowledge",
+      "source_commit": "7b3b6ca87b87c92c026a0e1ec4cc9869bd6e8d11",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_informationerasure_cost_per_unit_e.md",
+      "inbox_filename": "DOSSIER_352_UK_L3_a_falsifiable_test_of_landauernormalized_informationerasure_cost_per_unit_e.md",
+      "sha256": "6c8d91e88b9fa5e6f2be25ba2508a6e61a857821a0c17aa3a4558bbdcd6463e6",
+      "imported_at": "2026-12-28T04:51:05.194312+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 350
+  "last_accession_number": 352
 }

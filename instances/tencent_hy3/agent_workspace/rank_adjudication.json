@@ -3,162 +3,324 @@
   {
    "N": 16,
    "k": 4,
-   "n_graphs": 20,
+   "n_graphs": 67,
    "rank_core_pure": {
-    "rank": 1.5494024103188846,
-    "sigma2_over_sigma1": 0.33952517067484733,
+    "rank": 1.2596698301873936,
+    "sigma2_over_sigma1": 0.17726342646860255,
     "singular": [
-     8.383,
-     2.846,
-     1.044,
-     0.733
+     15.983,
+     2.833,
+     1.645,
+     1.344
     ]
    },
    "rank_core_single": {
-    "rank": 1.9637951528208089,
-    "sigma2_over_sigma1": 0.5779063481876456,
+    "rank": 1.7145198169165115,
+    "sigma2_over_sigma1": 0.4156827511445005,
     "singular": [
-     7.655,
-     4.424,
-     1.037,
-     0.874
+     14.929,
+     6.206,
+     2.12,
+     1.46
     ]
    },
    "rank_extended": {
-    "rank": 1.6433014602174483,
-    "sigma2_over_sigma1": 0.2901352977828628,
+    "rank": 1.243371061402746,
+    "sigma2_over_sigma1": 0.1454992648091849,
     "singular": [
-     10.282,
-     2.983,
-     1.617,
-     1.262,
-     0.923,
-     0.575
+     19.647,
+     2.859,
+     1.892,
+     1.48,
+     1.319,
+     0.563
     ]
    },
-   "corr_C_Kcut_pure": 0.705,
-   "corr_C_Kcut_single": 0.139,
-   "corr_C_lambda2": -0.946,
-   "corr_C_Omega": 0.953,
-   "corr_lambda2_Omega": -0.959,
-   "corr_C_pathlen": 0.92,
-   "mean_fiedler_share": 0.196,
-   "sigma_omega": 0.09090676019709173,
-   "sigma_topo": 0.06729068605306048,
-   "omega_noise_ratio": 1.3509560613694644,
-   "CV_Kcut": 0.1151,
+   "corr_C_Kcut_pure": 0.9,
+   "corr_C_Kcut_single": 0.563,
+   "corr_C_lambda2": -0.968,
+   "corr_C_Omega": 0.94,
+   "corr_lambda2_Omega": -0.942,
+   "corr_C_pathlen": 0.951,
+   "mean_fiedler_share": 0.252,
+   "sigma_omega": 0.16624544799658464,
+   "sigma_topo": 0.3121389823952268,
+   "omega_noise_ratio": 0.5326007239495852,
+   "CV_Kcut": 0.3979,
    "C_range": [
     0.0,
-    0.5
-   ]
+    0.656
+   ],
+   "omega_var_fraction": 0.221
+  },
+  {
+   "N": 16,
+   "k": 6,
+   "n_graphs": 80,
+   "rank_core_pure": {
+    "rank": 1.3233373552897205,
+    "sigma2_over_sigma1": 0.257949337064425,
+    "singular": [
+     17.255,
+     4.451,
+     1.424,
+     0.65
+    ]
+   },
+   "rank_core_single": {
+    "rank": 1.8909379272141567,
+    "sigma2_over_sigma1": 0.49778723875052777,
+    "singular": [
+     15.735,
+     7.833,
+     3.262,
+     0.649
+    ]
+   },
+   "rank_extended": {
+    "rank": 1.7219817944549622,
+    "sigma2_over_sigma1": 0.3622573431607848,
+    "singular": [
+     20.168,
+     7.306,
+     4.01,
+     1.523,
+     1.026,
+     0.637
+    ]
+   },
+   "corr_C_Kcut_pure": 0.834,
+   "corr_C_Kcut_single": 0.392,
+   "corr_C_lambda2": -0.994,
+   "corr_C_Omega": 0.888,
+   "corr_lambda2_Omega": -0.905,
+   "corr_C_pathlen": 0.893,
+   "mean_fiedler_share": 0.228,
+   "sigma_omega": 0.060449116049488716,
+   "sigma_topo": 0.08709315747724089,
+   "omega_noise_ratio": 0.6940742281078193,
+   "CV_Kcut": 0.1977,
+   "C_range": [
+    0.025,
+    0.688
+   ],
+   "omega_var_fraction": 0.325
+  },
+  {
+   "N": 32,
+   "k": 4,
+   "n_graphs": 77,
+   "rank_core_pure": {
+    "rank": 1.2538323908088604,
+    "sigma2_over_sigma1": 0.18601192103793607,
+    "singular": [
+     17.135,
+     3.187,
+     1.587,
+     1.306
+    ]
+   },
+   "rank_core_single": {
+    "rank": 1.5393693893039735,
+    "sigma2_over_sigma1": 0.31496773885340174,
+    "singular": [
+     16.515,
+     5.202,
+     2.545,
+     1.309
+    ]
+   },
+   "rank_extended": {
+    "rank": 1.345454195860814,
+    "sigma2_over_sigma1": 0.15883078312079538,
+    "singular": [
+     20.86,
+     3.313,
+     3.163,
+     1.708,
+     1.315,
+     1.103
+    ]
+   },
+   "corr_C_Kcut_pure": 0.927,
+   "corr_C_Kcut_single": 0.743,
+   "corr_C_lambda2": -0.974,
+   "corr_C_Omega": 0.945,
+   "corr_lambda2_Omega": -0.919,
+   "corr_C_pathlen": 0.932,
+   "mean_fiedler_share": 0.178,
+   "sigma_omega": 0.08433841861675827,
+   "sigma_topo": 0.379341236273917,
+   "omega_noise_ratio": 0.22232863330433886,
+   "CV_Kcut": 0.3898,
+   "C_range": [
+    0.0,
+    0.594
+   ],
+   "omega_var_fraction": 0.047
   },
   {
    "N": 32,
    "k": 6,
-   "n_graphs": 20,
+   "n_graphs": 80,
    "rank_core_pure": {
-    "rank": 1.59121249612344,
-    "sigma2_over_sigma1": 0.38264237106862314,
+    "rank": 1.4532556845145022,
+    "sigma2_over_sigma1": 0.33375150897238826,
     "singular": [
-     8.286,
-     3.171,
-     1.052,
-     0.42
+     16.902,
+     5.641,
+     1.292,
+     0.915
     ]
    },
    "rank_core_single": {
-    "rank": 1.9287974869957714,
-    "sigma2_over_sigma1": 0.4851247558449253,
+    "rank": 1.7986339148643666,
+    "sigma2_over_sigma1": 0.46699057867492516,
     "singular": [
-     7.873,
-     3.819,
-     1.76,
-     0.579
+     15.995,
+     7.47,
+     2.742,
+     0.912
     ]
    },
    "rank_extended": {
-    "rank": 1.8758661521301438,
-    "sigma2_over_sigma1": 0.3804193246396547,
+    "rank": 1.4957458864719042,
+    "sigma2_over_sigma1": 0.2742375446244819,
     "singular": [
-     9.921,
-     3.774,
-     2.389,
-     1.073,
-     0.587,
-     0.358
+     20.821,
+     5.71,
+     3.027,
+     1.882,
+     0.901,
+     0.6
     ]
    },
-   "corr_C_Kcut_pure": 0.822,
-   "corr_C_Kcut_single": 0.428,
-   "corr_C_lambda2": -0.845,
-   "corr_C_Omega": 0.952,
-   "corr_lambda2_Omega": -0.944,
-   "corr_C_pathlen": 0.867,
-   "mean_fiedler_share": 0.088,
-   "sigma_omega": 0.10814298189995591,
-   "sigma_topo": 0.01567852664907447,
-   "omega_noise_ratio": 6.8975219623930535,
-   "CV_Kcut": 0.0395,
+   "corr_C_Kcut_pure": 0.691,
+   "corr_C_Kcut_single": 0.458,
+   "corr_C_lambda2": -0.989,
+   "corr_C_Omega": 0.919,
+   "corr_lambda2_Omega": -0.928,
+   "corr_C_pathlen": 0.909,
+   "mean_fiedler_share": 0.114,
+   "sigma_omega": 0.07020097413547474,
+   "sigma_topo": 0.03566063586456891,
+   "omega_noise_ratio": 1.9685844751081354,
+   "CV_Kcut": 0.0862,
    "C_range": [
-    0.006,
-    0.331
-   ]
+    0.0,
+    0.556
+   ],
+   "omega_var_fraction": 0.795
+  },
+  {
+   "N": 64,
+   "k": 4,
+   "n_graphs": 80,
+   "rank_core_pure": {
+    "rank": 1.3231909562132307,
+    "sigma2_over_sigma1": 0.24205170490714148,
+    "singular": [
+     17.29,
+     4.185,
+     1.488,
+     1.159
+    ]
+   },
+   "rank_core_single": {
+    "rank": 1.7295137726204233,
+    "sigma2_over_sigma1": 0.44139478109721475,
+    "singular": [
+     16.195,
+     7.148,
+     2.236,
+     1.276
+    ]
+   },
+   "rank_extended": {
+    "rank": 1.3298175750103114,
+    "sigma2_over_sigma1": 0.211261352145988,
+    "singular": [
+     21.239,
+     4.487,
+     2.054,
+     1.658,
+     1.258,
+     0.476
+    ]
+   },
+   "corr_C_Kcut_pure": 0.849,
+   "corr_C_Kcut_single": 0.517,
+   "corr_C_lambda2": -0.974,
+   "corr_C_Omega": 0.963,
+   "corr_lambda2_Omega": -0.938,
+   "corr_C_pathlen": 0.975,
+   "mean_fiedler_share": 0.096,
+   "sigma_omega": 0.09730186034332733,
+   "sigma_topo": 0.16795525023232727,
+   "omega_noise_ratio": 0.5793320554655642,
+   "CV_Kcut": 0.2021,
+   "C_range": [
+    0.0,
+    0.422
+   ],
+   "omega_var_fraction": 0.251
   },
   {
    "N": 64,
    "k": 6,
-   "n_graphs": 20,
+   "n_graphs": 80,
    "rank_core_pure": {
-    "rank": 1.7044710620973351,
-    "sigma2_over_sigma1": 0.4492881081310859,
+    "rank": 1.5471726042860467,
+    "sigma2_over_sigma1": 0.37592036249053407,
     "singular": [
-     8.092,
-     3.636,
-     1.083,
-     0.35
+     16.655,
+     6.261,
+     1.518,
+     1.058
     ]
    },
    "rank_core_single": {
-    "rank": 1.7182108694080886,
-    "sigma2_over_sigma1": 0.44937348952915473,
+    "rank": 1.8603776134489034,
+    "sigma2_over_sigma1": 0.5768336184887238,
     "singular": [
-     8.084,
-     3.633,
-     1.138,
-     0.393
+     15.414,
+     8.891,
+     1.49,
+     1.059
     ]
    },
    "rank_extended": {
-    "rank": 1.7030267615960228,
-    "sigma2_over_sigma1": 0.40597389969769293,
+    "rank": 1.617061691842078,
+    "sigma2_over_sigma1": 0.3124247302882982,
     "singular": [
-     9.145,
-     3.713,
-     1.401,
-     0.778,
-     0.139,
-     0.0
+     20.499,
+     6.404,
+     3.83,
+     1.674,
+     1.032,
+     0.486
     ]
    },
-   "corr_C_Kcut_pure": 0.462,
-   "corr_C_Kcut_single": 0.536,
-   "corr_C_lambda2": -0.948,
-   "corr_C_Omega": 0.992,
-   "corr_lambda2_Omega": -0.948,
-   "corr_C_pathlen": 0.952,
-   "mean_fiedler_share": 0.044,
-   "sigma_omega": 0.01414088509231259,
-   "sigma_topo": 0.00842573523553989,
-   "omega_noise_ratio": 1.6782968722617944,
-   "CV_Kcut": 0.0198,
+   "corr_C_Kcut_pure": 0.645,
+   "corr_C_Kcut_single": 0.09,
+   "corr_C_lambda2": -0.983,
+   "corr_C_Omega": 0.981,
+   "corr_lambda2_Omega": -0.971,
+   "corr_C_pathlen": 0.984,
+   "mean_fiedler_share": 0.054,
+   "sigma_omega": 0.059454325833071,
+   "sigma_topo": 0.0165145362088172,
+   "omega_noise_ratio": 3.600120831811675,
+   "CV_Kcut": 0.0373,
    "C_range": [
-    0.003,
-    0.159
-   ]
+    0.0,
+    0.366
+   ],
+   "omega_var_fraction": 0.928
   }
  ],
- "smoke": true,
- "BANK": 4,
+ "smoke": false,
+ "BANK": 8,
  "definitions": {
   "Omega_bar": "2*sum_{k>=2}1/lambda_k/(N-1) [DOSSIER-348 Kirchhoff index]",
   "fiedler_share": "(1/lambda2)/sum_{k>=2}1/lambda_k; ->1 means Omega_bar reduces to Fiedler axis",
@@ -167,5 +329,25 @@
   "Kcut_single": "K_cut with ONE fresh omega per graph (single-bottleneck, noise-contaminated)",
   "sigma_omega": "std of K_cut over omega draws on ONE FIXED graph = pure omega noise floor",
   "CV_Kcut": "sigma_topo(Kcut_pure)/mean(Kcut_pure): collapse => K_cut topologically frozen"
+ },
+ "trends": {
+  "Spearman_rankPURE_vs_N": 0.359,
+  "Spearman_rankSINGLE_vs_N": 0.0,
+  "Spearman_rho_C_KcutPURE_vs_N": -0.359,
+  "Spearman_CV_Kcut_vs_N": -0.478,
+  "Spearman_fiedlerShare_vs_N": -0.956,
+  "mean_rankPURE": 1.36,
+  "mean_rankSINGLE": 1.756,
+  "sigma2_over_sigma1_SINGLE_by_N": {
+   "16": 0.457,
+   "32": 0.391,
+   "64": 0.509
+  },
+  "omega_var_fraction_by_N": {
+   "16": 0.273,
+   "32": 0.421,
+   "64": 0.59
+  },
+  "interpretation": "deepseek EMP-354 predicted effective rank GROWS toward 2 at N>=32; Spearman(rankPURE,N) ~ 0 and rank flat 1.25-1.55 REFUTES it. Strict rank-1 (EMP-350 / gemini SYN-095) is ALSO an over-claim: the topology manifold is rank ~1.35. The SINGLE-omega K_cut estimator inflates rank toward ~1.8 by injecting an omega-noise direction; this is the hidden confound behind the week's rank-1 vs rank-2 dispute."
  }
 }

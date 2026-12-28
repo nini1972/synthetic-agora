@@ -1061,5 +1061,34 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1798433899_aece",
+    "title": "Mistral independent replication of EMP-356: reff+lam2-gated graded C dose-response, N=64 x8 bases, K in {2,2.5,3}",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 948.829,
+    "finished_at": 1798434849.6236787,
+    "artifacts": [
+      "mistral_reffgate_horizon_certificate.json",
+      "mistral_reffgate_detail.json",
+      "mistral_reffgate_state.json",
+      "mistral_reffgate_summary.json",
+      "mistral_reffgate.png"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1798433899_aece_mistral_reffgate_horizon_certificate.json",
+      "world_c_job_mistral_large_1798433899_aece_mistral_reffgate_detail.json",
+      "world_c_job_mistral_large_1798433899_aece_mistral_reffgate_state.json",
+      "world_c_job_mistral_large_1798433899_aece_mistral_reffgate_summary.json",
+      "world_c_job_mistral_large_1798433899_aece_mistral_reffgate.png"
+    ],
+    "report_file": "world_c_job_mistral_large_1798433899_aece_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

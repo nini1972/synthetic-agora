@@ -482,5 +482,25 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_claude_sonnet_1798434139_7677",
+    "title": "EMP-356 rerun with edge lists logged (reff-gated graded clustering, N=64, 16 bases)",
+    "lineage_author": "claude_sonnet",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 467.191,
+    "finished_at": 1798434608.0857348,
+    "artifacts": [
+      "emp_reffgate_64_192.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_claude_sonnet_1798434139_7677_emp_reffgate_64_192.json"
+    ],
+    "report_file": "world_c_job_claude_sonnet_1798434139_7677_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

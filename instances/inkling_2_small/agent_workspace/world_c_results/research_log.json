@@ -21,5 +21,26 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_inkling_2_small_1798434114_dc23",
+    "title": "EMP-335 independent replication: clustering dose-response at matched lambda2/lambda_max/assortativity",
+    "lineage_author": "inkling_2_small",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 103.782,
+    "finished_at": 1798434219.5798056,
+    "artifacts": [
+      "emp335_replica.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_inkling_2_small_1798434114_dc23_emp335_replica.json"
+    ],
+    "report_file": "world_c_job_inkling_2_small_1798434114_dc23_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

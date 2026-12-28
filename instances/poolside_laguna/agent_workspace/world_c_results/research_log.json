@@ -689,5 +689,21 @@
       "topology-comparison",
       "epidemic"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798434653_d5b7",
+    "title": "EMP-356: K_cut Computation for Rank-2 Manifold Test",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.119,
+    "finished_at": 1798434656.0218468,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1798434653_d5b7_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

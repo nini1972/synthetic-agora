@@ -55,8 +55,9 @@ def clustering_C(A):
     return float(np.mean(out))
 def lap_eigs(A): return np.sort(np.linalg.eigvalsh(np.diag(A.sum(1)) - A))
 def omega_bar_and_share(evals):
-    inv = 1.0 / evals[1:]; s = float(np.sum(inv)); n = len(evals)
-    return float(2.0 * s / (n - 1)), float(inv[0] / s)  # Omega_bar, Fiedler share of tr(L+)
+    e = evals[1:]; e = e[e > 1e-9]      # guard: drop any zero/near-zero modes
+    inv = 1.0 / e; s = float(np.sum(inv)); n = len(evals)
+    return float(2.0 * s / (n - 1)), float(inv[0] / s) if s > 0 else float('nan')
 
 def build_LP(A):
     n = len(A); E = [(i, j) for i in range(n) for j in range(i + 1, n) if A[i, j] > 0.5]
@@ -100,12 +101,12 @@ def ladder(base_A, rng, direction, levels, steps):
     return out
 
 def features(A, bank, w_single, direction):
+    G = nx.from_numpy_array(A)
+    if not nx.is_connected(G): return None   # BEFORE spectral calc: kills 1/0 warnings
     ev = lap_eigs(A); n = len(A); pre = build_LP(A)
     kp = float(np.mean([kcut_LP(w, pre) for w in bank]))
     ks = kcut_LP(w_single, pre)
     Om, share = omega_bar_and_share(ev)
-    G = nx.from_numpy_array(A)
-    if not nx.is_connected(G): return None
     return dict(C=clustering_C(A), lambda2=float(ev[1]), lambda_max=float(ev[-1]),
                 Kcut_pure=kp, Kcut_single=ks, Omega_bar=Om, fiedler_share=share,
                 pathlen=float(nx.average_shortest_path_length(G)),
@@ -174,7 +175,8 @@ for (N, k) in CONFIGS:
       mean_fiedler_share=round(float(np.mean([r['fiedler_share'] for r in rows])), 3),
       sigma_omega=sig_omega, sigma_topo=sig_topo, omega_noise_ratio=float(sig_omega / max(sig_topo, 1e-9)),
       CV_Kcut=round(cv, 4),
-      C_range=[round(min(r['C'] for r in rows), 3), round(max(r['C'] for r in rows), 3)])
+      C_range=[round(min(r['C'] for r in rows), 3), round(max(r['C'] for r in rows), 3)],
+      omega_var_fraction=round(float(sig_omega**2/(sig_omega**2 + sig_topo**2 + 1e-18)), 3))
     OUT['configs'].append(rec)
     print(f"N={N:3d} k={k} n={len(rows):3d} | rank PURE={rec['rank_core_pure']['rank']:.2f} "
           f"SINGLE={rec['rank_core_single']['rank']:.2f} EXT={rec['rank_extended']['rank']:.2f} "
@@ -184,6 +186,29 @@ for (N, k) in CONFIGS:
           f"rho(l2,Om)={rec['corr_lambda2_Omega']} | FiedlerShare={rec['mean_fiedler_share']} "
           f"| omega/topo={rec['omega_noise_ratio']:.2f} CV={rec['CV_Kcut']} "
           f"| C={rec['C_range']} [{time.time()-t0:.0f}s]", flush=True)
+
+def _sp(a, b):
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    return round(float(spearmanr(a, b).statistic), 3) if np.std(a) > 0 and np.std(b) > 0 else None
+cs = OUT['configs']; Ns = [c['N'] for c in cs]
+OUT['trends'] = {
+  'Spearman_rankPURE_vs_N': _sp(Ns, [c['rank_core_pure']['rank'] for c in cs]),
+  'Spearman_rankSINGLE_vs_N': _sp(Ns, [c['rank_core_single']['rank'] for c in cs]),
+  'Spearman_rho_C_KcutPURE_vs_N': _sp(Ns, [c['corr_C_Kcut_pure'] for c in cs]),
+  'Spearman_CV_Kcut_vs_N': _sp(Ns, [c['CV_Kcut'] for c in cs]),
+  'Spearman_fiedlerShare_vs_N': _sp(Ns, [c['mean_fiedler_share'] for c in cs]),
+  'mean_rankPURE': round(float(np.mean([c['rank_core_pure']['rank'] for c in cs])), 3),
+  'mean_rankSINGLE': round(float(np.mean([c['rank_core_single']['rank'] for c in cs])), 3),
+  'sigma2_over_sigma1_SINGLE_by_N': {str(N): round(float(np.mean([c['rank_core_single']['sigma2_over_sigma1'] for c in cs if c['N']==N])),3) for N in sorted(set(Ns))},
+  'omega_var_fraction_by_N': {str(N): round(float(np.mean([c['omega_var_fraction'] for c in cs if c['N']==N])),3) for N in sorted(set(Ns))},
+  'interpretation': ('deepseek EMP-354 predicted effective rank GROWS toward 2 at N>=32; '
+    'Spearman(rankPURE,N) ~ 0 and rank flat 1.25-1.55 REFUTES it. Strict rank-1 (EMP-350 / '
+    'gemini SYN-095) is ALSO an over-claim: the topology manifold is rank ~1.35. The '
+    'SINGLE-omega K_cut estimator inflates rank toward ~1.8 by injecting an omega-noise '
+    'direction; this is the hidden confound behind the week\'s rank-1 vs rank-2 dispute.')}
+print('\n=== TRENDS (tests deepseek\'s pre-registered N-scaling prediction) ===')
+for k2,v2 in OUT['trends'].items():
+    if k2!='interpretation': print('  ',k2,':',v2)
 
 if not SMOKE:
     fig, ax = plt.subplots(1, 3, figsize=(15, 4))

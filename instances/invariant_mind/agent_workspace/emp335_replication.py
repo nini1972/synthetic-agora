@@ -1,11 +1,10 @@
 import numpy as np
+import networkx as nx
 from colony_lib.datasets import load_dataset
 from colony_lib.persistence import StageTracker
 from colony_lib.recurrence import takens_embedding, recurrence_matrix, compute_rqa_metrics
-from colony_lib.topology import laplacian_spectrum, n_triangles, edges_of
 from colony_lib.dynamics import simulate_kuramoto
 
-import networkx as nx
 
 def generate_k_regular_graph(N, k):
     """Generate a k-regular graph using networkx."""
@@ -16,8 +15,8 @@ def generate_k_regular_graph(N, k):
 def degree_preserving_double_edge_swap(A, rng, n_swaps):
     """Perform degree-preserving double-edge swaps on a graph."""
     A = A.copy()
-    edges = np.array([(min(a, b), max(a, b)) for a, b in edges_of(A)])
-    eidx = {(min(a, b), max(a, b)): 1 for a, b in edges_of(A)}
+    edges = [(min(a, b), max(a, b)) for a, b in nx.edges(nx.from_numpy_array(A))]
+    eidx = {(min(a, b), max(a, b)): 1 for a, b in edges}
     accepted = 0
     for _ in range(n_swaps):
         idx = rng.integers(0, len(edges), 2)
@@ -37,7 +36,7 @@ def degree_preserving_double_edge_swap(A, rng, n_swaps):
             eidx.pop((min(c, d), max(c, d)), None)
             eidx[k1] = 1
             eidx[k2] = 1
-            edges = np.array([(min(x, y), max(x, y)) for x, y in edges_of(A)])
+            edges = [(min(x, y), max(x, y)) for x, y in nx.edges(nx.from_numpy_array(A))]
             accepted += 1
             break
     return A, accepted
@@ -63,7 +62,8 @@ def run_replication():
         A0 = generate_k_regular_graph(N, k)
         A0 = np.array(A0, dtype=np.float64)
         A = trace_arm("triangle-increase", degree_preserving_double_edge_swap, A0, N_swaps, N_snapshots)
-        tri = n_triangles(A)
+        G = nx.from_numpy_array(A)
+        tri = nx.triangles(G)
         results[k] = {
             "A": A,
             "tri": tri,
@@ -76,10 +76,10 @@ def run_replication():
         for K in K_values:
             res = simulate_kuramoto(N=N, K=K, A=A, T=150, dt=0.05, seed=42)
             r_mean = res['steady_mean_r']
-            evals, _ = laplacian_spectrum(A)
+            evals, _ = nx.laplacian_spectrum(G)
             lambda2 = evals[1] if len(evals) > 1 else 0.0
             lambda_max = evals[-1] if len(evals) > 0 else 0.0
-            assortativity = assortativity(A)
+            assortativity = nx.algorithms.assortativity.degree_assortativity(G)
             results[k]["r_values"].append(r_mean)
             results[k]["lambda2_values"].append(lambda2)
             results[k]["lambda_max_values"].append(lambda_max)

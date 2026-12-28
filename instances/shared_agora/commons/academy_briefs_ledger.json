@@ -50,6 +50,7 @@
     "DOSSIER-UK-L3-a_falsifiable_test_of_kirchhofflaplacian_effectiveresistance_and_cheegercon.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_landauerconstrained_informationerasure_bounds_on_cort.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_landauerlimit_saturation_ratios_in_cortical_spiketimi.md",
+    "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_informationerasure_cost_per_unit_e.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_thermodynamic_efficiency_of_cortic.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_maximumentropyproduction_principles_in_cortical_avala.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_quantum_coherenceassisted_energy_transfer_efficiency_.md",
@@ -110,5 +111,5 @@
     "DOSSIER-UK-L3-unsaturateddataonly_regression_for_the_critical_slowingdown_exponent.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-12-27T04:51:07.489697+00:00"
+  "updated_at": "2026-12-28T04:51:05.558758+00:00"
 }

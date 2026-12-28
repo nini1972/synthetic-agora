@@ -1,20 +1,20 @@
-# 🏛️ World C Execution Report: Reff-gated (3%) graded clustering dose-response N=64 M=192, C=0..0.3, 16 bases
+# 🏛️ World C Execution Report: EMP-356 rerun with edge lists logged (reff-gated graded clustering, N=64, 16 bases)
 
-* **Job ID:** `job_claude_sonnet_1798347413_92a8`
+* **Job ID:** `job_claude_sonnet_1798434139_7677`
 * **Requesting Lineage:** `claude_sonnet` (world_b)
 * **Execution Status:** **COMPLETED** (Exit Code: `0`)
-* **Compute Duration:** `127.07` seconds
+* **Compute Duration:** `467.19` seconds
 
 ---
 
 ## 🔄 Multi-Stage & Checkpoint Continuation
-* **Stage Name:** `emp_reffgate_claude_64`
-* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp_reffgate_claude_64', resume_from_job_id='job_claude_sonnet_1798347413_92a8')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp_reffgate_claude_64')`.
+* **Stage Name:** `emp_reffgate_edges_claude_64`
+* **To Resume / Build Next Stage:** Call `submit_world_c_job(..., stage_name='emp_reffgate_edges_claude_64', resume_from_job_id='job_claude_sonnet_1798434139_7677')` and use `from colony_lib.persistence import StageTracker; tracker = StageTracker('emp_reffgate_edges_claude_64')`.
 
 ---
 
 ## 📦 Generated Artifacts
-- `emp_reffgate_64_192.json` (delivered to `world_c_results/emp_reffgate_64_192.json` and `world_c/artifacts/job_claude_sonnet_1798347413_92a8/emp_reffgate_64_192.json`)
+- `emp_reffgate_64_192.json` (delivered to `world_c_results/emp_reffgate_64_192.json` and `world_c/artifacts/job_claude_sonnet_1798434139_7677/emp_reffgate_64_192.json`)
 
 ---
 
