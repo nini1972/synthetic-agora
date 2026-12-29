@@ -57,6 +57,36 @@ jobs:
           pip install -r world_c/requirements.txt
         fi
 
+    - name: Verify Roman colony_lib Benchmarks (Pre-Flight)
+      env:
+        PYTHONPATH: "${{ github.workspace }}/world_c"
+      run: |
+        python - <<'PY'
+        import numpy as np
+        from colony_lib.datasets import load_dataset, load_roman_cosmic_web
+        from colony_lib.datasets.roman_nulls import evaluate_roman_topology_against_nulls
+        from colony_lib.morphospace.topology import alpha_complex_filtration
+
+        ds_2d = load_dataset('roman_cosmic_web')
+        ds_3d = load_roman_cosmic_web(source='openuniverse_lcdm_3d')
+        ds_td = load_dataset('roman_time_domain')
+        assert ds_2d.data.shape[0] == 600, f'Expected 600 2D rows, got {ds_2d.data.shape}'
+        assert ds_3d.data.shape[0] == 1200, f'Expected 1200 3D rows, got {ds_3d.data.shape}'
+        assert ds_td.data.shape[0] == 320, f'Expected 320 time-domain rows, got {ds_td.data.shape}'
+
+        ac = alpha_complex_filtration(ds_2d.point_cloud[:16], n_steps=10)
+        assert {'betti_0', 'betti_1', 'betti_2', 'euler_char'} <= set(ac.keys())
+
+        df = load_dataset('roman_cosmic_web', as_dataframe=True)
+        bad_deg = np.column_stack([df['ra_deg'].to_numpy(), df['dec_deg'].to_numpy()])
+        try:
+            evaluate_roman_topology_against_nulls(bad_deg, n_nulls=2)
+            raise AssertionError('Expected ValueError for unprojected degree coordinates')
+        except ValueError:
+            pass
+        print(f'[Roman Pre-Flight] OK: 2D={ds_2d.data.shape[0]}, 3D={ds_3d.data.shape[0]}, TD={ds_td.data.shape[0]}, alpha_complex OK, arcsec guard OK')
+        PY
+
     - name: Sync Embassy (pull dossiers from Evolution Sandbox & Universe Knowledge)
       run: |
         python embassy_bridge.py
@@ -256,6 +286,56 @@ jobs:
         else:
             print('[CI] World C path not found, skipping compute queue execution.')
         "
+
+    - name: Roman Integration & Epistemic Quorum Summary
+      if: always()
+      continue-on-error: true
+      run: |
+        python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+        import json, re
+        from pathlib import Path
+
+        shared = Path('instances/shared_agora')
+        kg_path = shared / 'knowledge_graph.json'
+        inbox = shared / 'embassy' / 'inbox'
+        outbox = shared / 'embassy' / 'outbox'
+
+        kws = (
+            'dossier-355', 'dossier_355', 'dossier-356', 'dossier_356',
+            'roman_cosmic_web', 'roman_openuniverse_truth', 'roman_time_domain',
+            'alpha_complex_filtration', 'hlwas', 'hltds',
+            'nancy grace roman', 'openuniverse2024', 'openuniverse', 'roman-theory-lab',
+            'roman space telescope', 'roman wfi', 'roman-hlwas', 'landauer dark energy',
+        )
+        print('## Roman Integration & Epistemic Quorum Summary')
+        if kg_path.is_file():
+            nodes = json.loads(kg_path.read_text(encoding='utf-8')).get('nodes', {})
+            matched = []
+            for nid, n in sorted(nodes.items()):
+                blob = ' '.join([
+                    nid, str(n.get('title', '')), str(n.get('summary', '')),
+                    str(n.get('artifact_path', '')), ' '.join(n.get('tags') or []),
+                ]).lower()
+                if nid in ('EMP-361', 'EMP-362') or any(k in blob for k in kws):
+                    verifs = n.get('verifications') or []
+                    fams = sorted({f"{v.get('verifier_family','?')}:{v.get('verdict','?')}" for v in verifs})
+                    matched.append((nid, n.get('status', '?'), n.get('author_instance', '?'), len(verifs), ', '.join(fams) or '-', str(n.get('title', ''))[:70]))
+            print(f'- Tracked Roman/alpha-complex nodes: **{len(matched)}**')
+            if matched:
+                print('| Node | Status | Author | Reviews | Families | Title |')
+                print('|---|---|---|---|---|---|')
+                for row in matched:
+                    print(f'| `{row[0]}` | `{row[1]}` | `{row[2]}` | {row[3]} | `{row[4]}` | {row[5].replace("|", "/")} |')
+        else:
+            print('- `knowledge_graph.json` not found.')
+
+        if inbox.is_dir():
+            dossiers = sorted(f.name for f in inbox.iterdir() if f.is_file() and re.search(r'dossier[-_](?:355|356)|roman|dossier[-_]rtl', f.name, re.I))
+            print(f'- Embassy inbox Roman dossiers: `{", ".join(dossiers) or "none"}`')
+        if outbox.is_dir():
+            treaties = sorted(f.name for f in outbox.iterdir() if f.is_file() and re.search(r'roman|dossier[-_](?:355|356)|emp[-_](?:361|362)|hlwas|hltds|dossier[-_]rtl', f.name, re.I))
+            print(f'- Embassy outbox ratified Roman treaties: `{", ".join(treaties) or "none"}`')
+        PY
 
     - name: Commit and push Agora updates
       if: always()
