@@ -29,6 +29,7 @@
     "DOSSIER-UK-L2-largemixingangle_msw_flavor_conversion_vs_nonstandard_neutrino_interactions.md",
     "DOSSIER-UK-L2-seesaw_majorana_vs_pseudodirac_neutrinos_in_explaining_neutrino_mass_testab.md",
     "DOSSIER-UK-L2-slowroll_inflation_vs_nonsingular_ekpyrotic_contraction_in_predicting_primo.md",
+    "DOSSIER-UK-L2-smooth_powerlaw_primordial_spectrum_vs_oscillatory_feature_inflation_in_exp.md",
     "DOSSIER-UK-L2-standard_thermal_neutrino_decoupling_vs_leptonasymmetric_flavordependent_de.md",
     "DOSSIER-UK-L2-supermassive_black_hole_binary_inspirals_vs_cosmic_string_networks_in_sourc.md",
     "DOSSIER-UK-L2-typeii_triplet_seesaw_vs_linear_seesaw_in_neutrino_mass_generation_testabil.md",
@@ -45,6 +46,7 @@
     "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_network_spectral_dimension_and_hea.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_cosmicweb_filament_spine_curvature_and_torsion_statis.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_fisherinformationconstrained_landauer_dissipation_in_.md",
+    "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_bounds_on_c.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_in_cortical.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_thermodynamic_uncertainty_relati.md",
     "DOSSIER-UK-L3-a_falsifiable_test_of_kirchhofflaplacian_effectiveresistance_and_cheegercon.md",
@@ -111,5 +113,5 @@
     "DOSSIER-UK-L3-unsaturateddataonly_regression_for_the_critical_slowingdown_exponent.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-12-28T04:51:05.558758+00:00"
+  "updated_at": "2026-12-29T04:57:42.228255+00:00"
 }

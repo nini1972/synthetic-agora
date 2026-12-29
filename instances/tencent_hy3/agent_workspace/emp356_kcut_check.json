@@ -1,0 +1,314 @@
+{
+ "n_bases": 11,
+ "n_graphs": 44,
+ "levels": [
+  "0.0",
+  "0.1",
+  "0.2",
+  "0.3"
+ ],
+ "K_values": [
+  "2.0",
+  "2.5",
+  "3.0"
+ ],
+ "artifact": "../../shared_agora/artifacts/emp_reffgate_edges_64_192.json",
+ "estimators": {
+  "Kcut_bank": {
+   "corr_C_Kcut_all": -0.002,
+   "std_Kcut": 0.22616,
+   "rank_delta_matrix": 2.807,
+   "by_K": {
+    "2.0": {
+     "pooled_C_only": {
+      "beta_C": -0.3192,
+      "se": 0.112,
+      "R2": 0.1934
+     },
+     "pooled_Kcut_only": {
+      "beta_K": -0.0106,
+      "R2": 0.0009
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.3192,
+      "se_C": 0.1129,
+      "beta_K": -0.011,
+      "se_K": 0.0529,
+      "R2": 0.1943
+     },
+     "ABSORPTION_betaC_reduction_pct": -0.0,
+     "incremental_R2_C_after_Kcut": 0.1935,
+     "incremental_R2_Kcut_after_C": 0.0009,
+     "within_base_FE": {
+      "beta_C": -0.327,
+      "se_C": 0.0709,
+      "beta_K": -0.956,
+      "se_K": 1.8879,
+      "R2": 0.7391,
+      "n": 44,
+      "df_resid": 31
+     }
+    },
+    "2.5": {
+     "pooled_C_only": {
+      "beta_C": -0.267,
+      "se": 0.0864,
+      "R2": 0.2145
+     },
+     "pooled_Kcut_only": {
+      "beta_K": -0.0263,
+      "R2": 0.0086
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.2671,
+      "se_C": 0.0862,
+      "beta_K": -0.0266,
+      "se_K": 0.0417,
+      "R2": 0.2233
+     },
+     "ABSORPTION_betaC_reduction_pct": -0.0,
+     "incremental_R2_C_after_Kcut": 0.2147,
+     "incremental_R2_Kcut_after_C": 0.0088,
+     "within_base_FE": {
+      "beta_C": -0.2549,
+      "se_C": 0.0432,
+      "beta_K": 1.3129,
+      "se_K": 1.866,
+      "R2": 0.7954,
+      "n": 44,
+      "df_resid": 31
+     }
+    },
+    "3.0": {
+     "pooled_C_only": {
+      "beta_C": -0.1916,
+      "se": 0.0658,
+      "R2": 0.1997
+     },
+     "pooled_Kcut_only": {
+      "beta_K": -0.0327,
+      "R2": 0.0241
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.1917,
+      "se_C": 0.0652,
+      "beta_K": -0.0329,
+      "se_K": 0.0312,
+      "R2": 0.2241
+     },
+     "ABSORPTION_betaC_reduction_pct": -0.1,
+     "incremental_R2_C_after_Kcut": 0.2,
+     "incremental_R2_Kcut_after_C": 0.0244,
+     "within_base_FE": {
+      "beta_C": -0.1831,
+      "se_C": 0.0301,
+      "beta_K": 0.9181,
+      "se_K": 1.1202,
+      "R2": 0.8312,
+      "n": 44,
+      "df_resid": 31
+     }
+    }
+   }
+  },
+  "Kcut_fixed1": {
+   "corr_C_Kcut_all": 0.009,
+   "std_Kcut": 0.17839,
+   "rank_delta_matrix": 3.435,
+   "by_K": {
+    "2.0": {
+     "pooled_C_only": {
+      "beta_C": -0.3192,
+      "se": 0.112,
+      "R2": 0.1934
+     },
+     "pooled_Kcut_only": {
+      "beta_K": 0.1113,
+      "R2": 0.0604
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.3209,
+      "se_C": 0.108,
+      "beta_K": 0.1132,
+      "se_K": 0.0513,
+      "R2": 0.2559
+     },
+     "ABSORPTION_betaC_reduction_pct": -0.5,
+     "incremental_R2_C_after_Kcut": 0.1955,
+     "incremental_R2_Kcut_after_C": 0.0625,
+     "within_base_FE": {
+      "beta_C": -0.3132,
+      "se_C": 0.0688,
+      "beta_K": -0.3025,
+      "se_K": 0.1883,
+      "R2": 0.7423,
+      "n": 44,
+      "df_resid": 31
+     }
+    },
+    "2.5": {
+     "pooled_C_only": {
+      "beta_C": -0.267,
+      "se": 0.0864,
+      "R2": 0.2145
+     },
+     "pooled_Kcut_only": {
+      "beta_K": 0.086,
+      "R2": 0.0571
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.2683,
+      "se_C": 0.0827,
+      "beta_K": 0.0876,
+      "se_K": 0.0412,
+      "R2": 0.2738
+     },
+     "ABSORPTION_betaC_reduction_pct": -0.5,
+     "incremental_R2_C_after_Kcut": 0.2167,
+     "incremental_R2_Kcut_after_C": 0.0592,
+     "within_base_FE": {
+      "beta_C": -0.2624,
+      "se_C": 0.0447,
+      "beta_K": -0.2424,
+      "se_K": 0.1121,
+      "R2": 0.7945,
+      "n": 44,
+      "df_resid": 31
+     }
+    },
+    "3.0": {
+     "pooled_C_only": {
+      "beta_C": -0.1916,
+      "se": 0.0658,
+      "R2": 0.1997
+     },
+     "pooled_Kcut_only": {
+      "beta_K": 0.0513,
+      "R2": 0.0368
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.1924,
+      "se_C": 0.0643,
+      "beta_K": 0.0524,
+      "se_K": 0.0338,
+      "R2": 0.2381
+     },
+     "ABSORPTION_betaC_reduction_pct": -0.4,
+     "incremental_R2_C_after_Kcut": 0.2014,
+     "incremental_R2_Kcut_after_C": 0.0384,
+     "within_base_FE": {
+      "beta_C": -0.1912,
+      "se_C": 0.0321,
+      "beta_K": -0.0099,
+      "se_K": 0.0683,
+      "R2": 0.8257,
+      "n": 44,
+      "df_resid": 31
+     }
+    }
+   }
+  },
+  "Kcut_fresh": {
+   "corr_C_Kcut_all": -0.278,
+   "std_Kcut": 0.512,
+   "rank_delta_matrix": 3.39,
+   "by_K": {
+    "2.0": {
+     "pooled_C_only": {
+      "beta_C": -0.3192,
+      "se": 0.112,
+      "R2": 0.1934
+     },
+     "pooled_Kcut_only": {
+      "beta_K": 0.0673,
+      "R2": 0.1817
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.2527,
+      "se_C": 0.1177,
+      "beta_K": 0.052,
+      "se_K": 0.0164,
+      "R2": 0.2936
+     },
+     "ABSORPTION_betaC_reduction_pct": 20.8,
+     "incremental_R2_C_after_Kcut": 0.1119,
+     "incremental_R2_Kcut_after_C": 0.1002,
+     "within_base_FE": {
+      "beta_C": -0.2457,
+      "se_C": 0.0666,
+      "beta_K": 0.057,
+      "se_K": 0.0138,
+      "R2": 0.8027,
+      "n": 44,
+      "df_resid": 31
+     }
+    },
+    "2.5": {
+     "pooled_C_only": {
+      "beta_C": -0.267,
+      "se": 0.0864,
+      "R2": 0.2145
+     },
+     "pooled_Kcut_only": {
+      "beta_K": 0.0468,
+      "R2": 0.1392
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.2246,
+      "se_C": 0.0886,
+      "beta_K": 0.0332,
+      "se_K": 0.0124,
+      "R2": 0.2792
+     },
+     "ABSORPTION_betaC_reduction_pct": 15.9,
+     "incremental_R2_C_after_Kcut": 0.1401,
+     "incremental_R2_Kcut_after_C": 0.0647,
+     "within_base_FE": {
+      "beta_C": -0.2377,
+      "se_C": 0.0436,
+      "beta_K": 0.0227,
+      "se_K": 0.009,
+      "R2": 0.8056,
+      "n": 44,
+      "df_resid": 31
+     }
+    },
+    "3.0": {
+     "pooled_C_only": {
+      "beta_C": -0.1916,
+      "se": 0.0658,
+      "R2": 0.1997
+     },
+     "pooled_Kcut_only": {
+      "beta_K": 0.0281,
+      "R2": 0.0907
+     },
+     "pooled_C_plus_Kcut": {
+      "beta_C": -0.1687,
+      "se_C": 0.067,
+      "beta_K": 0.0179,
+      "se_K": 0.0098,
+      "R2": 0.2337
+     },
+     "ABSORPTION_betaC_reduction_pct": 11.9,
+     "incremental_R2_C_after_Kcut": 0.143,
+     "incremental_R2_Kcut_after_C": 0.034,
+     "within_base_FE": {
+      "beta_C": -0.1845,
+      "se_C": 0.033,
+      "beta_K": 0.0053,
+      "se_K": 0.0064,
+      "R2": 0.8273,
+      "n": 44,
+      "df_resid": 31
+     }
+    }
+   }
+  }
+ },
+ "definition": {
+  "Kcut_bank": "mean K_cut over 24 SHARED omega draws = PURE topology",
+  "Kcut_fixed1": "K_cut on ONE omega shared by all graphs",
+  "Kcut_fresh": "K_cut with a FRESH omega draw per graph = omega-noise contaminated"
+ }
+}

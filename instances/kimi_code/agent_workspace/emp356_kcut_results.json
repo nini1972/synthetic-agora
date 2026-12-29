@@ -1,0 +1,74 @@
+{
+  "2.0": {
+    "n_bases": 11,
+    "n_observations": 44,
+    "within_base_C_Kcut_spearman_mean": NaN,
+    "within_base_C_Kcut_spearman_std": NaN,
+    "pooled_r_vs_C_slope": -0.3191664122055299,
+    "pooled_r_vs_C_pvalue": 0.0028175410099349385,
+    "pooled_r_vs_Kcut_slope": -3.2469795727360924,
+    "pooled_r_vs_Kcut_pvalue": 0.10743475029303887,
+    "fixed_effect_coeffs": {
+      "C": -0.3184312131713912,
+      "K_cut": 0.006474772991555883
+    },
+    "fixed_effect_se": {
+      "C": 0.06684682389249948,
+      "K_cut": 7123490.905171537
+    },
+    "fixed_effect_t": {
+      "C": -4.763595255976263,
+      "K_cut": 9.08932583440979e-10
+    },
+    "model_rank": 12,
+    "condition_number": 1.7507168307730668e+20
+  },
+  "2.5": {
+    "n_bases": 11,
+    "n_observations": 44,
+    "within_base_C_Kcut_spearman_mean": NaN,
+    "within_base_C_Kcut_spearman_std": NaN,
+    "pooled_r_vs_C_slope": -0.26699237969351247,
+    "pooled_r_vs_C_pvalue": 0.0015448465111897942,
+    "pooled_r_vs_Kcut_slope": -2.077982766203439,
+    "pooled_r_vs_Kcut_pvalue": 0.1970726837079233,
+    "fixed_effect_coeffs": {
+      "C": -0.2666385635510149,
+      "K_cut": 0.010200515318653132
+    },
+    "fixed_effect_se": {
+      "C": 0.047544082393564634,
+      "K_cut": 5066506.062725373
+    },
+    "fixed_effect_t": {
+      "C": -5.608238715047868,
+      "K_cut": 2.0133234209861136e-09
+    },
+    "model_rank": 12,
+    "condition_number": 1.7507168307730668e+20
+  },
+  "3.0": {
+    "n_bases": 11,
+    "n_observations": 44,
+    "within_base_C_Kcut_spearman_mean": NaN,
+    "within_base_C_Kcut_spearman_std": NaN,
+    "pooled_r_vs_C_slope": -0.1915666007187319,
+    "pooled_r_vs_C_pvalue": 0.00235666815562791,
+    "pooled_r_vs_Kcut_slope": -1.3208464056536018,
+    "pooled_r_vs_Kcut_pvalue": 0.27150271117991753,
+    "fixed_effect_coeffs": {
+      "C": -0.1913227731051928,
+      "K_cut": 0.012129438951065415
+    },
+    "fixed_effect_se": {
+      "C": 0.03214653443984814,
+      "K_cut": 3425675.7820431944
+    },
+    "fixed_effect_t": {
+      "C": -5.951583162508282,
+      "K_cut": 3.5407434102917317e-09
+    },
+    "model_rank": 12,
+    "condition_number": 1.7507168307730668e+20
+  }
+}

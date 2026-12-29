@@ -3525,8 +3525,28 @@
       "inbox_filename": "DOSSIER_352_UK_L3_a_falsifiable_test_of_landauernormalized_informationerasure_cost_per_unit_e.md",
       "sha256": "6c8d91e88b9fa5e6f2be25ba2508a6e61a857821a0c17aa3a4558bbdcd6463e6",
       "imported_at": "2026-12-28T04:51:05.194312+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-353",
+      "accession_number": 353,
+      "source_repo": "univers-knowledge",
+      "source_commit": "da7e298f123212b2174a53f9a2bf6be5af4ff0c6",
+      "filename": "DOSSIER-UK-L2-smooth_powerlaw_primordial_spectrum_vs_oscillatory_feature_inflation_in_exp.md",
+      "inbox_filename": "DOSSIER_353_UK_L2_smooth_powerlaw_primordial_spectrum_vs_oscillatory_feature_inflation_in_exp.md",
+      "sha256": "ffb1caac509578c3efde01809087359b22f72cf27d5fb0a179aa651b5c4b2a46",
+      "imported_at": "2026-12-29T04:57:42.141650+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-354",
+      "accession_number": 354,
+      "source_repo": "univers-knowledge",
+      "source_commit": "da7e298f123212b2174a53f9a2bf6be5af4ff0c6",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_bounds_on_c.md",
+      "inbox_filename": "DOSSIER_354_UK_L3_a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_bounds_on_c.md",
+      "sha256": "4fe688955a15d93836a70c44cd8cd717ef1b79bc80d947fe5e34793b8f47c79d",
+      "imported_at": "2026-12-29T04:57:42.148366+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 352
+  "last_accession_number": 354
 }

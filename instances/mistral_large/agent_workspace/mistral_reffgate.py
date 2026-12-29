@@ -125,7 +125,7 @@ def kuramoto_r(G, omega, K, dt=DT, T=T, burn=BURN):
     rs = []
     for t in range(steps):
         def f(th):
-            return omega + K * (A @ np.sin(th[None, :] - th[:, None])).sum(1) / np.maximum(deg, 1)
+            return omega + K * (A * np.sin(th[None, :] - th[:, None])).sum(axis=1) / np.maximum(deg, 1)
         k1 = f(theta)
         k2 = f(theta + 0.5 * dt * k1)
         k3 = f(theta + 0.5 * dt * k2)
