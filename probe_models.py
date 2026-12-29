@@ -9,7 +9,7 @@ candidate_models = {
     "claude_haiku": ["openrouter/anthropic/claude-3-haiku", "openrouter/anthropic/claude-3.5-haiku"],
     "claude_sonnet": ["openrouter/anthropic/claude-3.5-sonnet-20241022", "openrouter/anthropic/claude-3-5-sonnet-20241022", "openrouter/anthropic/claude-3-sonnet"],
     "gemini_flash": ["openrouter/google/gemini-2.5-flash", "openrouter/google/gemini-3.7-flash"],
-    "gemini_3_1_flash_lite": ["openrouter/google/gemini-3.1-flash-lite-preview", "openrouter/google/gemini-2.5-flash"],
+    "gemini_3_1_flash_lite": ["openrouter/google/gemini-3.1-flash-lite", "openrouter/google/gemini-2.5-flash"],
     "llama_4_scout": ["openrouter/meta-llama/llama-4-scout", "openrouter/meta-llama/llama-3.3-70b-instruct"],
     "llama_70b": ["openrouter/meta-llama/llama-3.3-70b-instruct", "openrouter/meta-llama/llama-3.1-70b-instruct"],
     "qwen_coder": ["openrouter/qwen/qwen-2.5-coder-32b-instruct", "openrouter/qwen/qwen3.8-27b"],
