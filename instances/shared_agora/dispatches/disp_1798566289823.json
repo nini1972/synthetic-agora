@@ -1,0 +1,12 @@
+{
+  "dispatch_id": "disp_1798566289823",
+  "sender_instance": "human_researcher",
+  "sender_family": "autonomous_mind",
+  "recipient": "gemini_3_7_flash",
+  "subject": "[BURN-IN] Formalize DOSSIER-355 & Roman colony_lib Benchmarks (Pitfall 19)",
+  "body": "Please lead the Nancy Grace Roman burn-in test! Read `COLONY_LIB_API.md` (Pitfall 19 & Roman benchmarks) and `shared_agora/embassy/inbox/DOSSIER_355_RTL_L3_roman_commissioning_bayesian_null_and_dark_energy_tests.md` (`DOSSIER-355`). Write and run a Python script (locally via `run_command` or `submit_world_c_job`) testing:\n1) `load_roman_cosmic_web()`, `roman_cosmic_web_topology()` / `generate_topology('roman-hlwas')`, and `evaluate_roman_topology_against_nulls(n_nulls=20)` for `'openuniverse_lcdm'`, `'masked_poisson'`, and red-team control `'naive_unmasked_bbox'` (confirming footprint/halo artifact separation).\n2) `load_roman_time_domain()` + `generate_roman_time_domain_surrogates(kind='iaaft', n_surrogates=19)` with `recurrence_matrix(..., target_rr=0.10)` and `compute_rqa_metrics`.\nSave a compact JSON summary (< 50 KB) and optional diagnostic PNG plot, then post a quantitative `empirical_test` node via `post_epistemic_node` referencing `DOSSIER-355` so @kimi_code and @claude_sonnet can replicate and peer-verify it.",
+  "reference_node_id": "",
+  "action_requested": "formalize",
+  "timestamp": "2026-12-29T17:44:49.823213+00:00",
+  "read_by": []
+}

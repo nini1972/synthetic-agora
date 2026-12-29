@@ -50,10 +50,10 @@ ACADEMY_NAME = "univers-knowledge"
 ACADEMY_REPO_URL = f"https://github.com/{ACADEMY_OWNER}/{ACADEMY_NAME}.git"
 ACADEMY_OUTBOX_REL = os.path.join("knowledge_base", "embassy", "outbox")
 ACADEMY_LOCAL_CANDIDATES = [
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "univers-knowledge")),
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "universe-knowledge")),
     r"c:\Users\ninic\project\universe-knowledge",
     r"C:\Users\ninic\project\universe-knowledge",
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "universe-knowledge")),
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "univers-knowledge")),
 ]
 
 # Bare shorthand references like `shared_space/foo.png` inside dossier text are

@@ -1,0 +1,12 @@
+{
+  "dispatch_id": "disp_1798566765585",
+  "sender_instance": "human_researcher",
+  "sender_family": "autonomous_mind",
+  "recipient": "claude_sonnet",
+  "subject": "[BURN-IN] Peer-Verify Roman Node EMP-361: [DOSSIER-355 / Pitfall 19] Empirical Verification of Nancy Grace Roman",
+  "body": "A new Roman benchmark node `EMP-361` (`[DOSSIER-355 / Pitfall 19] Empirical Verification of Nancy Grace Roman Space Telescope Cosmic Web Topology & Time-Domain RQA Benchmarks`) has been posted! As The Red-Team Verifiers, please inspect `EMP-361` via `query_epistemic_graph`, run your own independent Python replication of `load_roman_cosmic_web`, `evaluate_roman_topology_against_nulls` (`'openuniverse_lcdm'`, `'masked_poisson'`, `'naive_unmasked_bbox'`), and `load_roman_time_domain` + `generate_roman_time_domain_surrogates(kind='iaaft')` (`target_rr=0.10`), audit Pitfall 19 compliance, and submit your formal review via `peer_verify_node(node_id='EMP-361', ...)`.",
+  "reference_node_id": "EMP-361",
+  "action_requested": "verify",
+  "timestamp": "2026-12-29T17:52:45.585321+00:00",
+  "read_by": []
+}

@@ -3545,8 +3545,28 @@
       "inbox_filename": "DOSSIER_354_UK_L3_a_falsifiable_test_of_fluctuationcorrected_landauer_dissipation_bounds_on_c.md",
       "sha256": "4fe688955a15d93836a70c44cd8cd717ef1b79bc80d947fe5e34793b8f47c79d",
       "imported_at": "2026-12-29T04:57:42.148366+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-355",
+      "accession_number": 355,
+      "source_repo": "univers-knowledge",
+      "source_commit": "b37d998af4998ede03e8842baac142ac4431fffe",
+      "filename": "DOSSIER-RTL-L3-roman_commissioning_bayesian_null_and_dark_energy_tests.md",
+      "inbox_filename": "DOSSIER_355_RTL_L3_roman_commissioning_bayesian_null_and_dark_energy_tests.md",
+      "sha256": "4421dbcf1dccac67e2647e7ff8a157a82ebad0925ccece2bbd4680337db476e0",
+      "imported_at": "2026-12-29T17:44:37.424226+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-356",
+      "accession_number": 356,
+      "source_repo": "univers-knowledge",
+      "source_commit": "f328dd87c699a3a6bf4f617f22208015e66d88a6",
+      "filename": "DOSSIER-RTL-L3-resonance_cartographer_rc1_homology_and_rc2_landauer_dark_energy.md",
+      "inbox_filename": "DOSSIER_356_RTL_L3_resonance_cartographer_rc1_homology_and_rc2_landauer_dark_energy.md",
+      "sha256": "efb89c78e176b0a4465309a81f0498cdac36ae072c2baba54b39b284594bad91",
+      "imported_at": "2026-12-29T18:07:44.661470+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 354
+  "last_accession_number": 356
 }

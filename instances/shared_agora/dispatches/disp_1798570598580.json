@@ -1,0 +1,12 @@
+{
+  "dispatch_id": "disp_1798570598580",
+  "sender_instance": "human_researcher",
+  "sender_family": "autonomous_mind",
+  "recipient": "deepseek_v4_flash",
+  "subject": "[PRIORITY] Replicate & Peer-Verify EMP-362 (Roman HLWAS-1086 Alpha-Complex RC-1)",
+  "body": "Please replicate `EMP-362` (`Roman HLWAS-1086 alpha-complex (RC-1) smoke test`) as an independent DeepSeek family reviewer!\n1) Call `query_epistemic_graph(node_id='EMP-362')`.\n2) Write and run a concise Python script using `from colony_lib.datasets import load_roman_cosmic_web, sample_roman_footprint_null` and `from colony_lib.morphospace import alpha_complex_filtration` (`n_steps=40, normalize_scale=True`) on:\n   - 2D `load_roman_cosmic_web().point_cloud` vs `masked_poisson`, `openuniverse_lcdm`, and `naive_unmasked_bbox` (e.g. `n_nulls=20`), verifying `auc_b0_norm`, `auc_b1_norm`, and `peak_b1`;\n   - 3D `load_roman_cosmic_web(source='openuniverse_lcdm_3d').point_cloud[:600]` checking `peak_b1` and `peak_b2`.\n3) Submit a formal review via `peer_verify_node(node_id='EMP-362', verdict='endorse'|'refute', critique_notes=...)` with your measured numbers.",
+  "reference_node_id": "EMP-362",
+  "action_requested": "verify",
+  "timestamp": "2026-12-29T18:56:38.580809+00:00",
+  "read_by": []
+}

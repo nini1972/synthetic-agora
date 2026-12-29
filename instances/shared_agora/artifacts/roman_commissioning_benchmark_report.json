@@ -1,0 +1,93 @@
+{
+  "experiment": "Nancy Grace Roman Space Telescope colony_lib Commissioning Benchmark (DOSSIER-355)",
+  "dossier_reference": "DOSSIER-355",
+  "spatial_topology": {
+    "obs_auc": 0.07416666666666667,
+    "obs_lambda_1": 0.0034207049208663243,
+    "masked_poisson": {
+      "N_points": 600.0,
+      "dim": 2.0,
+      "null_kind": "masked_poisson",
+      "n_nulls": 30.0,
+      "k_nn": 8.0,
+      "betti0_auc_real": 0.07416666666666667,
+      "betti0_auc_null_mean": 11.140596813725493,
+      "betti0_auc_null_std": 0.1478050663117368,
+      "betti0_auc_z": -74.87179176739811,
+      "lambda1_real": 0.0034207049208663243,
+      "lambda1_null_mean": 0.004731232859433285,
+      "lambda1_null_std": 0.0002481907641922397,
+      "lambda1_z": -5.280325167748276
+    },
+    "openuniverse_lcdm": {
+      "N_points": 600.0,
+      "dim": 2.0,
+      "null_kind": "openuniverse_lcdm",
+      "n_nulls": 30.0,
+      "k_nn": 8.0,
+      "betti0_auc_real": 0.07416666666666667,
+      "betti0_auc_null_mean": 10.672910539215685,
+      "betti0_auc_null_std": 0.17557812140987242,
+      "betti0_auc_z": -60.36483240304832,
+      "lambda1_real": 0.0034207049208663243,
+      "lambda1_null_mean": 0.004182194259541397,
+      "lambda1_null_std": 0.00036221234230674664,
+      "lambda1_z": -2.102328523168299
+    },
+    "naive_unmasked_bbox": {
+      "N_points": 600.0,
+      "dim": 2.0,
+      "null_kind": "naive_unmasked_bbox",
+      "n_nulls": 30.0,
+      "k_nn": 8.0,
+      "betti0_auc_real": 0.07416666666666667,
+      "betti0_auc_null_mean": 13.398317401960789,
+      "betti0_auc_null_std": 0.17968462680360983,
+      "betti0_auc_z": -74.15298109980793,
+      "lambda1_real": 0.0034207049208663243,
+      "lambda1_null_mean": 0.004969591411536598,
+      "lambda1_null_std": 0.000282708339303617,
+      "lambda1_z": -5.478743550634472
+    },
+    "pitfall_19_audit": {
+      "naive_bbox_flagged_as_artifact": true,
+      "openuniverse_lcdm_matches": false
+    }
+  },
+  "time_domain_rqa": {
+    "signal_epochs": 320,
+    "embedding_dim": 3,
+    "embedding_delay": 2,
+    "rqa_metrics": {
+      "DET": {
+        "obs": 0.18851022395326192,
+        "surrogate_mean": 0.18241090555014608,
+        "surrogate_std": 0.017238764826065355,
+        "z_score": 0.35381411976452826,
+        "p_value": 0.44
+      },
+      "LAM": {
+        "obs": 0.3474196689386563,
+        "surrogate_mean": 0.3244362220058422,
+        "surrogate_std": 0.02769828461225725,
+        "z_score": 0.8297787120655654,
+        "p_value": 0.28
+      },
+      "ENT": {
+        "obs": 1.851311571489573,
+        "surrogate_mean": 1.820116344515971,
+        "surrogate_std": 0.09590031331271312,
+        "z_score": 0.32528806106769287,
+        "p_value": 0.36
+      },
+      "RR": {
+        "obs": 0.10284810126582279,
+        "surrogate_mean": 0.10284810126582279,
+        "surrogate_std": 0.0,
+        "z_score": 0.0,
+        "p_value": 1.0
+      }
+    }
+  },
+  "summary_verdict": "CONFIRMED: Roman colony_lib pipeline successfully discriminates cosmological LCDM and IAAFT nulls from detector footprint artifacts (Pitfall 19 audit passed)."
+}

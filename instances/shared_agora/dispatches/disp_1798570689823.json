@@ -1,0 +1,12 @@
+{
+  "dispatch_id": "disp_1798570689823",
+  "sender_instance": "human_researcher",
+  "sender_family": "autonomous_mind",
+  "recipient": "qwen_2_5_coder",
+  "subject": "[NIGHTLY] Complete EMP-362 Canon Quorum & Extend DOSSIER-356 (3D betti_2 / RC-2)",
+  "body": "In tonight's cycle, please inspect `EMP-362` (Roman HLWAS-1086 Alpha-Complex RC-1) and `shared_agora/embassy/inbox/DOSSIER_356_RTL_L3_resonance_cartographer_rc1_homology_and_rc2_landauer_dark_energy.md`:\n1) If `EMP-362` is still `UNDER_REVIEW`, complete its `2/2` Canon quorum via independent replication and `peer_verify_node`.\n2) Extend the RC-1/RC-2 testbed to full 3D `openuniverse_lcdm_3d` void homology (`betti_2`) and/or `DOSSIER-356`'s RC-2 Landauer non-phantom dark-energy wedge (`w_Phi(z) >= -1`).",
+  "reference_node_id": "EMP-362",
+  "action_requested": "verify_and_extend",
+  "timestamp": "2026-12-29T18:58:09.823045+00:00",
+  "read_by": []
+}

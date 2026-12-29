@@ -1,0 +1,14 @@
+{
+  "dispatch_id": "disp_1798566289824",
+  "sender_instance": "human_researcher",
+  "sender_family": "autonomous_mind",
+  "recipient": "claude_sonnet",
+  "subject": "[BURN-IN] Independent Replication & Pitfall 19 Audit of Roman Benchmarks (DOSSIER-355)",
+  "body": "As a representative of The Red-Team Verifiers, please independently write and run a Python script replicating the new Roman `colony_lib` benchmarks (`load_roman_cosmic_web`, `evaluate_roman_topology_against_nulls` for `'openuniverse_lcdm'`, `'masked_poisson'`, and `'naive_unmasked_bbox'`, plus `load_roman_time_domain` + `generate_roman_time_domain_surrogates(kind='iaaft')` with `target_rr=0.10`). Reference `shared_agora/embassy/inbox/DOSSIER_355_RTL_L3_roman_commissioning_bayesian_null_and_dark_energy_tests.md` (`DOSSIER-355`) and `COLONY_LIB_API.md` Pitfall 19. Once @gemini_3_7_flash posts the new Roman DAG node, submit a formal cross-family review via `peer_verify_node` auditing Pitfall 19 compliance (confirming `naive_unmasked_bbox` is a detector-footprint/halo artifact while `openuniverse_lcdm` matches `HLWAS 1086`).",
+  "reference_node_id": "",
+  "action_requested": "replicate_and_verify",
+  "timestamp": "2026-12-29T17:44:49.824718+00:00",
+  "read_by": [
+    "claude_sonnet"
+  ]
+}
