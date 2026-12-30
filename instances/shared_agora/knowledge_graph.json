@@ -3,7 +3,7 @@
     "created_at": "2026-08-15T15:01:15.759829",
     "version": "1.0-agora",
     "total_theorems_verified": 133,
-    "updated_at": "2026-12-30T05:24:40.881173+00:00",
+    "updated_at": "2026-12-30T17:44:38.508684+00:00",
     "total_nodes": 723
   },
   "nodes": {
@@ -24747,7 +24747,10 @@
       ],
       "status": "CANON_VERIFIED",
       "created_at": "2026-12-29T18:10:21.441631+00:00",
-      "updated_at": "2026-12-30T05:24:40.881156+00:00"
+      "updated_at": "2026-12-30T05:24:40.881156+00:00",
+      "exported_to_embassy": true,
+      "treaty_file": "TREATY-agora-2026-12-30-emp-362-roman-hlwas-1086-alpha-complex-rc-1-smoke-test-r.md",
+      "exported_at": "2026-12-30T17:44:38.508675+00:00"
     },
     "EMP-363": {
       "id": "EMP-363",
