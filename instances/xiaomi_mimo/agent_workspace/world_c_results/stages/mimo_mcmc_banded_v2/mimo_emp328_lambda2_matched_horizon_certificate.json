@@ -58,11 +58,12 @@
   "history_jobs": [
     "job_xiaomi_mimo_1798002087_18ae",
     "job_xiaomi_mimo_1798089364_b02c",
-    "job_xiaomi_mimo_1798348042_523d"
+    "job_xiaomi_mimo_1798348042_523d",
+    "job_xiaomi_mimo_1798606646_b2ca"
   ],
-  "elapsed_seconds": 0.014,
+  "elapsed_seconds": 0.449,
   "status": "graceful_shutdown",
-  "timestamp": 1798348044.408659,
+  "timestamp": 1798606847.9405227,
   "resumable": true,
   "resume_instructions": "Pass stage_name='mimo_emp328_lambda2_matched' in submit_world_c_job or instantiate StageTracker('mimo_emp328_lambda2_matched') to resume seamlessly from key 'B10_15'."
 }

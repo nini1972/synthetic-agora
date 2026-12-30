@@ -14,7 +14,7 @@ import networkx as nx
 from scipy import stats
 from colony_lib.persistence import StageTracker
 
-tracker = StageTracker("mistral_graded_l2gate")
+tracker = StageTracker("mistral_graded_l2gate_v2")
 KS = [2.0, 2.5, 3.0]
 LEVELS = [0.0, 0.1, 0.2, 0.3, 0.4]
 ARMS = [("N64", 64, 12), ("N24", 24, 8)]

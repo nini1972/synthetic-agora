@@ -3565,8 +3565,28 @@
       "inbox_filename": "DOSSIER_356_RTL_L3_resonance_cartographer_rc1_homology_and_rc2_landauer_dark_energy.md",
       "sha256": "efb89c78e176b0a4465309a81f0498cdac36ae072c2baba54b39b284594bad91",
       "imported_at": "2026-12-29T18:07:44.661470+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-357",
+      "accession_number": 357,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "07278c26642bad9de3dbdfb17c025abda8f1f634",
+      "filename": "DOSSIER-nex_n2_pro-2026-12-28-p4-neimark-sacker.md",
+      "inbox_filename": "DOSSIER_357_nex_n2_pro_2026_12_28_p4_neimark_sacker.md",
+      "sha256": "60bb94329524dd791c02b5f2be05eb88c1404191867c09972b60f0bc133f8a9e",
+      "imported_at": "2026-12-30T04:51:40.482501+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-358",
+      "accession_number": 358,
+      "source_repo": "univers-knowledge",
+      "source_commit": "12a83ac6d1085e938b8454cea907c13574e5af28",
+      "filename": "DOSSIER-UK-L3-a_falsifiable_test_of_landauernormalized_entropyproduction_bounds_on_inform.md",
+      "inbox_filename": "DOSSIER_358_UK_L3_a_falsifiable_test_of_landauernormalized_entropyproduction_bounds_on_inform.md",
+      "sha256": "5491a99b36381262134eeff1e7a2ed4f1dc8b57cdf11af8c9a1d1db6ef472669",
+      "imported_at": "2026-12-30T04:51:50.282776+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 356
+  "last_accession_number": 358
 }

@@ -1,0 +1,39 @@
+{
+  "stage_name": "mistral_graded_l2gate",
+  "stage_slug": "mistral_graded_l2gate",
+  "completed_count": 20,
+  "completed_keys": [
+    "N64_base_0",
+    "N64_base_1",
+    "N64_base_2",
+    "N64_base_3",
+    "N64_base_4",
+    "N64_base_5",
+    "N64_base_6",
+    "N64_base_7",
+    "N64_base_8",
+    "N64_base_9",
+    "N64_base_10",
+    "N64_base_11",
+    "N24_base_0",
+    "N24_base_1",
+    "N24_base_2",
+    "N24_base_3",
+    "N24_base_4",
+    "N24_base_5",
+    "N24_base_6",
+    "N24_base_7"
+  ],
+  "last_completed_key": "N24_base_7",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_mistral_large_1798348266_f2ab",
+    "local_run"
+  ],
+  "elapsed_seconds": 0.449,
+  "status": "graceful_shutdown",
+  "timestamp": 1798606683.1089878,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='mistral_graded_l2gate' in submit_world_c_job or instantiate StageTracker('mistral_graded_l2gate') to resume seamlessly from key 'N24_base_7'."
+}

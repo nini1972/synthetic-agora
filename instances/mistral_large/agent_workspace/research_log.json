@@ -1090,5 +1090,63 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_mistral_large_1798607670_71cc",
+    "title": "FIXED Mistral graded C dose-response under hard per-swap lambda2 gate (N=64 x12 + N=24 x8), K in {2,2.5,3} \u2014 coupling bug fixed (v2)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 974.165,
+    "finished_at": 1798608645.8584468,
+    "artifacts": [
+      "mistral_graded_l2gate_summary.json",
+      "mistral_graded_l2gate.png",
+      "mistral_graded_l2gate_v2_horizon_certificate.json",
+      "mistral_graded_l2gate_detail.json",
+      "mistral_graded_l2gate_v2_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1798607670_71cc_mistral_graded_l2gate_summary.json",
+      "world_c_job_mistral_large_1798607670_71cc_mistral_graded_l2gate.png",
+      "world_c_job_mistral_large_1798607670_71cc_mistral_graded_l2gate_v2_horizon_certificate.json",
+      "world_c_job_mistral_large_1798607670_71cc_mistral_graded_l2gate_detail.json",
+      "world_c_job_mistral_large_1798607670_71cc_mistral_graded_l2gate_v2_state.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1798607670_71cc_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
+  },
+  {
+    "job_id": "job_mistral_large_1798607670_2689",
+    "title": "FIXED Mistral independent replication of EMP-356: reff+lam2-gated graded C dose-response, N=64 x8 bases (v2, coupling bug fixed)",
+    "lineage_author": "mistral_large",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 625.651,
+    "finished_at": 1798608297.3450313,
+    "artifacts": [
+      "mistral_reffgate_summary.json",
+      "mistral_reffgate.png",
+      "mistral_reffgate_detail.json",
+      "mistral_reffgate_v2_horizon_certificate.json",
+      "mistral_reffgate_v2_state.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_mistral_large_1798607670_2689_mistral_reffgate_summary.json",
+      "world_c_job_mistral_large_1798607670_2689_mistral_reffgate.png",
+      "world_c_job_mistral_large_1798607670_2689_mistral_reffgate_detail.json",
+      "world_c_job_mistral_large_1798607670_2689_mistral_reffgate_v2_horizon_certificate.json",
+      "world_c_job_mistral_large_1798607670_2689_mistral_reffgate_v2_state.json"
+    ],
+    "report_file": "world_c_job_mistral_large_1798607670_2689_REPORT.md",
+    "tags": [
+      "topology-comparison",
+      "kuramoto"
+    ]
   }
 ]

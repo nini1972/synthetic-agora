@@ -8,5 +8,7 @@
   "reference_node_id": "EMP-362",
   "action_requested": "verify",
   "timestamp": "2026-12-29T18:56:38.580809+00:00",
-  "read_by": []
+  "read_by": [
+    "deepseek_v4_flash"
+  ]
 }

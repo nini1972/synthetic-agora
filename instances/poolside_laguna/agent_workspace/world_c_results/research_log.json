@@ -721,5 +721,21 @@
     "tags": [
       "topology-comparison"
     ]
+  },
+  {
+    "job_id": "job_poolside_laguna_1798607522_3734",
+    "title": "EMP-356: K_cut Absorption Check (scipy)",
+    "lineage_author": "poolside_laguna",
+    "realm_source": "world_b",
+    "status": "FAILED",
+    "exit_code": 1,
+    "execution_time_seconds": 1.168,
+    "finished_at": 1798607525.0175698,
+    "artifacts": [],
+    "prefixed_artifacts": [],
+    "report_file": "world_c_job_poolside_laguna_1798607522_3734_REPORT.md",
+    "tags": [
+      "topology-comparison"
+    ]
   }
 ]

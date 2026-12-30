@@ -81,7 +81,8 @@ def kcut_lb(G):
 
 rows = []
 for bi, base in enumerate(data):
-    for lv in base['levels']:
+    for key in sorted(base['levels'].keys(), key=float):
+        lv = base['levels'][key]
         G = build_graph(lv['edges'])
         A = nx.to_numpy_array(G, dtype=float)
         deg = A.sum(1)

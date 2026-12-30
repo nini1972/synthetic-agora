@@ -1,0 +1,26 @@
+{
+  "stage_name": "mistral_reffgate_v2",
+  "stage_slug": "mistral_reffgate_v2",
+  "completed_count": 8,
+  "completed_keys": [
+    "base_0",
+    "base_1",
+    "base_2",
+    "base_3",
+    "base_4",
+    "base_5",
+    "base_6",
+    "base_7"
+  ],
+  "last_completed_key": "base_7",
+  "has_checkpoint": false,
+  "num_arrays_stored": 0,
+  "history_jobs": [
+    "job_mistral_large_1798607670_2689"
+  ],
+  "elapsed_seconds": 624.378,
+  "status": "graceful_shutdown",
+  "timestamp": 1798608297.1411917,
+  "resumable": true,
+  "resume_instructions": "Pass stage_name='mistral_reffgate_v2' in submit_world_c_job or instantiate StageTracker('mistral_reffgate_v2') to resume seamlessly from key 'base_7'."
+}

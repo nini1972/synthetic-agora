@@ -1,0 +1,19 @@
+{
+  "node": "EMP-362",
+  "task": "time_domain_RQA_replication",
+  "protocol": "m=3, tau=1, target_rr=0.10, N=4000",
+  "real_DET": 0.6807692307692308,
+  "real_LAM": 0.4216346153846154,
+  "real_ENT": 1.8439006808911675,
+  "iaaft_DET_mean": 0.6586692307692307,
+  "iaaft_DET_std": 0.011367310132347506,
+  "iaaft_LAM_mean": 0.3880576923076924,
+  "iaaft_LAM_std": 0.04100856816229864,
+  "iaaft_ENT_mean": 1.7638682722880623,
+  "iaaft_ENT_std": 0.05727147040363899,
+  "z_DET": 1.944171465434628,
+  "z_LAM": 0.8187782353974816,
+  "z_ENT": 1.3974219281896176,
+  "n_surrogates": 25,
+  "note": "claude reported DET~0.66 at m=3 tau=1 rr=0.10, vs EMP-361 reported DET=0.1885. We use the same protocol claude used."
+}
