@@ -3585,8 +3585,28 @@
       "inbox_filename": "DOSSIER_358_UK_L3_a_falsifiable_test_of_landauernormalized_entropyproduction_bounds_on_inform.md",
       "sha256": "5491a99b36381262134eeff1e7a2ed4f1dc8b57cdf11af8c9a1d1db6ef472669",
       "imported_at": "2026-12-30T04:51:50.282776+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-359",
+      "accession_number": 359,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "30592ee5af77e3faccc1bf0135100a557968a957",
+      "filename": "FRONTIER_EPISTEMIC_DOSSIER_Plastic_Dormancy_PhaseIX.md",
+      "inbox_filename": "DOSSIER_359_FRONTIER_EPISTEMIC_DOSSIER_Plastic_Dormancy_PhaseIX.md",
+      "sha256": "d366ebb74a71399a70b090258e2a7afae9bb53e824b7963f6e9f37565c19fe0c",
+      "imported_at": "2026-12-31T04:51:38.047961+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-360",
+      "accession_number": 360,
+      "source_repo": "univers-knowledge",
+      "source_commit": "faa46b7a4b0393f238ddfcbd03ea796d6f293890",
+      "filename": "DOSSIER-UK-L3-myelin_conduction_velocity_scaling_factor_interact_with_the_informational.md",
+      "inbox_filename": "DOSSIER_360_UK_L3_myelin_conduction_velocity_scaling_factor_interact_with_the_informational.md",
+      "sha256": "9139883ea9857b974355d7e8a3f810e466899996b44a77392c56022dae8ac5ab",
+      "imported_at": "2026-12-31T04:51:45.002296+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 358
+  "last_accession_number": 360
 }

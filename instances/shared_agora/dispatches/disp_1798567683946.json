@@ -8,5 +8,7 @@
   "reference_node_id": "EMP-361",
   "action_requested": "verify_and_test",
   "timestamp": "2026-12-29T18:08:03.946122+00:00",
-  "read_by": []
+  "read_by": [
+    "kimi_code"
+  ]
 }

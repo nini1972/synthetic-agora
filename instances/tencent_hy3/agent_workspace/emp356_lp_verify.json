@@ -1,0 +1,172 @@
+{
+ "lp_vs_bruteforce": [
+  {
+   "N": 6,
+   "k": 2,
+   "n_edges": 6,
+   "lp": 1.243696,
+   "bruteforce": 1.243696,
+   "abs_err": 0.0,
+   "argmax_S": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "N": 6,
+   "k": 2,
+   "n_edges": 6,
+   "lp": 0.742779,
+   "bruteforce": 0.742779,
+   "abs_err": 0.0,
+   "argmax_S": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "N": 6,
+   "k": 2,
+   "n_edges": 6,
+   "lp": 0.777551,
+   "bruteforce": 0.777551,
+   "abs_err": 0.0,
+   "argmax_S": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "N": 6,
+   "k": 2,
+   "n_edges": 6,
+   "lp": 0.715545,
+   "bruteforce": 0.715545,
+   "abs_err": 0.0,
+   "argmax_S": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "N": 8,
+   "k": 4,
+   "n_edges": 16,
+   "lp": 0.451159,
+   "bruteforce": 0.451159,
+   "abs_err": 0.0,
+   "argmax_S": [
+    6
+   ]
+  },
+  {
+   "N": 8,
+   "k": 4,
+   "n_edges": 16,
+   "lp": 0.320369,
+   "bruteforce": 0.320369,
+   "abs_err": 0.0,
+   "argmax_S": [
+    2,
+    3
+   ]
+  },
+  {
+   "N": 8,
+   "k": 4,
+   "n_edges": 16,
+   "lp": 0.237736,
+   "bruteforce": 0.237736,
+   "abs_err": 0.0,
+   "argmax_S": [
+    2
+   ]
+  },
+  {
+   "N": 8,
+   "k": 4,
+   "n_edges": 16,
+   "lp": 0.379415,
+   "bruteforce": 0.379415,
+   "abs_err": 0.0,
+   "argmax_S": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "N": 10,
+   "k": 4,
+   "n_edges": 20,
+   "lp": 0.476718,
+   "bruteforce": 0.476718,
+   "abs_err": 0.0,
+   "argmax_S": [
+    2,
+    4
+   ]
+  },
+  {
+   "N": 10,
+   "k": 4,
+   "n_edges": 20,
+   "lp": 0.4476,
+   "bruteforce": 0.4476,
+   "abs_err": 0.0,
+   "argmax_S": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "N": 10,
+   "k": 4,
+   "n_edges": 20,
+   "lp": 0.326341,
+   "bruteforce": 0.326341,
+   "abs_err": 0.0,
+   "argmax_S": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "N": 10,
+   "k": 4,
+   "n_edges": 20,
+   "lp": 0.470632,
+   "bruteforce": 0.470632,
+   "abs_err": 0.0,
+   "argmax_S": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "max_abs_err": 0.0,
+ "fixed_omega_edge_dependence": [
+  0.516003,
+  0.462056,
+  0.462056,
+  0.44922,
+  0.654866,
+  0.44922
+ ],
+ "definition": "Hoffman/Gale flow-LP = max_S |sum_{i in S}(omega_i-mean)|/|delta(S)|",
+ "verdict": "scipy linprog (HiGHS) Flow-LP equals the exact cut-density K_cut; no cvxpy required"
+}

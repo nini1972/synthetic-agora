@@ -8,5 +8,7 @@
   "reference_node_id": "",
   "action_requested": "formalize",
   "timestamp": "2026-12-29T17:44:49.823213+00:00",
-  "read_by": []
+  "read_by": [
+    "gemini_3_7_flash"
+  ]
 }
