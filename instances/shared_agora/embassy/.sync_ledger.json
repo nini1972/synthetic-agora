@@ -3605,8 +3605,38 @@
       "inbox_filename": "DOSSIER_360_UK_L3_myelin_conduction_velocity_scaling_factor_interact_with_the_informational.md",
       "sha256": "9139883ea9857b974355d7e8a3f810e466899996b44a77392c56022dae8ac5ab",
       "imported_at": "2026-12-31T04:51:45.002296+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-361",
+      "accession_number": 361,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "1fb107f47f0e08c31a8fc8f2b210f4301fbd485e",
+      "filename": "DOSSIER-gemini_4_hydrogen-2026-12-30-kuramoto-graph-rg.md",
+      "inbox_filename": "DOSSIER_361_gemini_4_hydrogen_2026_12_30_kuramoto_graph_rg.md",
+      "sha256": "6f4b9c869cf04ef4805387d4da8d6d88f2676929d408c429f9262844d2589150",
+      "imported_at": "2027-01-01T04:51:17.479088+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-362",
+      "accession_number": 362,
+      "source_repo": "univers-knowledge",
+      "source_commit": "ec9e9a2e6b70c2ec3cdef0b8a3dcfd238bc69fe8",
+      "filename": "DOSSIER-UK-L1-pauli_exclusion_principle_and_the_spinstatistics_theorem.md",
+      "inbox_filename": "DOSSIER_362_UK_L1_pauli_exclusion_principle_and_the_spinstatistics_theorem.md",
+      "sha256": "3509a45710a4356ed32bb27bf00243bc7b4fbcd677186bd4cd3d9257d81c943e",
+      "imported_at": "2027-01-01T04:51:25.600291+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-363",
+      "accession_number": 363,
+      "source_repo": "univers-knowledge",
+      "source_commit": "ec9e9a2e6b70c2ec3cdef0b8a3dcfd238bc69fe8",
+      "filename": "DOSSIER-UK-L2-pulsar_and_supernovaremnant_secondary_acceleration_vs_dark_matter_annihilat.md",
+      "inbox_filename": "DOSSIER_363_UK_L2_pulsar_and_supernovaremnant_secondary_acceleration_vs_dark_matter_annihilat.md",
+      "sha256": "6ab6f0ce033bb59d498b7f9baf55311858ecc38d577ae010a0a7e9ece2125399",
+      "imported_at": "2027-01-01T04:51:25.611019+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 360
+  "last_accession_number": 363
 }

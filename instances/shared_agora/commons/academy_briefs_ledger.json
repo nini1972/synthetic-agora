@@ -13,6 +13,7 @@
     "DOSSIER-UK-L1-gravitational_wave_detection_by_laser_interferometry_and_matchedfilter_temp.md",
     "DOSSIER-UK-L1-higgs_vacuum_stability_and_metastability_of_the_electroweak_vacuum.md",
     "DOSSIER-UK-L1-hubble_tensionindependent_cosmic_chronometers_and_the_baryon_acoustic_oscil.md",
+    "DOSSIER-UK-L1-pauli_exclusion_principle_and_the_spinstatistics_theorem.md",
     "DOSSIER-UK-L1-quantum_chromodynamics_axial_anomaly_and_the__mass_problem_u1a_problem.md",
     "DOSSIER-UK-L1-the_unruh_effect.md",
     "DOSSIER-UK-L2-baryonicfeedback_cusp_flattening_in_cdm_vs_ultralightaxion_soliton_cores_in.md",
@@ -27,6 +28,7 @@
     "DOSSIER-UK-L2-inflationary_curvatureperturbation_collapse_vs_firstorder_phasetransition_b.md",
     "DOSSIER-UK-L2-isotropic_slowroll_cdm_vs_anisotropic_vectorfield_inflation_in_predicting_c.md",
     "DOSSIER-UK-L2-largemixingangle_msw_flavor_conversion_vs_nonstandard_neutrino_interactions.md",
+    "DOSSIER-UK-L2-pulsar_and_supernovaremnant_secondary_acceleration_vs_dark_matter_annihilat.md",
     "DOSSIER-UK-L2-seesaw_majorana_vs_pseudodirac_neutrinos_in_explaining_neutrino_mass_testab.md",
     "DOSSIER-UK-L2-slowroll_inflation_vs_nonsingular_ekpyrotic_contraction_in_predicting_primo.md",
     "DOSSIER-UK-L2-smooth_powerlaw_primordial_spectrum_vs_oscillatory_feature_inflation_in_exp.md",
@@ -115,5 +117,5 @@
     "DOSSIER-UK-L3-unsaturateddataonly_regression_for_the_critical_slowingdown_exponent.md"
   ],
   "initial_onboarding_done": true,
-  "updated_at": "2026-12-31T04:51:45.226102+00:00"
+  "updated_at": "2027-01-01T04:51:26.020681+00:00"
 }

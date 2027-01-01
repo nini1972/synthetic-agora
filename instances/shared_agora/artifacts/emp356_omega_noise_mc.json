@@ -1,0 +1,128 @@
+{
+ "n_graphs": 44,
+ "seeds": 4,
+ "BMAX": 4,
+ "K_rep": "2.5",
+ "C_only_beta": -0.267,
+ "total_omega_draws_per_graph": 16,
+ "by_B": {
+  "1": {
+   "rho": {
+    "median": 0.0229,
+    "sd": 0.0831,
+    "mean": -0.002
+   },
+   "absorb": {
+    "median": -1.1435,
+    "sd": 1.0819,
+    "mean": -1.251
+   },
+   "betaK": {
+    "median": 0.0069,
+    "sd": 0.0153,
+    "mean": 0.0099
+   },
+   "tK": {
+    "median": 0.4112,
+    "sd": 0.8474,
+    "mean": 0.608
+   },
+   "rel": {
+    "median": 0.4326,
+    "sd": 0.0985,
+    "mean": 0.3926
+   }
+  },
+  "2": {
+   "rho": {
+    "median": 0.0114,
+    "sd": 0.0851,
+    "mean": 0.0062
+   },
+   "absorb": {
+    "median": 0.8934,
+    "sd": 2.5347,
+    "mean": 1.0798
+   },
+   "betaK": {
+    "median": 0.0114,
+    "sd": 0.0245,
+    "mean": 0.0122
+   },
+   "tK": {
+    "median": 0.5442,
+    "sd": 1.0823,
+    "mean": 0.6698
+   },
+   "rel": {
+    "median": 0.5059,
+    "sd": 0.0395,
+    "mean": 0.5068
+   }
+  },
+  "4": {
+   "rho": {
+    "median": -0.0255,
+    "sd": 0.0613,
+    "mean": -0.0054
+   },
+   "absorb": {
+    "median": 0.7271,
+    "sd": 0.9138,
+    "mean": 1.034
+   },
+   "betaK": {
+    "median": 0.0268,
+    "sd": 0.026,
+    "mean": 0.0283
+   },
+   "tK": {
+    "median": 0.7693,
+    "sd": 0.7742,
+    "mean": 0.8423
+   },
+   "rel": {
+    "median": 0.7183,
+    "sd": 0.0568,
+    "mean": 0.7173
+   }
+  }
+ },
+ "B1_null": {
+  "absorb": {
+   "observed": 15.9,
+   "mean": -1.251,
+   "sd": 1.0819,
+   "min": -2.8768,
+   "max": 0.1598,
+   "observed_percentile": 1.0,
+   "observed_in_null_bulk": false
+  },
+  "rho": {
+   "observed": -0.278,
+   "mean": -0.002,
+   "sd": 0.0831,
+   "min": -0.1293,
+   "max": 0.0757,
+   "observed_percentile": 0.0,
+   "observed_in_null_bulk": false
+  },
+  "tK": {
+   "observed": 2.6774,
+   "mean": 0.608,
+   "sd": 0.8474,
+   "min": -0.3475,
+   "max": 1.9571,
+   "observed_percentile": 1.0,
+   "observed_in_null_bulk": false
+  }
+ },
+ "PURE_384draw": {
+  "rho": -0.0077,
+  "absorb": 0.2555,
+  "betaK": 0.0526,
+  "tK": 0.9765,
+  "rel": 1.0
+ },
+ "verdict": "If B=1 null is wide with an inflated false-positive rate AND absorption -> 0 as B grows, then the fresh-omega 12-21% absorption (and the rank-2 axis it implies) is an OMEGA-NOISE measurement artifact: a single-omega K_cut has reliability corr(Kc,Kpure) well below 1 with the SAME omega redrawn per graph, so its variance is mostly noise, which (i) manufactures a chance rho(C,Kc), (ii) inflates standard errors that OLS misreads as significance, and (iii) makes beta_C unstable. The physical truth (B->large) is rho(C,Kcut)~0 and 0% absorption on claude reff-gated graphs."
+}

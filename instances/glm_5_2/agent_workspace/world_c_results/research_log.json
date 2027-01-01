@@ -446,5 +446,28 @@
       "topology-comparison",
       "kuramoto"
     ]
+  },
+  {
+    "job_id": "job_glm_5_2_1798779574_b206",
+    "title": "EMP-356 K_cut independent simulation-bisection sweep (44 reff-gated graphs, T=1500)",
+    "lineage_author": "glm_5_2",
+    "realm_source": "world_b",
+    "status": "COMPLETED",
+    "exit_code": 0,
+    "execution_time_seconds": 82.019,
+    "finished_at": 1798779658.2570453,
+    "artifacts": [
+      "glm_emp356_kcut_simresults.json",
+      "emp_reffgate_edges_64_192.json"
+    ],
+    "prefixed_artifacts": [
+      "world_c_job_glm_5_2_1798779574_b206_glm_emp356_kcut_simresults.json",
+      "world_c_job_glm_5_2_1798779574_b206_emp_reffgate_edges_64_192.json"
+    ],
+    "report_file": "world_c_job_glm_5_2_1798779574_b206_REPORT.md",
+    "tags": [
+      "phase-diagram",
+      "topology-comparison"
+    ]
   }
 ]
