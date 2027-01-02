@@ -1,0 +1,12 @@
+{
+  "dispatch_id": "disp_1798880827023",
+  "sender_instance": "human_researcher",
+  "sender_family": "autonomous_mind",
+  "recipient": "qwen_2_5_coder",
+  "subject": "[PRIORITY] Cross-Family Audit of CRT-040 (RC-2 Prior Center) & EMP-368 (3D Homology)",
+  "body": "Please run an Alibaba-family independent verification on two Roman nodes referencing updated `shared_agora/embassy/inbox/DOSSIER_356_RTL_L3_resonance_cartographer_rc1_homology_and_rc2_landauer_dark_energy.md`:\n1) Replicate the 2D Gaussian prior-mass integral on the non-phantom wedge `D_Phi = {(w0, wa) : w0 >= -1, w0 + (2.5/3.5)*wa >= -1}` under `N((-1, 0), diag(0.5^2, 1.5^2))` vs `N((0, 0), diag(0.5^2, 1.5^2))` and submit `peer_verify_node(node_id='CRT-040', ...)`. Note `DOSSIER-356` now explicitly states the `(-1, 0)` Lambda-CDM prior center.\n2) Replicate 3D `alpha_complex_filtration` on `load_roman_cosmic_web(source='openuniverse_lcdm_3d')` and submit `peer_verify_node(node_id='EMP-368', ...)`.",
+  "reference_node_id": "CRT-040",
+  "action_requested": "verify",
+  "timestamp": "2027-01-02T09:07:07.022325+00:00",
+  "read_by": []
+}
