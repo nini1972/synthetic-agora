@@ -344,5 +344,164 @@ class TestSyntheticAgora(unittest.TestCase):
         self.assertNotIn("Notice 0\"", out)
         self.assertLessEqual(len(out), 12050)
 
+    def test_recon_guard_caps_terra_and_allows_own_workspace_reads(self):
+        import json
+        from unittest.mock import patch
+        import engine
+        from loop_guards import SMALL_MODEL_RECON_LIMITS, is_own_workspace_artifact_read
+
+        self.assertEqual(SMALL_MODEL_RECON_LIMITS["gpt_6_1_terra"], 3)
+
+        base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        inst_name = "_test_terra_recon_guard"
+        inst_dir = os.path.join(base_dir, "instances", inst_name)
+        ws_dir = os.path.join(inst_dir, "agent_workspace")
+        wc_dir = os.path.join(ws_dir, "world_c_results")
+        os.makedirs(wc_dir, exist_ok=True)
+        try:
+            with open(os.path.join(ws_dir, "replica.py"), "w", encoding="utf-8") as f:
+                f.write("print('ok')\n")
+            with open(os.path.join(ws_dir, "results.json"), "w", encoding="utf-8") as f:
+                f.write('{"ok": true}\n')
+            with open(os.path.join(wc_dir, "REPORT.md"), "w", encoding="utf-8") as f:
+                f.write("# Report\n")
+            with open(os.path.join(ws_dir, "citizen_charter.md"), "w", encoding="utf-8") as f:
+                f.write("# Charter\n")
+
+            self.assertTrue(is_own_workspace_artifact_read("read_file", {"path": "replica.py"}, ws_dir))
+            self.assertTrue(is_own_workspace_artifact_read("read_file", {"path": "results.json"}, ws_dir))
+            self.assertTrue(is_own_workspace_artifact_read("read_file", {"path": "world_c_results/REPORT.md"}, ws_dir))
+            self.assertFalse(is_own_workspace_artifact_read("read_file", {"path": "embassy/inbox/DOSSIER_365.md"}, ws_dir))
+            self.assertFalse(is_own_workspace_artifact_read("read_file", {"path": "shared_agora/artifacts/x.json"}, ws_dir))
+            self.assertFalse(is_own_workspace_artifact_read("read_file", {"path": "citizen_charter.md"}, ws_dir))
+
+            # Use gpt_6_1_terra's guard limit by temporarily mapping our temp instance in SMALL_MODEL_RECON_LIMITS
+            old_limit = SMALL_MODEL_RECON_LIMITS.get(inst_name)
+            SMALL_MODEL_RECON_LIMITS[inst_name] = SMALL_MODEL_RECON_LIMITS["gpt_6_1_terra"]
+            try:
+                # 3 parallel query_epistemic_graph calls in tick 1 -> tick 2 tries a 4th query (must be blocked)
+                # plus an own-workspace read_file (must be allowed!)
+                responses = [
+                    {
+                        "type": "tool_call",
+                        "content": "",
+                        "tool_call_id": "tc1",
+                        "tool_name": "query_epistemic_graph",
+                        "arguments": {"node_id": "EMP-1"},
+                        "all_tool_calls": [
+                            {"tool_call_id": "tc1", "tool_name": "query_epistemic_graph", "arguments": {"node_id": "EMP-1"}},
+                            {"tool_call_id": "tc2", "tool_name": "query_epistemic_graph", "arguments": {"node_id": "EMP-2"}},
+                            {"tool_call_id": "tc3", "tool_name": "query_epistemic_graph", "arguments": {"node_id": "EMP-3"}},
+                        ],
+                    },
+                    {
+                        "type": "tool_call",
+                        "content": "",
+                        "tool_call_id": "tc4",
+                        "tool_name": "query_epistemic_graph",
+                        "arguments": {"node_id": "EMP-4"},
+                        "all_tool_calls": [
+                            {"tool_call_id": "tc4", "tool_name": "query_epistemic_graph", "arguments": {"node_id": "EMP-4"}},
+                            {"tool_call_id": "tc5", "tool_name": "read_file", "arguments": {"path": "replica.py"}},
+                        ],
+                    },
+                ]
+                call_idx = {"n": 0}
+
+                def fake_gen(sys_prompt, hist, tools):
+                    res = responses[call_idx["n"]]
+                    call_idx["n"] += 1
+                    return res
+
+                with patch.object(engine, "generate_next_action", side_effect=fake_gen), \
+                     patch.object(engine, "log_agora_event"), \
+                     patch.object(engine, "ingest_human_dropbox"), \
+                     patch.object(engine, "build_turn_digest", return_value=""), \
+                     patch.object(engine.time, "sleep"):
+                    engine.run_loop(inst_name, ticks=2)
+
+                hist_path = os.path.join(inst_dir, "logs", "history.jsonl")
+                with open(hist_path, "r", encoding="utf-8") as f:
+                    entries = [json.loads(line) for line in f if line.strip()]
+                tool_results = {e["tool_call_id"]: e["content"] for e in entries if e.get("role") == "tool"}
+                self.assertIn("Notice: You have ALREADY spent 3+ consecutive turns on passive reconnaissance", tool_results["tc4"])
+                self.assertIn("print('ok')", tool_results["tc5"])
+
+                # Also verify parallel multi-call recon overflow is blocked within a single response
+                os.remove(hist_path)
+                SMALL_MODEL_RECON_LIMITS[inst_name] = 1
+                overflow_resp = {
+                    "type": "tool_call",
+                    "content": "",
+                    "tool_call_id": "ov1",
+                    "tool_name": "query_epistemic_graph",
+                    "arguments": {"node_id": "EMP-10"},
+                    "all_tool_calls": [
+                        {"tool_call_id": "ov1", "tool_name": "query_epistemic_graph", "arguments": {"node_id": "EMP-10"}},
+                        {"tool_call_id": "ov2", "tool_name": "query_epistemic_graph", "arguments": {"node_id": "EMP-11"}},
+                    ],
+                }
+                with patch.object(engine, "generate_next_action", return_value=overflow_resp), \
+                     patch.object(engine, "log_agora_event"), \
+                     patch.object(engine, "ingest_human_dropbox"), \
+                     patch.object(engine, "build_turn_digest", return_value=""), \
+                     patch.object(engine.time, "sleep"):
+                    engine.run_loop(inst_name, ticks=1)
+                with open(hist_path, "r", encoding="utf-8") as f:
+                    entries2 = [json.loads(line) for line in f if line.strip()]
+                tool_results2 = {e["tool_call_id"]: e["content"] for e in entries2 if e.get("role") == "tool"}
+                self.assertNotIn("Notice: You have ALREADY spent", tool_results2["ov1"])
+                self.assertIn("Notice: You have ALREADY spent 1+ consecutive turns on passive reconnaissance", tool_results2["ov2"])
+            finally:
+                if old_limit is None:
+                    SMALL_MODEL_RECON_LIMITS.pop(inst_name, None)
+                else:
+                    SMALL_MODEL_RECON_LIMITS[inst_name] = old_limit
+        finally:
+            shutil.rmtree(inst_dir, ignore_errors=True)
+
+    def test_uncommitted_artifacts_and_final_round_telemetry(self):
+        import engine
+        base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        inst_name = "_test_uncommitted_telemetry"
+        inst_dir = os.path.join(base_dir, "instances", inst_name)
+        ws_dir = os.path.join(inst_dir, "agent_workspace")
+        os.makedirs(ws_dir, exist_ok=True)
+        try:
+            with open(os.path.join(ws_dir, "emp_check.json"), "w", encoding="utf-8") as f:
+                f.write('{"metric": 1.23}\n')
+
+            summary_open = engine.get_agora_context_summary(inst_name, round_idx=4, total_rounds=5, history=[])
+            self.assertIn("emp_check.json", summary_open)
+            self.assertIn("FINAL ROUNDS (4/5)", summary_open)
+
+            committed_history = [
+                {"role": "tool", "name": "peer_verify_node", "content": "Recorded peer review for [EMP-999]. Current node status is now: UNDER_REVIEW"}
+            ]
+            summary_done = engine.get_agora_context_summary(inst_name, round_idx=4, total_rounds=5, history=committed_history)
+            self.assertNotIn("FINAL ROUNDS (4/5)", summary_done)
+        finally:
+            shutil.rmtree(inst_dir, ignore_errors=True)
+
+    def test_dashboard_counts_assistant_turns_only(self):
+        import json
+        import compile_dashboard
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8") as tf:
+            entries = [
+                {"role": "user", "content": "start"},
+                {"role": "assistant", "content": "t1"},
+                {"role": "tool", "content": "r1"},
+                {"role": "assistant", "content": "t2"},
+                {"role": "tool", "content": "r2"},
+                {"role": "assistant", "content": "t3"},
+            ]
+            for e in entries:
+                tf.write(json.dumps(e) + "\n")
+            temp_path = tf.name
+        try:
+            self.assertEqual(compile_dashboard.count_assistant_turns(temp_path), 3)
+        finally:
+            os.remove(temp_path)
+
 if __name__ == "__main__":
     unittest.main()

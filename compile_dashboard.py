@@ -67,6 +67,28 @@ def load_knowledge_graph() -> dict:
     }
 
 
+def count_assistant_turns(hist_file: str) -> int:
+    """Count only role == 'assistant' entries in a history.jsonl file."""
+    if not os.path.exists(hist_file):
+        return 0
+    turns = 0
+    try:
+        with open(hist_file, "r", encoding="utf-8", errors="ignore") as hf:
+            for line in hf:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    obj = json.loads(line)
+                    if isinstance(obj, dict) and obj.get("role") == "assistant":
+                        turns += 1
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    return turns
+
+
 def scan_scholars(nodes: dict) -> list:
     """Collect scholar activity, turn counts, authored nodes, and peer reviews."""
     authored_counts = Counter()
@@ -108,13 +130,7 @@ def scan_scholars(nodes: dict) -> list:
                 continue
             seen.add(entry)
             hist_file = os.path.join(p, "logs", "history.jsonl")
-            turns = 0
-            if os.path.exists(hist_file):
-                try:
-                    with open(hist_file, "r", encoding="utf-8", errors="ignore") as hf:
-                        turns = sum(1 for line in hf if line.strip())
-                except Exception:
-                    pass
+            turns = count_assistant_turns(hist_file)
 
             meta = KNOWN_SCHOLARS.get(entry, {})
             scholars.append({

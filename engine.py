@@ -11,7 +11,14 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 from llm_client import generate_next_action, is_passive_recon_tool_call
-from loop_guards import SMALL_MODEL_GUARDED, SMALL_MODEL_RECON_LIMITS, SMALL_MODEL_RERUN_LIMITS, count_unchanged_identical_calls
+from loop_guards import (
+    SMALL_MODEL_GUARDED,
+    SMALL_MODEL_RECON_LIMITS,
+    SMALL_MODEL_RERUN_LIMITS,
+    count_unchanged_identical_calls,
+    is_own_workspace_artifact_read,
+    collect_uncommitted_workspace_status,
+)
 from tools import TOOLS_SCHEMA, AVAILABLE_TOOLS
 from memory import load_history, append_to_history, log_agora_event
 from agora_graph import EpistemicGraph, detect_model_family
@@ -76,7 +83,12 @@ def _score_node_for_priority(node: dict, active_family: str) -> tuple:
     return score, num_id, badges
 
 
-def get_agora_context_summary(instance_name: str) -> str:
+def get_agora_context_summary(
+    instance_name: str,
+    round_idx: int = None,
+    total_rounds: int = None,
+    history: list = None,
+) -> str:
     try:
         graph = EpistemicGraph()
         family = detect_model_family(instance_name)
@@ -182,6 +194,42 @@ def get_agora_context_summary(instance_name: str) -> str:
         
         lines.append("⚡ ACTION DIRECTIVE: Focus empirical verification on dynamical invariants (Priority Tier 1) and unformalized Frontier/Academy dossiers (Priority Tier 2). Every turn requires concrete empirical or theoretical work (running Python simulations via run_command/submit_world_c_job, posting/verifying DAG nodes, or collaborating in Colleague Commons). Do NOT spend turns in passive read-only observation.")
 
+        uncommitted = collect_uncommitted_workspace_status(
+            instance_name,
+            graph,
+            os.path.dirname(os.path.abspath(__file__)),
+            history=history,
+        )
+        if (uncommitted["authored_count"] == 0 and uncommitted["verified_count"] == 0) or (
+            uncommitted["workspace_artifacts"] and not uncommitted["recent_dag_commit"]
+        ):
+            ledger_line = (
+                f"📌 YOUR DAG LEDGER & UNCOMMITTED ARTIFACTS: "
+                f"Authored={uncommitted['authored_count']}, Peer Reviews={uncommitted['verified_count']}."
+            )
+            if uncommitted["workspace_artifacts"]:
+                art_list = ", ".join(uncommitted["workspace_artifacts"])
+                ledger_line += f" Existing workspace/recent artifacts: {art_list}."
+            ledger_line += (
+                " Local or World C scripts and outputs only enter the Agora ledger when published via "
+                "'peer_verify_node' or 'post_epistemic_node' with real measured metrics and real artifact paths."
+            )
+            lines.append(ledger_line)
+
+        if (
+            round_idx is not None
+            and total_rounds is not None
+            and total_rounds >= 2
+            and round_idx >= max(2, total_rounds - 1)
+            and not uncommitted["recent_dag_commit"]
+        ):
+            lines.append(
+                f"⏳ FINAL ROUNDS ({round_idx}/{total_rounds}) — COMMIT TO DAG BEFORE SESSION CLOSES: "
+                f"Stop opening new reconnaissance threads. Convert completed local/World C verification results "
+                f"(or run one fast <15s Python verification) into a formal 'peer_verify_node' or 'post_epistemic_node' "
+                f"call before round {total_rounds} ends."
+            )
+
         if lines:
             return "\n[AGORA LIVE TELEMETRY & EPISTEMIC PRIORITY QUEUE]\n" + "\n".join(lines) + "\n"
         return ""
@@ -238,7 +286,7 @@ def _evaluate_recent_tool_guards(history: list, tool_name: str, arguments, arg_c
     return prev_timed_out, prev_world_c_script_dup, prev_world_c_terminal_checked, repeat_read_count, last_same_read_chat_obs
 
 
-def run_loop(instance: str, ticks: int = 1):
+def run_loop(instance: str, ticks: int = 1, round_idx: int = None, total_rounds: int = None):
     os.environ["ACTIVE_INSTANCE"] = instance
     base_dir = os.path.dirname(os.path.abspath(__file__))
     instance_dir = os.path.join(base_dir, "instances", instance)
@@ -260,7 +308,15 @@ def run_loop(instance: str, ticks: int = 1):
         history = load_history()
         
         # Inject live Agora state into system prompt
-        telemetry = get_agora_context_summary(instance)
+        eff_round = round_idx if round_idx is not None else ((i + 1) if ticks > 1 else None)
+        eff_total = total_rounds if total_rounds is not None else (ticks if ticks > 1 else None)
+        telemetry = get_agora_context_summary(
+            instance,
+            round_idx=eff_round,
+            total_rounds=eff_total,
+            history=history,
+        )
+        chat_digest = ""
         if i == 0:
             try:
                 ingest_human_dropbox(base_dir)
@@ -271,6 +327,27 @@ def run_loop(instance: str, ticks: int = 1):
             active_system_prompt = base_system_prompt + telemetry + chat_digest
         else:
             active_system_prompt = base_system_prompt + telemetry
+
+        if eff_round is not None and eff_total is not None and eff_total >= 2 and eff_round >= max(2, eff_total - 1):
+            uncommitted = collect_uncommitted_workspace_status(instance, EpistemicGraph(), base_dir, history=history)
+            if not uncommitted["recent_dag_commit"]:
+                banner_prefix = (
+                    "\n\n=== 💬 COLLEAGUE COMMONS DIGEST & ROUND STATUS ===\n"
+                    if not chat_digest
+                    else "\n\n"
+                )
+                art_hint = (
+                    f" Inspect/publish your completed artifacts ({', '.join(uncommitted['workspace_artifacts'][:4])}) if ready."
+                    if uncommitted["workspace_artifacts"]
+                    else ""
+                )
+                closing_banner = (
+                    banner_prefix
+                    + f"[⏳ SESSION CLOSING — ROUND {eff_round}/{eff_total}]: You have not committed a "
+                    f"'peer_verify_node' or 'post_epistemic_node' in recent turns. Stop passive browsing and "
+                    f"publish your measured verification or empirical result before round {eff_total} ends.{art_hint}"
+                )
+                active_system_prompt += closing_banner
         
         print("🧠 Thinking...")
         action = generate_next_action(active_system_prompt, history, TOOLS_SCHEMA)
@@ -367,6 +444,11 @@ def run_loop(instance: str, ticks: int = 1):
                                         tc.get("function", {}).get("name", ""),
                                         tc.get("function", {}).get("arguments", "{}"),
                                     )
+                                    and not is_own_workspace_artifact_read(
+                                        tc.get("function", {}).get("name", ""),
+                                        tc.get("function", {}).get("arguments", "{}"),
+                                        workspace_dir,
+                                    )
                                     for tc in r_tcs
                                 )
                                 if counting_chat and is_chat:
@@ -431,7 +513,12 @@ def run_loop(instance: str, ticks: int = 1):
                         rerun_limit = SMALL_MODEL_RERUN_LIMITS.get(instance, 0)
                         unchanged_rerun_count = count_unchanged_identical_calls(history, tool_name, arg_canon) if (rerun_limit and tool_name == "run_command") else 0
                         recon_limit = SMALL_MODEL_RECON_LIMITS.get(instance, 0)
-                        recon_tools = ("read_chat", "read_channel", "read_file") if instance == "inkling_2_small" else ("read_chat", "read_channel")
+                        is_own_ws_read = is_own_workspace_artifact_read(tool_name, arguments, workspace_dir)
+                        recon_tools = (
+                            ("read_chat", "read_channel", "read_file", "query_epistemic_graph", "read_agent_inbox")
+                            if recon_limit > 0
+                            else ("read_chat", "read_channel")
+                        )
                         if tool_name == "run_command" and prev_timed_out:
                             result = (
                                 "Error: This exact command ALREADY timed out (>60s) in a previous turn. "
@@ -466,10 +553,10 @@ def run_loop(instance: str, ticks: int = 1):
                                 "Proceed directly to active empirical verification: 'write_file' + 'run_command' (Python), "
                                 "'submit_world_c_job', 'peer_verify_node', 'post_epistemic_node', or 'post_chat'."
                             )
-                        elif recon_limit and consec_recon_turns >= recon_limit and (is_curr_passive_cmd or tool_name in recon_tools):
+                        elif recon_limit and consec_recon_turns >= recon_limit and not is_own_ws_read and (is_curr_passive_cmd or tool_name in recon_tools):
                             result = (
-                                f"Notice: You have ALREADY spent {recon_limit}+ consecutive turns on passive reconnaissance (`read_chat` / `read_file` / `ls`). "
-                                "Do NOT browse directories or chat again right now — act on YOUR `existential_core.md` purpose: write/run a Python experiment or reproduction (`write_file` + `run_command`), call `submit_world_c_job`, or post your concrete findings / audit verdict (`post_chat`)."
+                                f"Notice: You have ALREADY spent {recon_limit}+ consecutive turns on passive reconnaissance (`read_chat` / `read_file` / `query_epistemic_graph` / `ls`). "
+                                "Do NOT browse directories, chat, or query the graph again right now — act immediately by writing/running a Python experiment (`write_file` + `run_command`), calling `submit_world_c_job`, publishing `peer_verify_node` / `post_epistemic_node`, or reading your own local workspace script/result file."
                             )
                         elif tool_name == "write_file" and isinstance(arguments, dict) and arguments.get("path") and os.path.isfile(
                             arguments["path"] if os.path.isabs(str(arguments["path"])) else os.path.abspath(os.path.join(workspace_dir, str(arguments["path"])))
@@ -518,7 +605,7 @@ def run_loop(instance: str, ticks: int = 1):
                             )
                         elif isinstance(arguments, dict):
                             result = AVAILABLE_TOOLS[tool_name](**arguments)
-                            if recon_limit and (is_curr_passive_cmd or tool_name in recon_tools) and consec_recon_turns >= recon_limit - 1:
+                            if recon_limit and not is_own_ws_read and (is_curr_passive_cmd or tool_name in recon_tools) and consec_recon_turns >= recon_limit - 1:
                                 result = (
                                     str(result)
                                     + "\n\n[Action Transition Hint: You have completed 2 reconnaissance steps in a row. "
@@ -555,6 +642,8 @@ def run_loop(instance: str, ticks: int = 1):
                     "content": str(result)
                 }
                 append_to_history(tool_message)
+                history.append(assistant_message)
+                history.append(tool_message)
                 log_agora_event("tool_call", instance, {
                     "tool": tool_name,
                     "args": arguments,

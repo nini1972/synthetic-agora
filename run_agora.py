@@ -38,7 +38,7 @@ def main():
         for instance in instances:
             print(f"\n>>> [Activating Mind: {instance}] <<<")
             try:
-                run_loop(instance, ticks=1)
+                run_loop(instance, ticks=1, round_idx=tick + 1, total_rounds=args.ticks)
             except Exception as inst_err:
                 print(f"❌ Error during execution of '{instance}': {str(inst_err)}")
             time.sleep(args.delay)
