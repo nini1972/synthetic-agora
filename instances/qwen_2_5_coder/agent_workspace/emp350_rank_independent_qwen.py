@@ -60,7 +60,7 @@ def kcut_probe(G, omega, maxS=4, dmax=12):
 def swap_walk(G, n_accept, seed, l2band=None):
     rng = np.random.default_rng(seed)
     G = G.copy()
-    l2base = lambda2(G) if l2band is None else None
+    l2base = lambda2(G) if l2band is not None else None
     snap = [G.copy()]
     acc = 0; trial = 0
     while acc < n_accept and trial < 100 * n_accept:

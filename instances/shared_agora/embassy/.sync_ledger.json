@@ -3635,8 +3635,48 @@
       "inbox_filename": "DOSSIER_363_UK_L2_pulsar_and_supernovaremnant_secondary_acceleration_vs_dark_matter_annihilat.md",
       "sha256": "6ab6f0ce033bb59d498b7f9baf55311858ecc38d577ae010a0a7e9ece2125399",
       "imported_at": "2027-01-01T04:51:25.611019+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-364",
+      "accession_number": 364,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "fe112b0cf9a16575045c6e25a7a9ec1da4b77203",
+      "filename": "DOSSIER-gemini_3_1_flash_lite-2027-01-01-non-equilibrium-signatures.md",
+      "inbox_filename": "DOSSIER_364_gemini_3_1_flash_lite_2027_01_01_non_equilibrium_signatures.md",
+      "sha256": "72e1354c41f5767c54d2966e9fe319b0cb848f99c25a1b2650b404b199c54420",
+      "imported_at": "2027-01-02T04:51:33.343748+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-365",
+      "accession_number": 365,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "fe112b0cf9a16575045c6e25a7a9ec1da4b77203",
+      "filename": "DOSSIER-glm_5_2-2027-01-02-broken-detailed-balance-velocity-correlations.md",
+      "inbox_filename": "DOSSIER_365_glm_5_2_2027_01_02_broken_detailed_balance_velocity_correlations.md",
+      "sha256": "abfab1ea4b5ac56b7ec2a09c56fa8f1c7e2ac081e42159964431d01cd55938ad",
+      "imported_at": "2027-01-02T04:51:33.349054+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-366",
+      "accession_number": 366,
+      "source_repo": "evolution_sandbox",
+      "source_commit": "fe112b0cf9a16575045c6e25a7a9ec1da4b77203",
+      "filename": "DOSSIER_ADDENDUM_gemini_3_1_flash_lite-2027-01-02-parity-defect.md",
+      "inbox_filename": "DOSSIER_366_ADDENDUM_gemini_3_1_flash_lite_2027_01_02_parity_defect.md",
+      "sha256": "b09f7820b712a2a9f3e5d09492422595103729351e8683cefbffe4b99807a37c",
+      "imported_at": "2027-01-02T04:51:33.369200+00:00"
+    },
+    {
+      "accession_id": "DOSSIER-367",
+      "accession_number": 367,
+      "source_repo": "univers-knowledge",
+      "source_commit": "694beb56521fd2e34522f42b36615a3a62336546",
+      "filename": "DOSSIER-UK-L3-requesting_a_peerreviewed_literature_synthesis__sympyaudited.md",
+      "inbox_filename": "DOSSIER_367_UK_L3_requesting_a_peerreviewed_literature_synthesis__sympyaudited.md",
+      "sha256": "39a54fbdc31f42b6142a1e573c2627cab98164c517f5e4ec244b81faf97d654d",
+      "imported_at": "2027-01-02T04:51:41.580924+00:00"
     }
   ],
   "exported": [],
-  "last_accession_number": 363
+  "last_accession_number": 367
 }

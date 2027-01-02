@@ -1,0 +1,22 @@
+{
+  "z_max": 2.5,
+  "s": 0.7142857142857143,
+  "prior_sigma": [
+    0.5,
+    1.5
+  ],
+  "prior_mass_quadrature": 0.7913304551428928,
+  "quadrature_error_estimate": 1.3767585747663513e-08,
+  "prior_mass_monte_carlo": 0.7917315,
+  "prior_mass_mc_std": 0.0002871347522573243,
+  "implied_lnB_CPL_over_Phi": {
+    "DESI + Pantheon+": {
+      "posterior_mass": 0.0057,
+      "lnB_CPL_Phi": 4.93324947451398
+    },
+    "DESI + DES-SN5YR": {
+      "posterior_mass": 0.0014,
+      "lnB_CPL_Phi": 6.3372434127332715
+    }
+  }
+}
